@@ -41,6 +41,7 @@ var _ = Describe("User Preferences Endpoints", func() {
 			var response userPreferencesResponse
 			Expect(json.Unmarshal(w.Body.Bytes(), &response)).To(Succeed())
 			Expect(response.EndlessPlayback).To(BeNil())
+			Expect(response.DownloadLyrics).To(BeNil())
 		})
 
 		It("returns the saved preference", func() {
@@ -55,6 +56,20 @@ var _ = Describe("User Preferences Endpoints", func() {
 			Expect(json.Unmarshal(w.Body.Bytes(), &response)).To(Succeed())
 			Expect(response.EndlessPlayback).ToNot(BeNil())
 			Expect(*response.EndlessPlayback).To(BeTrue())
+		})
+
+		It("returns the saved lyrics download preference", func() {
+			Expect(repo.Put(user.ID, downloadLyricsPreferenceKey, "false")).To(Succeed())
+			req := withUser(httptest.NewRequest(http.MethodGet, "/user/preferences", nil))
+			w := httptest.NewRecorder()
+
+			getUserPreferences(ds)(w, req)
+
+			Expect(w.Code).To(Equal(http.StatusOK))
+			var response userPreferencesResponse
+			Expect(json.Unmarshal(w.Body.Bytes(), &response)).To(Succeed())
+			Expect(response.DownloadLyrics).ToNot(BeNil())
+			Expect(*response.DownloadLyrics).To(BeFalse())
 		})
 
 		It("requires an authenticated user", func() {
@@ -89,6 +104,19 @@ var _ = Describe("User Preferences Endpoints", func() {
 			value, err := repo.Get(user.ID, endlessPlaybackPreferenceKey)
 			Expect(err).ToNot(HaveOccurred())
 			Expect(value).To(Equal("true"))
+		})
+
+		It("saves the lyrics download preference independently", func() {
+			body := bytes.NewBufferString(`{"downloadLyrics":false}`)
+			req := withUser(httptest.NewRequest(http.MethodPut, "/user/preferences", body))
+			w := httptest.NewRecorder()
+
+			updateUserPreferences(ds)(w, req)
+
+			Expect(w.Code).To(Equal(http.StatusNoContent))
+			value, err := repo.Get(user.ID, downloadLyricsPreferenceKey)
+			Expect(err).ToNot(HaveOccurred())
+			Expect(value).To(Equal("false"))
 		})
 
 		It("rejects a missing preference", func() {

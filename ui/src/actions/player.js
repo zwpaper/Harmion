@@ -10,6 +10,7 @@ export const PLAYER_SET_MODE = 'PLAYER_SET_MODE'
 export const TRANSCODING_SET_PROFILE = 'TRANSCODING_SET_PROFILE'
 export const PLAYER_REFRESH_QUEUE = 'PLAYER_REFRESH_QUEUE'
 export const PLAYER_SET_ENDLESS = 'PLAYER_SET_ENDLESS'
+export const PLAYER_SET_TRACK_LYRICS = 'PLAYER_SET_TRACK_LYRICS'
 
 export const setTrack = (data) => ({
   type: PLAYER_SET_TRACK,
@@ -119,4 +120,9 @@ export const refreshQueue = (resolvedUrls) => ({
 export const setEndless = (endless) => ({
   type: PLAYER_SET_ENDLESS,
   data: { endless },
+})
+
+export const setTrackLyrics = (trackId, lyric) => ({
+  type: PLAYER_SET_TRACK_LYRICS,
+  data: { trackId, lyric },
 })

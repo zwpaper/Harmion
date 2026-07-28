@@ -13,6 +13,7 @@ import {
   PLAYER_SET_MODE,
   PLAYER_REFRESH_QUEUE,
   PLAYER_SET_ENDLESS,
+  PLAYER_SET_TRACK_LYRICS,
 } from '../actions'
 import config from '../config'
 
@@ -216,6 +217,18 @@ const reduceEndless = (state, { data: { endless } }) => {
   }
 }
 
+const reduceTrackLyrics = (state, { data: { trackId, lyric } }) => {
+  const update = (entry) =>
+    entry?.trackId === trackId
+      ? { ...entry, downloadedLyric: lyric, lyric }
+      : entry
+  return {
+    ...state,
+    current: update(state.current),
+    queue: state.queue.map(update),
+  }
+}
+
 export const playerReducer = (previousState = initialState, payload) => {
   const { type } = payload
   switch (type) {
@@ -255,6 +268,8 @@ export const playerReducer = (previousState = initialState, payload) => {
     }
     case PLAYER_SET_ENDLESS:
       return reduceEndless(previousState, payload)
+    case PLAYER_SET_TRACK_LYRICS:
+      return reduceTrackLyrics(previousState, payload)
     default:
       return previousState
   }

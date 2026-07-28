@@ -8,8 +8,17 @@ import {
 } from 'react-admin'
 import { MdInfo, MdPerson, MdSupervisorAccount } from 'react-icons/md'
 import { useSelector } from 'react-redux'
-import { makeStyles, MenuItem, ListItemIcon, Divider } from '@material-ui/core'
+import {
+  makeStyles,
+  MenuItem,
+  ListItemIcon,
+  Divider,
+  IconButton,
+  Typography,
+} from '@material-ui/core'
 import ViewListIcon from '@material-ui/icons/ViewList'
+import ArrowBackIcon from '@material-ui/icons/ArrowBack'
+import ArrowForwardIcon from '@material-ui/icons/ArrowForward'
 import { Dialogs } from '../dialogs/Dialogs'
 import { AboutDialog } from '../dialogs'
 import PersonalMenu from './PersonalMenu'
@@ -17,6 +26,7 @@ import ActivityPanel from './ActivityPanel'
 import NowPlayingPanel from './NowPlayingPanel'
 import UserMenu from './UserMenu'
 import config from '../config'
+import { useNavigationHistory } from '../navigationHistory'
 
 const useStyles = makeStyles(
   (theme) => ({
@@ -27,11 +37,73 @@ const useStyles = makeStyles(
       color: theme.palette.text.primary,
     },
     icon: { minWidth: theme.spacing(5) },
+    titleRegion: {
+      minWidth: 0,
+      flex: 1,
+      display: 'flex',
+      alignItems: 'center',
+    },
+    title: {
+      minWidth: 0,
+      overflow: 'hidden',
+      textOverflow: 'ellipsis',
+      whiteSpace: 'nowrap',
+      flex: 1,
+    },
+    historyControls: {
+      display: 'flex',
+      alignItems: 'center',
+      marginRight: theme.spacing(0.5),
+      gap: theme.spacing(0.25),
+    },
+    historyButton: {
+      color: 'inherit',
+      padding: theme.spacing(0.75),
+    },
   }),
   {
     name: 'NDAppBar',
   },
 )
+
+export const NavigationControls = () => {
+  const classes = useStyles()
+  const translate = useTranslate()
+  const { canGoBack, canGoForward, goBack, goForward } = useNavigationHistory()
+
+  if (!canGoBack && !canGoForward) {
+    return null
+  }
+
+  return (
+    <div className={classes.historyControls}>
+      {canGoBack && (
+        <IconButton
+          className={classes.historyButton}
+          color="inherit"
+          size="small"
+          onClick={goBack}
+          aria-label={translate('navigation.back', { _: 'Go back' })}
+          title={translate('navigation.back', { _: 'Go back' })}
+        >
+          <ArrowBackIcon fontSize="small" />
+        </IconButton>
+      )}
+      {canGoForward && (
+        <IconButton
+          className={classes.historyButton}
+          color="inherit"
+          size="small"
+          onClick={goForward}
+          aria-label={translate('navigation.forward', { _: 'Go forward' })}
+          title={translate('navigation.forward', { _: 'Go forward' })}
+        >
+          <ArrowForwardIcon fontSize="small" />
+        </IconButton>
+      )}
+    </div>
+  )
+}
 
 const AboutMenuItem = forwardRef(({ onClick, ...rest }, ref) => {
   const classes = useStyles(rest)
@@ -139,8 +211,22 @@ const CustomUserMenu = ({ onClick, ...rest }) => {
   )
 }
 
-const AppBar = (props) => (
-  <RAAppBar {...props} container={Fragment} userMenu={<CustomUserMenu />} />
-)
+const AppBar = (props) => {
+  const classes = useStyles()
+
+  return (
+    <RAAppBar {...props} container={Fragment} userMenu={<CustomUserMenu />}>
+      <div className={classes.titleRegion}>
+        <NavigationControls />
+        <Typography
+          variant="h6"
+          color="inherit"
+          className={classes.title}
+          id="react-admin-title"
+        />
+      </div>
+    </RAAppBar>
+  )
+}
 
 export default AppBar

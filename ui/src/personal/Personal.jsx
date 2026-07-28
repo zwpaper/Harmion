@@ -9,6 +9,8 @@ import { LastfmScrobbleToggle } from './LastfmScrobbleToggle'
 import { ListenBrainzScrobbleToggle } from './ListenBrainzScrobbleToggle'
 import config from '../config'
 import { ReplayGainToggle } from './ReplayGainToggle'
+import { NowPlayingBackgroundToggle } from './NowPlayingBackgroundToggle'
+import { DownloadLyricsToggle } from './DownloadLyricsToggle'
 
 const useStyles = makeStyles({
   root: { marginTop: '1em' },
@@ -25,6 +27,8 @@ const Personal = () => {
         <SelectTheme />
         <SelectLanguage />
         <SelectDefaultView />
+        <NowPlayingBackgroundToggle />
+        <DownloadLyricsToggle />
         {config.enableReplayGain && <ReplayGainToggle />}
         <NotificationsToggle />
         {config.lastFMEnabled && <LastfmScrobbleToggle />}

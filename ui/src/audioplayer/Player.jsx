@@ -13,6 +13,7 @@ import ReactGA from 'react-ga'
 import { GlobalHotKeys } from 'react-hotkeys'
 import ReactJkMusicPlayer from 'navidrome-music-player'
 import 'navidrome-music-player/assets/index.css'
+import { useLocation } from 'react-router-dom'
 import useCurrentTheme from '../themes/useCurrentTheme'
 import config from '../config'
 import useStyle from './styles'
@@ -22,6 +23,7 @@ import {
   currentPlaying,
   refreshQueue,
   setPlayMode,
+  setTrackLyrics,
   setTranscodingProfile,
   setVolume,
   syncQueue,
@@ -36,6 +38,15 @@ import { calculateGain } from '../utils/calculateReplayGain'
 import { detectBrowserProfile, decisionService } from '../transcode'
 import { getEndlessPlayMode, useEndlessPlayback } from './useEndlessPlayback'
 import { useEndlessPreference } from './useEndlessPreference'
+import { useLyricsPreference } from './useLyricsPreference'
+import {
+  appendPlaybackDiagnostic,
+  createPlaybackDiagnostic,
+  shouldSkipCorruptTail,
+} from './playbackDiagnostics'
+import { setPlaybackInstance } from './playbackInstance'
+import { history } from '../navigationHistory'
+import { autoDownloadLRCLIB, recordLyrics } from '../lyrics/lrclib'
 
 const Player = () => {
   const theme = useCurrentTheme()
@@ -44,6 +55,9 @@ const Player = () => {
   const dataProvider = useDataProvider()
   const playerState = useSelector((state) => state.player)
   const endless = useSelector((state) => state.player.endless)
+  const downloadLyrics = useSelector(
+    (state) => state.settings.downloadLyrics !== false,
+  )
   const dispatch = useDispatch()
   const [currentTrackId, setCurrentTrackId] = useState(null)
   const [heartbeatTrackId, setHeartbeatTrackId] = useState(null)
@@ -51,7 +65,11 @@ const Player = () => {
   const currentTrackIdRef = useRef(null)
   const stoppedRef = useRef(false)
   const [audioInstance, setAudioInstance] = useState(null)
+  const playbackDiagnosticsRef = useRef([])
+  const recoveredCorruptTailRef = useRef(null)
+  const pendingLyricsTrackRef = useRef(null)
   const isDesktop = useMediaQuery('(min-width:810px)')
+  const location = useLocation()
   const isMobilePlayer =
     /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
       navigator.userAgent,
@@ -72,6 +90,11 @@ const Player = () => {
     endless,
   })
   const endlessEnabled = endlessPreferenceReady && endless
+  const lyricsPreferenceReady = useLyricsPreference({
+    authenticated,
+    dispatch,
+    downloadLyrics,
+  })
 
   useEndlessPlayback({
     current: playerState.current,
@@ -145,6 +168,7 @@ const Player = () => {
   const visible = authenticated && playerState.queue.length > 0
   const isRadio = playerState.current?.isRadio || false
   const classes = useStyle({
+    hidePlayer: location.pathname === '/now-playing',
     isRadio,
     visible,
     enableCoverAnimation: config.enableCoverAnimation,
@@ -231,7 +255,7 @@ const Player = () => {
       showDestroy: true,
       showDownload: false,
       showLyric: true,
-      showReload: false,
+      showReload: true,
       toggleMode: !isDesktop,
       glassBg: false,
       showThemeSwitch: false,
@@ -287,6 +311,48 @@ const Player = () => {
     [dispatch],
   )
 
+  const recordPlaybackDiagnostic = useCallback(
+    (event, audioInfo, error = null) => {
+      const diagnostic = createPlaybackDiagnostic({
+        audio: audioInstance,
+        audioInfo: audioInfo || playerStateRef.current.current,
+        error,
+        event,
+      })
+      appendPlaybackDiagnostic(playbackDiagnosticsRef.current, diagnostic)
+      return diagnostic
+    },
+    [audioInstance],
+  )
+
+  const requestTrackLyrics = useCallback(
+    (trackId) => {
+      autoDownloadLRCLIB(trackId)
+        .then((response) => {
+          const lyric = recordLyrics(response.json?.record)
+          if (lyric) {
+            dispatch(setTrackLyrics(trackId, lyric))
+          }
+        })
+        // Playback must never fail because optional lyrics did.
+        .catch((error) => {
+          // eslint-disable-next-line no-console
+          console.error('Error automatically downloading lyrics:', error)
+        })
+    },
+    [dispatch],
+  )
+
+  useEffect(() => {
+    if (!lyricsPreferenceReady || !pendingLyricsTrackRef.current) return
+
+    const trackId = pendingLyricsTrackRef.current
+    pendingLyricsTrackRef.current = null
+    if (downloadLyrics) {
+      requestTrackLyrics(trackId)
+    }
+  }, [downloadLyrics, lyricsPreferenceReady, requestTrackLyrics])
+
   const onAudioProgress = useCallback((info) => {
     if (info.ended) {
       document.title = 'Navidrome'
@@ -305,6 +371,10 @@ const Player = () => {
 
   const onAudioPlay = useCallback(
     (info) => {
+      if (recoveredCorruptTailRef.current !== info.uuid) {
+        recoveredCorruptTailRef.current = null
+      }
+      recordPlaybackDiagnostic('play', info)
       if (context && context.state !== 'running') {
         context.resume()
       }
@@ -324,6 +394,13 @@ const Player = () => {
                 subsonic.reportPlayback(info.trackId, posMs, 'playing'),
               )
             setCurrentTrackId(info.trackId)
+            pendingLyricsTrackRef.current = info.trackId
+            if (lyricsPreferenceReady) {
+              pendingLyricsTrackRef.current = null
+              if (downloadLyrics) {
+                requestTrackLyrics(info.trackId)
+              }
+            }
           } else {
             subsonic.reportPlayback(info.trackId, posMs, 'playing')
           }
@@ -345,7 +422,16 @@ const Player = () => {
         }
       }
     },
-    [context, currentTrackId, dispatch, showNotifications],
+    [
+      context,
+      currentTrackId,
+      dispatch,
+      downloadLyrics,
+      lyricsPreferenceReady,
+      recordPlaybackDiagnostic,
+      requestTrackLyrics,
+      showNotifications,
+    ],
   )
 
   const onAudioPlayTrackChange = useCallback(() => {
@@ -362,6 +448,18 @@ const Player = () => {
 
   const onAudioPause = useCallback(
     (info) => {
+      const diagnostic = recordPlaybackDiagnostic('pause', info)
+      const remaining =
+        diagnostic.time.nativeRemaining ?? diagnostic.time.catalogRemaining
+      if (
+        !diagnostic.media.ended &&
+        remaining != null &&
+        remaining > 0 &&
+        remaining <= 10
+      ) {
+        // eslint-disable-next-line no-console
+        console.warn('[Navidrome playback] paused near track end', diagnostic)
+      }
       dispatch(currentPlaying(info))
       if (!info.isRadio && currentTrackId) {
         const posMs = Math.floor(info.currentTime * 1000)
@@ -370,11 +468,12 @@ const Player = () => {
       }
       setHeartbeatTrackId(null)
     },
-    [dispatch, currentTrackId],
+    [dispatch, currentTrackId, recordPlaybackDiagnostic],
   )
 
   const onAudioEnded = useCallback(
     (currentPlayId, audioLists, info) => {
+      recordPlaybackDiagnostic('ended', info)
       if (currentTrackId && !info.isRadio) {
         const posMs = Math.floor((info.duration || 0) * 1000)
         subsonic.reportPlayback(currentTrackId, posMs, 'stopped')
@@ -388,23 +487,86 @@ const Player = () => {
         // eslint-disable-next-line no-console
         .catch((e) => console.log('Keepalive error:', e))
     },
-    [dispatch, dataProvider, currentTrackId],
+    [dispatch, dataProvider, currentTrackId, recordPlaybackDiagnostic],
   )
 
   const onCoverClick = useCallback((mode, audioLists, audioInfo) => {
-    if (mode === 'full' && audioInfo?.song?.albumId) {
-      window.location.href = `#/album/${audioInfo.song.albumId}/show`
+    if (audioInfo?.song && history.location.pathname !== '/now-playing') {
+      history.push('/now-playing')
     }
   }, [])
 
   const onAudioError = useCallback(
     (error, currentPlayId, audioLists, audioInfo) => {
-      // Invalidate all cached decisions — token may be stale
+      const effectiveAudioInfo =
+        audioInfo || playerStateRef.current.current || {}
+      const effectiveAudioLists =
+        Array.isArray(audioLists) && audioLists.length > 0
+          ? audioLists
+          : playerStateRef.current.queue || []
+      const diagnostic = recordPlaybackDiagnostic(
+        'error',
+        effectiveAudioInfo,
+        error,
+      )
+      const recoveryKey =
+        currentPlayId ||
+        effectiveAudioInfo.uuid ||
+        effectiveAudioInfo.trackId ||
+        diagnostic.track.id
+      const alreadyRecovered =
+        recoveryKey != null && recoveredCorruptTailRef.current === recoveryKey
+      const hasPlayNext = typeof audioInstance?.playNext === 'function'
+      const matchesCorruptTail = shouldSkipCorruptTail({
+        audioInfo: effectiveAudioInfo,
+        audioLists: effectiveAudioLists,
+        diagnostic,
+      })
+      const canSkipCorruptTail =
+        !alreadyRecovered && matchesCorruptTail && hasPlayNext
+
+      if (!canSkipCorruptTail) {
+        // eslint-disable-next-line no-console
+        console.error(
+          `[Navidrome playback] media error ${JSON.stringify({
+            alreadyRecovered,
+            errorCode: diagnostic.media.error.code,
+            hasPlayNext,
+            isRadio: Boolean(effectiveAudioInfo.isRadio),
+            matchesCorruptTail,
+            queueLength: effectiveAudioLists.length,
+            remaining:
+              diagnostic.time.nativeRemaining ??
+              diagnostic.time.catalogRemaining,
+          })}`,
+          diagnostic,
+        )
+      }
+
+      // Invalidate all cached decisions — token may be stale. Do this before
+      // advancing so the next track cannot reuse the failed stream decision.
       decisionService.invalidateAll()
+
+      if (canSkipCorruptTail) {
+        recoveredCorruptTailRef.current = recoveryKey
+        recordPlaybackDiagnostic(
+          'corrupt-tail-skipped',
+          effectiveAudioInfo,
+          error,
+        )
+        // eslint-disable-next-line no-console
+        console.warn(
+          '[Navidrome playback] ignoring corrupt track tail and playing next',
+          diagnostic,
+        )
+        audioInstance.playNext()
+      }
 
       // Pre-fetch decisions for upcoming songs with fresh tokens
       const currentIdx = playerState.queue.findIndex(
-        (item) => item.uuid === currentPlayId,
+        (item) =>
+          item.uuid === effectiveAudioInfo.uuid ||
+          item.trackId === effectiveAudioInfo.trackId,
       )
       if (currentIdx >= 0) {
         const nextSongIds = playerState.queue
@@ -416,7 +578,12 @@ const Player = () => {
         }
       }
     },
-    [playerState.queue],
+    [audioInstance, playerState.queue, recordPlaybackDiagnostic],
+  )
+
+  const onAudioReload = useCallback(
+    (info) => recordPlaybackDiagnostic('reload', info),
+    [recordPlaybackDiagnostic],
   )
 
   const onBeforeDestroy = useCallback(() => {
@@ -449,6 +616,79 @@ const Player = () => {
       audioInstance.volume = 1
     }
   }, [isMobilePlayer, audioInstance])
+
+  useEffect(() => {
+    setPlaybackInstance(audioInstance)
+    return () => setPlaybackInstance(null)
+  }, [audioInstance])
+
+  useEffect(() => {
+    const diagnostics = playbackDiagnosticsRef.current
+    window.__navidromePlaybackDiagnostics = diagnostics
+    return () => {
+      if (window.__navidromePlaybackDiagnostics === diagnostics) {
+        delete window.__navidromePlaybackDiagnostics
+      }
+    }
+  }, [])
+
+  // The bundled player does not surface prolonged `waiting` or `stalled`
+  // events. Keep a small, credential-free history so intermittent failures can
+  // be diagnosed from the browser where they happened.
+  useEffect(() => {
+    if (!audioInstance) return
+
+    let waitingTimer = null
+    const clearWaitingTimer = () => {
+      if (waitingTimer) clearTimeout(waitingTimer)
+      waitingTimer = null
+    }
+    const handleWaiting = () => {
+      recordPlaybackDiagnostic('waiting')
+      clearWaitingTimer()
+      const waitingAt = audioInstance.currentTime
+      waitingTimer = setTimeout(() => {
+        const madeProgress = audioInstance.currentTime > waitingAt + 0.25
+        if (
+          !madeProgress &&
+          !audioInstance.paused &&
+          !audioInstance.ended &&
+          audioInstance.readyState < HTMLMediaElement.HAVE_FUTURE_DATA
+        ) {
+          const diagnostic = recordPlaybackDiagnostic('waiting-timeout')
+          // eslint-disable-next-line no-console
+          console.warn(
+            '[Navidrome playback] no media progress for 5 seconds',
+            diagnostic,
+          )
+        }
+      }, 5000)
+    }
+    const handleStalled = () => {
+      const diagnostic = recordPlaybackDiagnostic('stalled')
+      // eslint-disable-next-line no-console
+      console.warn('[Navidrome playback] media download stalled', diagnostic)
+    }
+    const handleAbort = () => recordPlaybackDiagnostic('abort')
+    const handleEmptied = () => recordPlaybackDiagnostic('emptied')
+
+    audioInstance.addEventListener('waiting', handleWaiting)
+    audioInstance.addEventListener('stalled', handleStalled)
+    audioInstance.addEventListener('abort', handleAbort)
+    audioInstance.addEventListener('emptied', handleEmptied)
+    audioInstance.addEventListener('playing', clearWaitingTimer)
+    audioInstance.addEventListener('canplay', clearWaitingTimer)
+
+    return () => {
+      clearWaitingTimer()
+      audioInstance.removeEventListener('waiting', handleWaiting)
+      audioInstance.removeEventListener('stalled', handleStalled)
+      audioInstance.removeEventListener('abort', handleAbort)
+      audioInstance.removeEventListener('emptied', handleEmptied)
+      audioInstance.removeEventListener('playing', clearWaitingTimer)
+      audioInstance.removeEventListener('canplay', clearWaitingTimer)
+    }
+  }, [audioInstance, recordPlaybackDiagnostic])
 
   // Report every seek (including programmatic ones the library does not surface
   // via onAudioSeeked, e.g. restartCurrentOnPrev). Debounce coalesces drag
@@ -494,6 +734,7 @@ const Player = () => {
         onAudioEnded={onAudioEnded}
         onCoverClick={onCoverClick}
         onAudioError={onAudioError}
+        onAudioReload={onAudioReload}
         onBeforeDestroy={onBeforeDestroy}
         getAudioInstance={setAudioInstance}
       />

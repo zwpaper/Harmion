@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { playerReducer } from './playerReducer'
+import { setTrackLyrics } from '../actions'
 import {
   PLAYER_ADD_TRACKS,
   PLAYER_SYNC_QUEUE,
@@ -8,6 +9,24 @@ import {
 } from '../actions'
 
 describe('playerReducer', () => {
+  it('updates downloaded lyrics on the current track and its queue entry', () => {
+    const current = { trackId: 'song-1', uuid: 'current' }
+    const state = {
+      current,
+      queue: [current, { trackId: 'song-2', uuid: 'next' }],
+    }
+
+    const result = playerReducer(
+      state,
+      setTrackLyrics('song-1', '[00:01.00]Downloaded'),
+    )
+
+    expect(result.current.downloadedLyric).toBe('[00:01.00]Downloaded')
+    expect(result.current.lyric).toBe('[00:01.00]Downloaded')
+    expect(result.queue[0].downloadedLyric).toBe('[00:01.00]Downloaded')
+    expect(result.queue[1]).toEqual(state.queue[1])
+  })
+
   describe('PLAYER_ADD_TRACKS', () => {
     it('appends without mutating or replacing the current playback state', () => {
       const originalQueue = [

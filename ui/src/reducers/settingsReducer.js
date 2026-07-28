@@ -1,5 +1,7 @@
 import {
   SET_NOTIFICATIONS_STATE,
+  SET_DOWNLOAD_LYRICS,
+  SET_NOW_PLAYING_BACKGROUND,
   SET_OMITTED_FIELDS,
   SET_SIDEBAR_PLAYLISTS_FAVOURITES,
   SET_TOGGLEABLE_FIELDS,
@@ -10,6 +12,8 @@ const initialState = {
   toggleableFields: {},
   omittedFields: {},
   sidebarPlaylistsOnlyFavourites: false,
+  nowPlayingBackground: true,
+  downloadLyrics: true,
 }
 
 export const settingsReducer = (previousState = initialState, payload) => {
@@ -40,6 +44,16 @@ export const settingsReducer = (previousState = initialState, payload) => {
       return {
         ...previousState,
         sidebarPlaylistsOnlyFavourites: data,
+      }
+    case SET_NOW_PLAYING_BACKGROUND:
+      return {
+        ...previousState,
+        nowPlayingBackground: data,
+      }
+    case SET_DOWNLOAD_LYRICS:
+      return {
+        ...previousState,
+        downloadLyrics: data,
       }
     default:
       return previousState

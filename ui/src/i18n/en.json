@@ -1,5 +1,9 @@
 {
   "languageName": "English",
+  "navigation": {
+    "back": "Go back",
+    "forward": "Go forward"
+  },
   "resources": {
     "song": {
       "name": "Song |||| Songs",
@@ -623,6 +627,10 @@
         "theme": "Theme",
         "language": "Language",
         "defaultView": "Default View",
+        "nowPlayingBackground": "Use album artwork as the Now Playing background",
+        "nowPlayingBackgroundHelp": "Fills the Now Playing view with a softly blurred version of the current album cover.",
+        "downloadLyrics": "Automatically download lyrics",
+        "downloadLyricsHelp": "Searches LRCLIB when a new song starts and saves the selected lyrics beside the audio file.",
         "desktop_notifications": "Desktop Notifications",
         "lastfmNotConfigured": "Last.fm API-Key is not configured",
         "lastfmScrobbling": "Scrobble to Last.fm",
@@ -710,6 +718,27 @@
   "nowPlaying": {
     "title": "Now Playing",
     "empty": "Nothing playing",
+    "emptyHint": "Choose a song to start a play queue.",
+    "lyrics": "Lyrics",
+    "searchLyrics": "Search LRCLIB",
+    "lyricsSearchFailed": "Could not search LRCLIB.",
+    "lyricsDownloadFailed": "Could not download these lyrics.",
+    "noLyricsMatches": "No LRCLIB matches found.",
+    "bestLyricsMatch": "Best match",
+    "syncedLyrics": "Synced",
+    "plainLyrics": "Plain",
+    "noLyrics": "No lyrics",
+    "lyricsSaved": "Saved",
+    "useLyrics": "Use lyrics",
+    "progress": "Playback progress",
+    "live": "Live",
+    "details": "Playing details",
+    "queue": "Play queue",
+    "queueCount": "%{smart_count} track |||| %{smart_count} tracks",
+    "moreControls": "More playback controls",
+    "enableEndless": "Enable endless play",
+    "disableEndless": "Disable endless play",
+    "removeFavourite": "Remove from favourites",
     "minutesAgo": "%{smart_count} minute ago |||| %{smart_count} minutes ago"
   },
   "help": {
