@@ -31,6 +31,7 @@ import { history, useNavigationHistory } from '../navigationHistory'
 import LyricsPanel from './LyricsPanel'
 import NowPlayingControls from './NowPlayingControls'
 import { getCurrentPlayingEntry, getNowPlayingCover } from './cover'
+import { getAlbumTrackPath } from './navigation'
 import { useVinylAudioMotion, VINYL_LIGHT_RAYS } from './vinylAudioMotion'
 
 const useStyles = makeStyles(
@@ -356,6 +357,22 @@ const useStyles = makeStyles(
       textOverflow: 'ellipsis',
       textShadow: '0 8px 28px rgba(0,0,0,0.34)',
       whiteSpace: 'nowrap',
+    },
+    heroTitleLink: {
+      color: 'inherit',
+      textDecoration: 'none',
+      transition: theme.transitions.create(['color', 'text-decoration-color']),
+      '&:hover': {
+        color: 'rgba(255,255,255,0.82)',
+        textDecoration: 'underline',
+        textDecorationThickness: '0.06em',
+        textUnderlineOffset: '0.12em',
+      },
+      '&:focus-visible': {
+        borderRadius: 4,
+        outline: '2px solid rgba(255,255,255,0.72)',
+        outlineOffset: 4,
+      },
     },
     heroArtist: {
       color: 'rgba(255,255,255,0.76)',
@@ -793,6 +810,7 @@ const IdentityMetadata = ({ classes, song }) => {
 
 const NowPlaying = () => {
   const translate = useTranslate()
+  const appName = translate('app.name', { _: 'Harmion' })
   const { canGoBack, goBack } = useNavigationHistory()
   const player = useSelector((state) => state.player)
   const instance = usePlaybackInstance()
@@ -814,6 +832,7 @@ const NowPlaying = () => {
   const title = song?.title || currentEntry?.name || ''
   const subtitle = song?.tags?.subtitle
   const fullTitle = title + (subtitle ? ` (${subtitle})` : '')
+  const albumTrackPath = getAlbumTrackPath(song, currentEntry)
   const cover = useMemo(() => getNowPlayingCover(currentEntry), [currentEntry])
   useVinylRotation(recordRef, currentEntry?.uuid, isPlaying)
   useVinylAudioMotion({ instance, isPlaying, rayRefs, sceneRef })
@@ -902,7 +921,7 @@ const NowPlaying = () => {
         onAnimationEnd={handlePageAnimationEnd}
       >
         <Title
-          title={`Navidrome - ${translate('nowPlaying.title', {
+          title={`${appName} - ${translate('nowPlaying.title', {
             _: 'Now Playing',
           })}`}
         />
@@ -928,7 +947,7 @@ const NowPlaying = () => {
       onAnimationEnd={handlePageAnimationEnd}
     >
       <Title
-        title={`Navidrome - ${translate('nowPlaying.title', {
+        title={`${appName} - ${translate('nowPlaying.title', {
           _: 'Now Playing',
         })}`}
       />
@@ -993,7 +1012,19 @@ const NowPlaying = () => {
 
           <div className={classes.identity}>
             <Typography className={classes.heroTitle} component="h1">
-              {fullTitle}
+              {albumTrackPath ? (
+                <Link
+                  aria-label={translate('nowPlaying.openAlbumTrack', {
+                    _: 'Open this track in its album',
+                  })}
+                  className={classes.heroTitleLink}
+                  to={albumTrackPath}
+                >
+                  {fullTitle}
+                </Link>
+              ) : (
+                fullTitle
+              )}
             </Typography>
             <Typography className={classes.heroArtist}>
               {song.artistId ? (

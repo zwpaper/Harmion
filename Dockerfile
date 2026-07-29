@@ -25,7 +25,7 @@ FROM scratch AS xx
 COPY --from=xx-build /out/ /usr/bin/
 
 ########################################################################################################################
-### Build Navidrome UI
+### Build Harmion UI
 FROM --platform=$BUILDPLATFORM public.ecr.aws/docker/library/node:lts-alpine AS ui
 WORKDIR /app
 
@@ -42,7 +42,7 @@ FROM scratch AS ui-bundle
 COPY --from=ui /build /build
 
 ########################################################################################################################
-### Build Navidrome binary for Docker image (dynamic musl, enables native libwebp via dlopen)
+### Build Harmion binary for Docker image (dynamic musl, enables native libwebp via dlopen)
 FROM --platform=$BUILDPLATFORM public.ecr.aws/docker/library/golang:1.26-alpine AS build-alpine
 COPY --from=xx / /
 
@@ -84,7 +84,7 @@ RUN --mount=type=bind,source=. \
 EOT
 
 ########################################################################################################################
-### Build Navidrome binary for standalone distribution (static glibc, cross-compiled)
+### Build Harmion binary for standalone distribution (static glibc, cross-compiled)
 FROM --platform=$BUILDPLATFORM public.ecr.aws/docker/library/golang:1.26-trixie AS base
 RUN apt-get update && apt-get install -y clang lld
 COPY --from=xx / /
@@ -155,8 +155,8 @@ COPY --from=build /out /
 ########################################################################################################################
 ### Build Final Image
 FROM public.ecr.aws/docker/library/alpine:3.20 AS final
-LABEL maintainer="deluan@navidrome.org"
-LABEL org.opencontainers.image.source="https://github.com/navidrome/navidrome"
+LABEL maintainer="Harmion contributors"
+LABEL org.opencontainers.image.source="https://github.com/zwpaper/navidrome"
 
 # Install runtime dependencies
 # - libwebp + symlinks: enables native WebP encoding via purego/dlopen
@@ -166,7 +166,7 @@ RUN apk add -U --no-cache ffmpeg mpv sqlite libwebp libwebpdemux libwebpmux && \
         [ -n "$target" ] && ln -sf "$target" /usr/lib/$lib.so; \
     done
 
-# Copy navidrome binary (musl build for Docker, enables native libwebp)
+# Copy Harmion's compatibility-named navidrome binary (musl build, enables native libwebp)
 COPY --from=build-alpine /out/navidrome /app/
 
 VOLUME ["/data", "/music"]
@@ -181,4 +181,3 @@ WORKDIR /app
 ENV PATH="/app:${PATH}"
 
 ENTRYPOINT ["/app/navidrome"]
-

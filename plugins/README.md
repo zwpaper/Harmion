@@ -1,6 +1,6 @@
-# Navidrome Plugin System
+# Harmion Plugin System
 
-Navidrome supports WebAssembly (Wasm) plugins for extending functionality. Plugins run in a secure sandbox and can provide metadata agents, scrobblers, lyrics providers, audio similarity, and other integrations through host services like scheduling, caching, task queues, WebSockets, and Subsonic API access.
+Harmion supports WebAssembly (Wasm) plugins for extending functionality. Plugins run in a secure sandbox and can provide metadata agents, scrobblers, lyrics providers, audio similarity, and other integrations through host services like scheduling, caching, task queues, WebSockets, and Subsonic API access.
 
 The plugin system is built on **[Extism](https://extism.org/)**, a cross-language framework for building WebAssembly plugins. You can write plugins in any language that Extism supports (Go, Rust, Python, TypeScript, and more) using their Plugin Development Kits (PDKs).
 
@@ -82,7 +82,7 @@ zip -j my-plugin.ndp manifest.json plugin.wasm
 
 ### 3. Install
 
-Copy `my-plugin.ndp` to your Navidrome plugins folder and enable plugins in your config:
+Copy `my-plugin.ndp` to your Harmion plugins folder and enable plugins in your config:
 
 ```toml
 [Plugins]
@@ -96,7 +96,7 @@ Folder = "/path/to/plugins"
 
 ### What is a Plugin?
 
-A Navidrome plugin is an `.ndp` package file (zip archive) containing:
+A Harmion plugin is an `.ndp` package file (zip archive) containing:
 
 1. **`manifest.json`** – Plugin metadata (name, author, version, permissions)
 2. **`plugin.wasm`** – Compiled WebAssembly module with capability functions
@@ -140,7 +140,7 @@ Every plugin must include a `manifest.json` file. Example:
 
 #### Config Definition
 
-The `config` field defines the plugin's configuration schema using [JSON Schema (draft-07)](https://json-schema.org/) and an optional [JSONForms](https://jsonforms.io/) UI schema for rendering in the Navidrome web UI:
+The `config` field defines the plugin's configuration schema using [JSON Schema (draft-07)](https://json-schema.org/) and an optional [JSONForms](https://jsonforms.io/) UI schema for rendering in the Harmion web UI:
 
 ```json
 {
@@ -232,7 +232,7 @@ Integrates with external scrobbling services. All three methods are **required**
 | `nd_scrobbler_now_playing`   | See below             | (none) | Send now playing            |
 | `nd_scrobbler_scrobble`      | See below             | (none) | Submit a scrobble           |
 
-> **Important:** Scrobbler plugins require the `users` permission in their manifest. Scrobble events are only sent for users assigned to the plugin through Navidrome's configuration.
+> **Important:** Scrobbler plugins require the `users` permission in their manifest. Scrobble events are only sent for users assigned to the plugin through Harmion's configuration.
 
 **Manifest permission:**
 
@@ -273,7 +273,7 @@ Integrates with external scrobbling services. All three methods are **required**
 On success, return `0`. On failure, use `pdk.SetError()` with one of these error types:
 
 - `scrobbler(not_authorized)` – User needs to re-authorize
-- `scrobbler(retry_later)` – Temporary failure, Navidrome will retry
+- `scrobbler(retry_later)` – Temporary failure, Harmion will retry
 - `scrobbler(unrecoverable)` – Permanent failure, scrobble discarded
 
 ```go
@@ -348,7 +348,7 @@ Receives WebSocket events. Export any subset of these to handle events from the 
 
 ## Host Services
 
-Host services let your plugin call back into Navidrome for advanced functionality. Each service (except [Config](#config)) requires declaring the corresponding permission in your manifest.
+Host services let your plugin call back into Harmion for advanced functionality. Each service (except [Config](#config)) requires declaring the corresponding permission in your manifest.
 
 ### Go PDK Setup
 
@@ -701,7 +701,7 @@ for _, lib := range libraries {
 
 ### Artwork
 
-Generate public URLs for Navidrome artwork (albums, artists, tracks, playlists).
+Generate public URLs for Harmion artwork (albums, artists, tracks, playlists).
 
 **Manifest permission:**
 
@@ -732,7 +732,7 @@ url, err := host.ArtworkGetAlbumUrl("album-id", 300)
 
 ### SubsonicAPI
 
-Call Navidrome's Subsonic API internally (no network round-trip).
+Call Harmion's Subsonic API internally (no network round-trip).
 
 **Manifest permission:**
 
@@ -749,7 +749,7 @@ Call Navidrome's Subsonic API internally (no network round-trip).
 }
 ```
 
-> **Important:** The `subsonicapi` permission requires the `users` permission. Which users the plugin can act as is controlled through the Navidrome UI.
+> **Important:** The `subsonicapi` permission requires the `users` permission. Which users the plugin can act as is controlled through the Harmion UI.
 
 **Host functions:**
 
@@ -868,7 +868,7 @@ CacheSize = "200MB"           # Compilation cache size limit
 
 ### Plugin Configuration
 
-Plugin configuration is managed through the Navidrome web UI. Navigate to the Plugins page, select a plugin, and edit its configuration as key-value pairs.
+Plugin configuration is managed through the Harmion web UI. Navigate to the Plugins page, select a plugin, and edit its configuration as key-value pairs.
 
 Access configuration values in your plugin:
 
@@ -909,7 +909,7 @@ zip -j my-plugin.ndp manifest.json plugin.wasm
 
 #### Using Go PDK Packages
 
-Navidrome provides type-safe Go packages for each capability and host service in `plugins/pdk/go/`. Instead of manually exporting functions with `//go:wasmexport`, use the `Register()` pattern:
+Harmion provides type-safe Go packages for each capability and host service in `plugins/pdk/go/`. Instead of manually exporting functions with `//go:wasmexport`, use the `Register()` pattern:
 
 ```go
 package main
@@ -1062,7 +1062,7 @@ Plugins run in a secure WebAssembly sandbox provided by [Extism](https://extism.
 3. **No Network Listeners** – Plugins cannot bind ports
 4. **Config Isolation** – Plugins only receive their own config section
 5. **Memory Limits** – Controlled by the WebAssembly runtime
-6. **User-Scoped Authorization** – Plugins with `subsonicapi` or `scrobbler` capabilities can only access/receive events for users assigned to them through Navidrome's configuration
+6. **User-Scoped Authorization** – Plugins with `subsonicapi` or `scrobbler` capabilities can only access/receive events for users assigned to them through Harmion's configuration
 7. **Users Permission** – Plugins requesting user access must be explicitly configured with allowed users; sensitive data (passwords, emails) is never exposed
 
 ---
@@ -1071,13 +1071,13 @@ Plugins run in a secure WebAssembly sandbox provided by [Extism](https://extism.
 
 ### Auto-Reload
 
-With `AutoReload = true`, Navidrome watches the plugins folder and automatically detects when `.ndp` files are added, modified, or removed. When a plugin file changes, the plugin is disabled and its metadata is re-read from the archive.
+With `AutoReload = true`, Harmion watches the plugins folder and automatically detects when `.ndp` files are added, modified, or removed. When a plugin file changes, the plugin is disabled and its metadata is re-read from the archive.
 
-If `AutoReload` is disabled, Navidrome needs to be restarted to pick up plugin changes.
+If `AutoReload` is disabled, Harmion needs to be restarted to pick up plugin changes.
 
 ### Enabling/Disabling Plugins
 
-Plugins can be enabled/disabled via the Navidrome UI. The plugin state is persisted in the database.
+Plugins can be enabled/disabled via the Harmion UI. The plugin state is persisted in the database.
 
 ### Important Notes
 

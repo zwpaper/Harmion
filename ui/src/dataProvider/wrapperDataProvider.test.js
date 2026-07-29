@@ -87,4 +87,28 @@ describe('wrapperDataProvider', () => {
       )
     })
   })
+
+  describe('update song metadata', () => {
+    it('sends editable metadata to the admin song endpoint', async () => {
+      const data = {
+        title: 'New title',
+        artist: 'New artist',
+        album: 'New album',
+      }
+      mockHttpClient.mockResolvedValue({
+        json: { id: 'song-1', ...data },
+      })
+
+      const result = await wrapperDataProvider.updateSongMetadata(
+        'song-1',
+        data,
+      )
+
+      expect(mockHttpClient).toHaveBeenCalledWith('/api/song/song-1', {
+        method: 'PUT',
+        body: JSON.stringify(data),
+      })
+      expect(result).toEqual({ data: { id: 'song-1', ...data } })
+    })
+  })
 })

@@ -25,7 +25,7 @@ func (api *Router) serverName() string {
 	if conf.Server.Jellyfin.ServerName != "" {
 		return conf.Server.Jellyfin.ServerName
 	}
-	return fmt.Sprintf("Navidrome %s", consts.Version)
+	return fmt.Sprintf("%s %s", consts.DisplayName, consts.Version)
 }
 
 // serverID returns a stable Id that survives restarts, get-or-created in the Property table.

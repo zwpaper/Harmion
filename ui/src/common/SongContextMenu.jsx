@@ -9,7 +9,9 @@ import {
 } from 'react-admin'
 import { IconButton, Menu, MenuItem } from '@material-ui/core'
 import { makeStyles } from '@material-ui/core/styles'
+import EditIcon from '@material-ui/icons/Edit'
 import MoreVertIcon from '@material-ui/icons/MoreVert'
+import QueuePlayNextIcon from '@material-ui/icons/QueuePlayNext'
 import { MdQuestionMark } from 'react-icons/md'
 import clsx from 'clsx'
 import {
@@ -27,6 +29,7 @@ import config from '../config'
 import { playSimilar } from './playbackActions.js'
 import { formatBytes } from '../utils'
 import { useRedirect } from 'react-admin'
+import { SongEditDialog } from './SongEditDialog'
 
 const useStyles = makeStyles({
   noWrap: {
@@ -34,7 +37,7 @@ const useStyles = makeStyles({
   },
 })
 
-const MoreButton = ({ record, onClick, info }) => {
+const MoreButton = ({ record, onClick, info, label }) => {
   const handleClick = record.missing
     ? (e) => {
         info.action(record)
@@ -42,7 +45,12 @@ const MoreButton = ({ record, onClick, info }) => {
       }
     : onClick
   return (
-    <IconButton onClick={handleClick} size={'small'}>
+    <IconButton
+      aria-label={label}
+      onClick={handleClick}
+      size={'small'}
+      title={label}
+    >
       {record?.missing ? (
         <MdQuestionMark fontSize={'large'} />
       ) : (
@@ -68,6 +76,7 @@ export const SongContextMenu = ({
   const [playlistAnchorEl, setPlaylistAnchorEl] = useState(null)
   const [playlists, setPlaylists] = useState([])
   const [playlistsLoaded, setPlaylistsLoaded] = useState(false)
+  const [editOpen, setEditOpen] = useState(false)
   const { permissions } = usePermissions()
   const redirect = useRedirect()
 
@@ -76,11 +85,6 @@ export const SongContextMenu = ({
       enabled: true,
       label: translate('resources.song.actions.playNow'),
       action: (record) => dispatch(setTrack(record)),
-    },
-    playNext: {
-      enabled: true,
-      label: translate('resources.song.actions.playNext'),
-      action: (record) => dispatch(playNext({ [record.id]: record })),
     },
     addToQueue: {
       enabled: true,
@@ -237,6 +241,23 @@ export const SongContextMenu = ({
   }
 
   const present = !record.missing
+  const songId = record.mediaFileId || record.id
+  const playNextLabel = translate('resources.song.actions.playNext')
+  const editLabel = translate('resources.song.actions.edit', {
+    _: 'Edit track information',
+  })
+
+  const handlePlayNext = (event) => {
+    event.preventDefault()
+    dispatch(playNext({ [songId]: { ...record, id: songId } }))
+    event.stopPropagation()
+  }
+
+  const handleEdit = (event) => {
+    event.preventDefault()
+    setEditOpen(true)
+    event.stopPropagation()
+  }
 
   return (
     <span className={clsx(classes.noWrap, className)}>
@@ -245,7 +266,34 @@ export const SongContextMenu = ({
         resource={resource}
         visible={config.enableFavourites && showLove && present}
       />
-      <MoreButton record={record} onClick={handleClick} info={options.info} />
+      <IconButton
+        aria-label={playNextLabel}
+        disabled={!present}
+        onClick={handlePlayNext}
+        size="small"
+        title={playNextLabel}
+      >
+        <QueuePlayNextIcon fontSize="small" />
+      </IconButton>
+      {permissions === 'admin' && (
+        <IconButton
+          aria-label={editLabel}
+          disabled={!present}
+          onClick={handleEdit}
+          size="small"
+          title={editLabel}
+        >
+          <EditIcon fontSize="small" />
+        </IconButton>
+      )}
+      <MoreButton
+        record={record}
+        onClick={handleClick}
+        info={options.info}
+        label={translate('resources.song.actions.more', {
+          _: 'More actions',
+        })}
+      />
       <Menu
         id={'menu' + record.id}
         anchorEl={anchorEl}
@@ -295,6 +343,13 @@ export const SongContextMenu = ({
           </MenuItem>
         ))}
       </Menu>
+      {permissions === 'admin' && (
+        <SongEditDialog
+          onClose={() => setEditOpen(false)}
+          open={editOpen}
+          record={record}
+        />
+      )}
     </span>
   )
 }

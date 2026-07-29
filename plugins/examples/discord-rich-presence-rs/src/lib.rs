@@ -171,7 +171,7 @@ impl Scrobbler for DiscordPlugin {
             &user_token,
             rpc::Activity {
                 application: client_id.clone(),
-                name: "Navidrome".to_string(),
+                name: "Harmion".to_string(),
                 activity_type: 2, // Listening
                 details: req.track.title.clone(),
                 state: req.track.artist.clone(),

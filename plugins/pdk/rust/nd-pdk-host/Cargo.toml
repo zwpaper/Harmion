@@ -2,7 +2,7 @@
 name = "nd-pdk-host"
 version = "0.1.0"
 edition = "2021"
-description = "Navidrome host function wrappers for Rust plugins"
+description = "Harmion host function wrappers for Rust plugins"
 authors = ["Navidrome Team"]
 license = "GPL-3.0"
 readme = "README.md"

@@ -132,7 +132,7 @@ var getPrometheusMetrics = sync.OnceValue(func() *prometheusMetrics {
 		versionInfo: prometheus.NewGaugeVec(
 			prometheus.GaugeOpts{
 				Name: "navidrome_info",
-				Help: "Information about Navidrome version",
+				Help: "Information about Harmion version",
 			},
 			[]string{"version"},
 		),

@@ -26,18 +26,23 @@ const mockDispatch = vi.fn()
 vi.mock('react-redux', () => ({ useDispatch: () => mockDispatch }))
 
 const getPlaylistsMock = vi.fn()
+const updateSongMetadataMock = vi.fn()
 const mockNotify = vi.fn()
+const mockRefresh = vi.fn()
 
 vi.mock('react-admin', async (importOriginal) => {
   const actual = await importOriginal()
   return {
     ...actual,
     useNotify: () => mockNotify,
+    usePermissions: () => ({ permissions: 'admin' }),
+    useRefresh: () => mockRefresh,
     useRedirect: () => (url) => {
       window.location.hash = `#${url}`
     },
     useDataProvider: () => ({
       getPlaylists: getPlaylistsMock,
+      updateSongMetadata: updateSongMetadataMock,
       inspect: vi.fn().mockResolvedValue({
         data: { rawTags: {} },
       }),
@@ -52,6 +57,7 @@ describe('SongContextMenu', () => {
     getPlaylistsMock.mockResolvedValue({
       data: [{ id: 'pl1', name: 'Pl 1' }],
     })
+    updateSongMetadataMock.mockResolvedValue({ data: {} })
     subsonic.getSimilarSongs2.mockResolvedValue({
       json: {
         'subsonic-response': {
@@ -62,13 +68,71 @@ describe('SongContextMenu', () => {
     })
   })
 
+  it('exposes Play Next directly instead of in the overflow menu', async () => {
+    render(
+      <TestContext>
+        <SongContextMenu
+          record={{ id: 'song1', title: 'Song 1', size: 1 }}
+          resource="song"
+        />
+      </TestContext>,
+    )
+
+    fireEvent.click(screen.getByLabelText(/resources\.song\.actions\.playNext/))
+    expect(mockDispatch).toHaveBeenCalledWith(
+      expect.objectContaining({
+        type: 'PLAYER_PLAY_NEXT',
+        data: { song1: expect.objectContaining({ id: 'song1' }) },
+      }),
+    )
+
+    fireEvent.click(screen.getByLabelText(/resources\.song\.actions\.more/))
+    await waitFor(() =>
+      screen.getByText(/resources\.song\.actions\.showInPlaylist/),
+    )
+    expect(
+      screen.queryByText(/^resources\.song\.actions\.playNext$/),
+    ).toBeNull()
+  })
+
+  it('edits track metadata from the direct edit button', async () => {
+    render(
+      <TestContext>
+        <SongContextMenu
+          record={{
+            id: 'song1',
+            title: 'Old title',
+            artist: 'Artist',
+            album: 'Album',
+            size: 1,
+          }}
+          resource="song"
+        />
+      </TestContext>,
+    )
+
+    fireEvent.click(screen.getByLabelText(/resources\.song\.actions\.edit/))
+    fireEvent.change(screen.getByDisplayValue('Old title'), {
+      target: { value: 'New title' },
+    })
+    fireEvent.click(screen.getByText('ra.action.save'))
+
+    await waitFor(() =>
+      expect(updateSongMetadataMock).toHaveBeenCalledWith(
+        'song1',
+        expect.objectContaining({ title: 'New title' }),
+      ),
+    )
+    expect(mockRefresh).toHaveBeenCalled()
+  })
+
   it('navigates to playlist when selected', async () => {
     render(
       <TestContext>
         <SongContextMenu record={{ id: 'song1', size: 1 }} resource="song" />
       </TestContext>,
     )
-    fireEvent.click(screen.getAllByRole('button')[1])
+    fireEvent.click(screen.getByLabelText(/resources\.song\.actions\.more/))
     await waitFor(() =>
       screen.getByText(/resources\.song\.actions\.showInPlaylist/),
     )
@@ -91,7 +155,7 @@ describe('SongContextMenu', () => {
     )
 
     // Open main menu
-    fireEvent.click(screen.getAllByRole('button')[1])
+    fireEvent.click(screen.getByLabelText(/resources\.song\.actions\.more/))
     await waitFor(() =>
       screen.getByText(/resources\.song\.actions\.showInPlaylist/),
     )
@@ -119,7 +183,7 @@ describe('SongContextMenu', () => {
       </TestContext>,
     )
 
-    fireEvent.click(screen.getAllByRole('button')[1])
+    fireEvent.click(screen.getByLabelText(/resources\.song\.actions\.more/))
     await waitFor(() =>
       screen.getByText(/resources\.song\.actions\.showInPlaylist/),
     )
@@ -138,7 +202,7 @@ describe('SongContextMenu', () => {
         </TestContext>,
       )
 
-      fireEvent.click(screen.getAllByRole('button')[1])
+      fireEvent.click(screen.getByLabelText(/resources\.song\.actions\.more/))
       await waitFor(() =>
         screen.getByText(/resources\.song\.actions\.instantMix/),
       )
@@ -163,7 +227,7 @@ describe('SongContextMenu', () => {
         </TestContext>,
       )
 
-      fireEvent.click(screen.getAllByRole('button')[1])
+      fireEvent.click(screen.getByLabelText(/resources\.song\.actions\.more/))
       await waitFor(() =>
         screen.getByText(/resources\.song\.actions\.instantMix/),
       )
@@ -198,7 +262,7 @@ describe('SongContextMenu', () => {
         </TestContext>,
       )
 
-      fireEvent.click(screen.getAllByRole('button')[1])
+      fireEvent.click(screen.getByLabelText(/resources\.song\.actions\.more/))
       await waitFor(() =>
         screen.getByText(/resources\.song\.actions\.instantMix/),
       )

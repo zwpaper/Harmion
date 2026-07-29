@@ -271,7 +271,7 @@ func (c *lrclibClient) getJSONOnce(ctx context.Context, path string, params url.
 		return err
 	}
 	req.Header.Set("Accept", "application/json")
-	req.Header.Set("User-Agent", consts.HTTPUserAgent+" (https://www.navidrome.org)")
+	req.Header.Set("User-Agent", consts.HTTPUserAgent+" (https://github.com/zwpaper/navidrome)")
 
 	resp, err := c.httpClient.Do(req)
 	c.lastRequestAt = c.now()

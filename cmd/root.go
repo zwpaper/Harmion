@@ -35,9 +35,9 @@ var (
 
 	rootCmd = &cobra.Command{
 		Use:   "navidrome",
-		Short: "Navidrome is a self-hosted music server and streamer",
-		Long: `Navidrome is a self-hosted music server and streamer.
-Complete documentation is available at https://www.navidrome.org/docs`,
+		Short: "Harmion is a self-hosted music server and streamer",
+		Long: `Harmion is a self-hosted music server and streamer.
+Harmion is a GPL-3.0-licensed fork of Navidrome: https://github.com/navidrome/navidrome`,
 		PersistentPreRun: func(cmd *cobra.Command, args []string) {
 			preRun()
 		},
@@ -51,7 +51,7 @@ Complete documentation is available at https://www.navidrome.org/docs`,
 	}
 )
 
-// Execute runs the root cobra command, which will start the Navidrome server by calling the runNavidrome function.
+// Execute runs the root cobra command, which starts the Harmion server by calling the runNavidrome function.
 func Execute() {
 	ctx, cancel := mainContext(context.Background())
 	defer cancel()
@@ -70,10 +70,10 @@ func preRun() {
 }
 
 func postRun() {
-	log.Info("Navidrome stopped, bye.")
+	log.Info("Harmion stopped, bye.")
 }
 
-// runNavidrome is the main entry point for the Navidrome server. It starts all the services and blocks.
+// runNavidrome is the main entry point for the Harmion server. It starts all the services and blocks.
 // If any of the services returns an error, it will log it and exit. If the process receives a signal to exit,
 // it will cancel the context and exit gracefully.
 func runNavidrome(ctx context.Context) {
@@ -97,7 +97,7 @@ func runNavidrome(ctx context.Context) {
 	}
 
 	if err := g.Wait(); err != nil {
-		log.Error("Fatal error in Navidrome. Aborting", err)
+		log.Error("Fatal error in Harmion. Aborting", err)
 	}
 }
 
@@ -111,7 +111,7 @@ func mainContext(ctx context.Context) (context.Context, context.CancelFunc) {
 	)
 }
 
-// startServer starts the Navidrome web server, adding all the necessary routers.
+// startServer starts the Harmion web server, adding all the necessary routers.
 func startServer(ctx context.Context) func() error {
 	return func() error {
 		a := CreateServer()
@@ -301,7 +301,7 @@ func scheduleDBAnalyzer(ctx context.Context) func() error {
 	}
 }
 
-// startScheduler starts the Navidrome scheduler, which is used to run periodic tasks.
+// startScheduler starts the Harmion scheduler, which is used to run periodic tasks.
 func startScheduler(ctx context.Context) func() error {
 	return func() error {
 		log.Info(ctx, "Starting scheduler")
@@ -311,7 +311,7 @@ func startScheduler(ctx context.Context) func() error {
 	}
 }
 
-// startInsightsCollector starts the Navidrome Insight Collector, if configured.
+// startInsightsCollector starts the Harmion Insight Collector, if configured.
 func startInsightsCollector(ctx context.Context) func() error {
 	return func() error {
 		if !conf.Server.EnableInsightsCollector {
@@ -330,7 +330,7 @@ func startInsightsCollector(ctx context.Context) func() error {
 	}
 }
 
-// startPlaybackServer starts the Navidrome playback server, if configured.
+// startPlaybackServer starts the Harmion playback server, if configured.
 // It is responsible for the Jukebox functionality
 func startPlaybackServer(ctx context.Context) func() error {
 	return func() error {
@@ -378,13 +378,13 @@ func init() {
 	_ = viper.BindPFlag("logfile", rootCmd.PersistentFlags().Lookup("logfile"))
 
 	rootCmd.Flags().StringP("address", "a", viper.GetString("address"), "IP address to bind to")
-	rootCmd.Flags().IntP("port", "p", viper.GetInt("port"), "HTTP port Navidrome will listen to")
-	rootCmd.Flags().String("baseurl", viper.GetString("baseurl"), "base URL to configure Navidrome behind a proxy (ex: /music or http://my.server.com)")
+	rootCmd.Flags().IntP("port", "p", viper.GetInt("port"), "HTTP port Harmion will listen to")
+	rootCmd.Flags().String("baseurl", viper.GetString("baseurl"), "base URL to configure Harmion behind a proxy (ex: /music or http://my.server.com)")
 	rootCmd.Flags().String("tlscert", viper.GetString("tlscert"), "optional path to a TLS cert file (enables HTTPS listening)")
 	rootCmd.Flags().String("unixsocketperm", viper.GetString("unixsocketperm"), "optional file permission for the unix socket")
 	rootCmd.Flags().String("tlskey", viper.GetString("tlskey"), "optional path to a TLS key file (enables HTTPS listening)")
 
-	rootCmd.Flags().Duration("sessiontimeout", viper.GetDuration("sessiontimeout"), "how long Navidrome will wait before closing web ui idle sessions")
+	rootCmd.Flags().Duration("sessiontimeout", viper.GetDuration("sessiontimeout"), "how long Harmion will wait before closing web UI idle sessions")
 	rootCmd.Flags().Duration("scaninterval", viper.GetDuration("scaninterval"), "how frequently to scan for changes in your music library")
 	rootCmd.Flags().String("uiloginbackgroundurl", viper.GetString("uiloginbackgroundurl"), "URL to a backaground image used in the Login page")
 	rootCmd.Flags().Bool("enabletranscodingconfig", viper.GetBool("enabletranscodingconfig"), "enables transcoding configuration in the UI")

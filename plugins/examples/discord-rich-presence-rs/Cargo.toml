@@ -2,7 +2,7 @@
 name = "discord-rich-presence-rs"
 version = "1.0.0"
 edition = "2021"
-description = "Discord Rich Presence plugin for Navidrome - Rust implementation"
+description = "Discord Rich Presence plugin for Harmion - Rust implementation"
 authors = ["Navidrome Team"]
 license = "GPL-3.0"
 

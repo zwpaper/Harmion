@@ -56,15 +56,15 @@ export default defineConfig({
 // PWA manifest
 function manifest() {
   return {
-    name: 'Navidrome',
-    short_name: 'Navidrome',
+    name: 'Harmion',
+    short_name: 'Harmion',
     description:
-      'Navidrome, an open source web-based music collection server and streamer',
+      'Harmion, an open-source web-based music collection server and streamer',
     categories: ['music', 'entertainment'],
     display: 'standalone',
     start_url: './',
-    background_color: 'white',
-    theme_color: 'blue',
+    background_color: '#08090d',
+    theme_color: '#08090d',
     icons: [
       {
         src: './android-chrome-192x192.png',

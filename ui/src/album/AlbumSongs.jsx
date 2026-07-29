@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react'
+import React, { useEffect, useMemo } from 'react'
 import {
   BulkActionsToolbar,
   FunctionField,
@@ -32,6 +32,7 @@ import {
 import config from '../config'
 import ExpandInfoDialog from '../dialogs/ExpandInfoDialog'
 import { removeAlbumCommentsFromSongs } from './utils.js'
+import { useLocation } from 'react-router-dom'
 
 const useStyles = makeStyles(
   (theme) => ({
@@ -93,7 +94,28 @@ const AlbumSongs = (props) => {
   const classes = useStyles({ isDesktop })
   const dispatch = useDispatch()
   const version = useVersion()
+  const location = useLocation()
+  const highlightedSongId = useMemo(
+    () => new URLSearchParams(location.search).get('track'),
+    [location.search],
+  )
   useResourceRefresh('song', 'album')
+
+  useEffect(() => {
+    if (
+      !highlightedSongId ||
+      !ids.some((id) => String(id) === highlightedSongId)
+    ) {
+      return
+    }
+    const frame = window.requestAnimationFrame(() => {
+      const row = Array.from(document.querySelectorAll('[data-song-id]')).find(
+        (element) => element.dataset.songId === highlightedSongId,
+      )
+      row?.scrollIntoView({ block: 'center', behavior: 'smooth' })
+    })
+    return () => window.cancelAnimationFrame(frame)
+  }, [highlightedSongId, ids, version])
 
   const toggleableFields = useMemo(() => {
     return {
@@ -188,6 +210,7 @@ const AlbumSongs = (props) => {
             rowClick={(id) => dispatch(playTracks(data, ids, id))}
             {...props}
             hasBulkActions={true}
+            highlightedSongId={highlightedSongId}
             showDiscSubtitles={true}
             contextAlwaysVisible={!isDesktop}
             classes={{ row: classes.row }}

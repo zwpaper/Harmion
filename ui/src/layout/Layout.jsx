@@ -91,13 +91,12 @@ const useStyles = makeStyles((theme) => ({
     '& .MuiAppBar-root': {
       backdropFilter: (props) =>
         props.fitViewport ? 'blur(24px) saturate(1.15)' : undefined,
-      backgroundColor: (props) =>
-        props.fitViewport ? '#07070a !important' : undefined,
-      backgroundImage: (props) => (props.fitViewport ? 'none' : undefined),
+      backgroundColor: '#08090d !important',
+      backgroundImage: 'none',
       borderBottom: (props) =>
         props.fitViewport ? '1px solid rgba(255,255,255,0.045)' : undefined,
       boxShadow: (props) => (props.fitViewport ? 'none' : undefined),
-      color: (props) => (props.fitViewport ? '#fff' : undefined),
+      color: '#fff',
     },
     '& .MuiDrawer-paper': {
       backdropFilter: (props) =>

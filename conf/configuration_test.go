@@ -275,7 +275,7 @@ var _ = Describe("Configuration", func() {
 			// Attempt to load config as root user - should fail before creating directories
 			Expect(func() {
 				conf.Load(true)
-			}).To(PanicWith(ContainSubstring("EnforceNonRootUser is enabled but Navidrome is running as root")))
+			}).To(PanicWith(ContainSubstring("EnforceNonRootUser is enabled but Harmion is running as root")))
 
 			// Verify that the data folder was NOT created
 			Expect(nonExistentDataFolder).ToNot(BeAnExistingFile())

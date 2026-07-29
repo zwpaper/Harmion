@@ -1,7 +1,7 @@
-# Navidrome Plugin Development Kit for Go
+# Harmion Plugin Development Kit for Go
 
-This directory contains the auto-generated Go PDK (Plugin Development Kit) for building Navidrome plugins.
-The PDK provides both **host function wrappers** for interacting with Navidrome and 
+This directory contains the auto-generated Go PDK (Plugin Development Kit) for building Harmion plugins.
+The PDK provides both **host function wrappers** for interacting with Harmion and
 **capability interfaces** for implementing plugin functionality.
 
 ## ⚠️ Auto-Generated Code
@@ -18,7 +18,7 @@ make gen
 
 This is a consolidated Go module that includes:
 
-- `host/` - Host function wrappers for calling Navidrome services from plugins
+- `host/` - Host function wrappers for calling Harmion services from plugins
 - `lifecycle/` - Plugin lifecycle hooks (initialization)
 - `metadata/` - Metadata agent capability for artist/album info
 - `scheduler/` - Scheduler callback capability for scheduled tasks
@@ -68,7 +68,7 @@ func main() {}
 
 ## Host Services
 
-The `host` package provides wrappers for calling Navidrome's host services:
+The `host` package provides wrappers for calling Harmion's host services:
 
 | Service       | Description                                        |
 |---------------|----------------------------------------------------|

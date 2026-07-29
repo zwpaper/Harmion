@@ -1,6 +1,6 @@
 # Crypto Ticker Plugin
 
-This is a WebSocket-based WASM plugin for Navidrome that displays real-time cryptocurrency prices from Coinbase.
+This is a WebSocket-based WASM plugin for Harmion that displays real-time cryptocurrency prices from Coinbase.
 
 ## Features
 
@@ -12,7 +12,7 @@ This is a WebSocket-based WASM plugin for Navidrome that displays real-time cryp
 
 ## Configuration
 
-Configure in the Navidrome UI (Settings → Plugins → crypto-ticker):
+Configure in the Harmion UI (Settings → Plugins → crypto-ticker):
 
 | Key       | Description                                                          | Default   |
 |-----------|----------------------------------------------------------------------|-----------|
@@ -46,7 +46,7 @@ make crypto-ticker.ndp
 
 ## Installation
 
-Copy the resulting `crypto-ticker.ndp` to your Navidrome plugins folder.
+Copy the resulting `crypto-ticker.ndp` to your Harmion plugins folder.
 
 ## Example Output
 
@@ -73,7 +73,7 @@ Copy the resulting `crypto-ticker.ndp` to your Navidrome plugins folder.
 
 ## PDK
 
-This plugin imports the Navidrome PDK subpackages directly:
+This plugin imports the Harmion PDK subpackages directly:
 
 ```go
 import (

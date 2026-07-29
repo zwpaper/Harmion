@@ -19,10 +19,11 @@ const useStyles = makeStyles({
 const Personal = () => {
   const translate = useTranslate()
   const classes = useStyles()
+  const appName = translate('app.name', { _: 'Harmion' })
 
   return (
     <Card className={classes.root}>
-      <Title title={'Navidrome - ' + translate('menu.personal.name')} />
+      <Title title={appName + ' - ' + translate('menu.personal.name')} />
       <SimpleForm toolbar={null} variant={'outlined'}>
         <SelectTheme />
         <SelectLanguage />

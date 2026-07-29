@@ -1,11 +1,11 @@
-# OIDC Authentication in Navidrome
+# OIDC Authentication in Harmion
 
-This guide explains how to configure OpenID Connect (OIDC) authentication in Navidrome, allowing users to log in using external identity providers like Google, Azure AD, Keycloak, Auth0, and others.
+This guide explains how to configure OpenID Connect (OIDC) authentication in Harmion, allowing users to log in using external identity providers like Google, Azure AD, Keycloak, Auth0, and others.
 
 ## Features
 
 - **Single Sign-On (SSO)**: Users can log in using their existing accounts from supported OIDC providers
-- **Automatic User Creation**: Users are automatically created in Navidrome when they first log in via OIDC
+- **Automatic User Creation**: Users are automatically created in Harmion when they first log in via OIDC
 - **Fallback Authentication**: Traditional username/password authentication remains available
 - **Security**: Uses standard OAuth2/OIDC flows with proper state validation
 
@@ -21,7 +21,7 @@ Enabled = true
 IssuerURL = "https://your-provider.example.com"
 ClientID = "your-client-id"
 ClientSecret = "your-client-secret"
-RedirectURI = "https://your-navidrome.example.com/auth/oidc/callback"
+RedirectURI = "https://your-harmion.example.com/auth/oidc/callback"
 Scopes = ["openid", "profile", "email", "groups"]
 AdminGroup = "ADMIN"
 ```
@@ -35,7 +35,7 @@ export ND_OIDC_ENABLED=true
 export ND_OIDC_ISSUERURL="https://your-provider.example.com"
 export ND_OIDC_CLIENTID="your-client-id"
 export ND_OIDC_CLIENTSECRET="your-client-secret"
-export ND_OIDC_REDIRECTURI="https://your-navidrome.example.com/auth/oidc/callback"
+export ND_OIDC_REDIRECTURI="https://your-harmion.example.com/auth/oidc/callback"
 export ND_OIDC_SCOPES="openid,profile,email,groups"
 export ND_OIDC_ADMINGROUP="ADMIN"
 ```
@@ -48,9 +48,9 @@ export ND_OIDC_ADMINGROUP="ADMIN"
 [OIDC]
 Enabled = true
 IssuerURL = "https://your-keycloak.example.com/auth/realms/your-realm"
-ClientID = "navidrome"
+ClientID = "harmion"
 ClientSecret = "your-client-secret"
-RedirectURI = "https://your-navidrome.example.com/auth/oidc/callback"
+RedirectURI = "https://your-harmion.example.com/auth/oidc/callback"
 ```
 
 ### Google
@@ -61,7 +61,7 @@ Enabled = true
 IssuerURL = "https://accounts.google.com"
 ClientID = "your-google-client-id.apps.googleusercontent.com"
 ClientSecret = "your-google-client-secret"
-RedirectURI = "https://your-navidrome.example.com/auth/oidc/callback"
+RedirectURI = "https://your-harmion.example.com/auth/oidc/callback"
 ```
 
 ### Azure AD
@@ -72,7 +72,7 @@ Enabled = true
 IssuerURL = "https://login.microsoftonline.com/your-tenant-id/v2.0"
 ClientID = "your-azure-app-id"
 ClientSecret = "your-azure-client-secret"
-RedirectURI = "https://your-navidrome.example.com/auth/oidc/callback"
+RedirectURI = "https://your-harmion.example.com/auth/oidc/callback"
 ```
 
 ### Auth0
@@ -83,7 +83,7 @@ Enabled = true
 IssuerURL = "https://your-domain.auth0.com"
 ClientID = "your-auth0-client-id"
 ClientSecret = "your-auth0-client-secret"
-RedirectURI = "https://your-navidrome.example.com/auth/oidc/callback"
+RedirectURI = "https://your-harmion.example.com/auth/oidc/callback"
 ```
 
 ## Provider Setup
@@ -91,13 +91,13 @@ RedirectURI = "https://your-navidrome.example.com/auth/oidc/callback"
 ### General Steps
 
 1. **Create an OIDC Application** in your identity provider
-2. **Configure the Redirect URI** to `https://your-navidrome.example.com/auth/oidc/callback`
+2. **Configure the Redirect URI** to `https://your-harmion.example.com/auth/oidc/callback`
 3. **Note down the Client ID and Client Secret**
 4. **Find the Issuer URL** (usually in the provider's documentation)
 
 ### Required Scopes
 
-Navidrome requires the following scopes:
+Harmion requires the following scopes:
 
 - `openid` - Required for OIDC
 - `profile` - To get user's name

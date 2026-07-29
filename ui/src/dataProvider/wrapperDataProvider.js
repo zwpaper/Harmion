@@ -221,6 +221,12 @@ const wrapperDataProvider = {
       data: json,
     }))
   },
+  updateSongMetadata: (songId, data) => {
+    return httpClient(`${REST_URL}/song/${songId}`, {
+      method: 'PUT',
+      body: JSON.stringify(data),
+    }).then(({ json }) => ({ data: json }))
+  },
 }
 
 export default wrapperDataProvider

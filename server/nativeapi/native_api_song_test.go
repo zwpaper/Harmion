@@ -209,7 +209,7 @@ var _ = Describe("Song Endpoints", func() {
 		})
 	})
 
-	Describe("Song endpoints are read-only", func() {
+	Describe("Song write endpoints", func() {
 		Context("POST /song", func() {
 			It("should not be available (songs are not persistable)", func() {
 				newSong := model.MediaFile{
@@ -229,21 +229,58 @@ var _ = Describe("Song Endpoints", func() {
 		})
 
 		Context("PUT /song/{id}", func() {
-			It("should not be available (songs are not persistable)", func() {
-				updatedSong := model.MediaFile{
-					ID:       "song-1",
-					Title:    "Updated Song",
-					Artist:   "Updated Artist",
-					Album:    "Updated Album",
-					Duration: 250.0,
-				}
-
-				body, _ := json.Marshal(updatedSong)
+			It("rejects metadata updates from non-admin users", func() {
+				body, _ := json.Marshal(songMetadataUpdate{Title: "Updated Song"})
 				req := createAuthenticatedRequest("PUT", "/song/song-1", body)
 				router.ServeHTTP(w, req)
 
-				// Should return 405 Method Not Allowed or 404 Not Found
-				Expect(w.Code).To(Equal(http.StatusMethodNotAllowed))
+				Expect(w.Code).To(Equal(http.StatusForbidden))
+			})
+
+			It("updates editable metadata for admin users", func() {
+				admin := testUser
+				admin.ID = "admin-1"
+				admin.UserName = "admin"
+				admin.IsAdmin = true
+				Expect(userRepo.Put(&admin)).To(Succeed())
+
+				bpm := 128
+				body, _ := json.Marshal(songMetadataUpdate{
+					Title:         "Updated Song",
+					Artist:        "Updated Artist",
+					Album:         "Updated Album",
+					AlbumArtist:   "Updated Album Artist",
+					Genre:         "Electronic",
+					Year:          2026,
+					TrackNumber:   3,
+					DiscNumber:    2,
+					DiscSubtitle:  "Bonus",
+					Comment:       "Updated comment",
+					BPM:           &bpm,
+					CatalogNumber: "CAT-123",
+				})
+				req := createUnauthenticatedRequest("PUT", "/song/song-1", body)
+				token, err := auth.CreateToken(&admin)
+				Expect(err).ToNot(HaveOccurred())
+				req.Header.Set(consts.UIAuthorizationHeader, "Bearer "+token)
+				router.ServeHTTP(w, req)
+
+				Expect(w.Code).To(Equal(http.StatusOK))
+				updated, err := mfRepo.Get("song-1")
+				Expect(err).ToNot(HaveOccurred())
+				Expect(updated.Title).To(Equal("Updated Song"))
+				Expect(updated.Artist).To(Equal("Updated Artist"))
+				Expect(updated.Album).To(Equal("Updated Album"))
+				Expect(updated.AlbumArtist).To(Equal("Updated Album Artist"))
+				Expect(updated.Genre).To(Equal("Electronic"))
+				Expect(updated.Year).To(Equal(2026))
+				Expect(updated.TrackNumber).To(Equal(3))
+				Expect(updated.DiscNumber).To(Equal(2))
+				Expect(updated.DiscSubtitle).To(Equal("Bonus"))
+				Expect(updated.Comment).To(Equal("Updated comment"))
+				Expect(updated.BPM).ToNot(BeNil())
+				Expect(*updated.BPM).To(Equal(128))
+				Expect(updated.CatalogNum).To(Equal("CAT-123"))
 			})
 		})
 

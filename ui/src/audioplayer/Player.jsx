@@ -51,6 +51,7 @@ import { autoDownloadLRCLIB, recordLyrics } from '../lyrics/lrclib'
 const Player = () => {
   const theme = useCurrentTheme()
   const translate = useTranslate()
+  const appName = translate('app.name', { _: 'Harmion' })
   const playerTheme = theme.player?.theme || 'dark'
   const dataProvider = useDataProvider()
   const playerState = useSelector((state) => state.player)
@@ -362,13 +363,13 @@ const Player = () => {
 
   const onAudioProgress = useCallback((info) => {
     if (info.ended) {
-      document.title = 'Navidrome'
+      document.title = appName
     }
 
     if (!info.isRadio && info.currentTime != null) {
       lastPositionMsRef.current = Math.floor(info.currentTime * 1000)
     }
-  }, [])
+  }, [appName])
 
   const onAudioVolumeChange = useCallback(
     // sqrt to compensate for the logarithmic volume
@@ -389,7 +390,7 @@ const Player = () => {
       dispatch(currentPlaying(info))
       if (info.duration) {
         const song = info.song
-        document.title = `${song.title} - ${song.artist} - Navidrome`
+        document.title = `${song.title} - ${song.artist} - ${appName}`
         if (!info.isRadio) {
           const posMs = Math.floor(info.currentTime * 1000)
           lastPositionMsRef.current = posMs
@@ -434,6 +435,7 @@ const Player = () => {
       currentTrackId,
       dispatch,
       downloadLyrics,
+      appName,
       lyricsPreferenceReady,
       recordPlaybackDiagnostic,
       requestTrackLyrics,
@@ -465,7 +467,7 @@ const Player = () => {
         remaining <= 10
       ) {
         // eslint-disable-next-line no-console
-        console.warn('[Navidrome playback] paused near track end', diagnostic)
+        console.warn('[Harmion playback] paused near track end', diagnostic)
       }
       dispatch(currentPlaying(info))
       if (!info.isRadio && currentTrackId) {
@@ -535,7 +537,7 @@ const Player = () => {
       if (!canSkipCorruptTail) {
         // eslint-disable-next-line no-console
         console.error(
-          `[Navidrome playback] media error ${JSON.stringify({
+          `[Harmion playback] media error ${JSON.stringify({
             alreadyRecovered,
             errorCode: diagnostic.media.error.code,
             hasPlayNext,
@@ -563,7 +565,7 @@ const Player = () => {
         )
         // eslint-disable-next-line no-console
         console.warn(
-          '[Navidrome playback] ignoring corrupt track tail and playing next',
+          '[Harmion playback] ignoring corrupt track tail and playing next',
           diagnostic,
         )
         audioInstance.playNext()
@@ -610,7 +612,7 @@ const Player = () => {
   }, [dispatch, currentTrackId])
 
   if (!visible) {
-    document.title = 'Navidrome'
+    document.title = appName
   }
 
   const handlers = useMemo(
@@ -667,7 +669,7 @@ const Player = () => {
           const diagnostic = recordPlaybackDiagnostic('waiting-timeout')
           // eslint-disable-next-line no-console
           console.warn(
-            '[Navidrome playback] no media progress for 5 seconds',
+            '[Harmion playback] no media progress for 5 seconds',
             diagnostic,
           )
         }
@@ -676,7 +678,7 @@ const Player = () => {
     const handleStalled = () => {
       const diagnostic = recordPlaybackDiagnostic('stalled')
       // eslint-disable-next-line no-console
-      console.warn('[Navidrome playback] media download stalled', diagnostic)
+      console.warn('[Harmion playback] media download stalled', diagnostic)
     }
     const handleAbort = () => recordPlaybackDiagnostic('abort')
     const handleEmptied = () => recordPlaybackDiagnostic('emptied')

@@ -81,7 +81,7 @@ func (a *archiver) zipAlbums(ctx context.Context, id string, format string, bitr
 
 func createZipWriter(out io.Writer, format string, bitrate int) *zip.Writer {
 	z := zip.NewWriter(out)
-	comment := "Downloaded from Navidrome"
+	comment := "Downloaded from Harmion"
 	if format != "raw" && format != "" {
 		comment = fmt.Sprintf("%s, transcoded to %s %dbps", comment, format, bitrate)
 	}

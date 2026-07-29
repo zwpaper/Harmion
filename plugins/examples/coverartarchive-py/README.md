@@ -7,7 +7,7 @@ A Python example plugin that fetches album cover images from the [Cover Art Arch
 - Implements the `nd_get_album_images` method of the MetadataAgent plugin interface
 - Returns front cover images for a given release MBID
 - Returns `not found` if no MBID is provided or no images are found
-- Demonstrates Python plugin development for Navidrome
+- Demonstrates Python plugin development for Harmion
 
 ## Prerequisites
 
@@ -35,7 +35,7 @@ zip -j coverartarchive-py.ndp manifest.json plugin.wasm
 
 ## Installation
 
-1. Copy `coverartarchive-py.ndp` to your Navidrome plugins folder
+1. Copy `coverartarchive-py.ndp` to your Harmion plugins folder
 
 2. Enable plugins in `navidrome.toml`:
    ```toml

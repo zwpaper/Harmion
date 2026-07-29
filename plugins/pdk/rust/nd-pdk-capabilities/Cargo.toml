@@ -2,7 +2,7 @@
 name = "nd-pdk-capabilities"
 version = "0.1.0"
 edition = "2021"
-description = "Navidrome capability wrappers for Rust plugins"
+description = "Harmion capability wrappers for Rust plugins"
 authors = ["Navidrome Team"]
 license = "GPL-3.0"
 

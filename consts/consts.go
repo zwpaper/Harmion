@@ -9,7 +9,9 @@ import (
 )
 
 const (
-	AppName = "navidrome"
+	// AppName is the legacy protocol-facing identifier retained for client compatibility.
+	AppName     = "navidrome"
+	DisplayName = "Harmion"
 
 	DefaultDbPath                 = "navidrome.db?cache=shared&_busy_timeout=15000&_journal_mode=WAL&_foreign_keys=on&synchronous=normal"
 	InitialSetupFlagKey           = "InitialSetup"
@@ -189,7 +191,7 @@ var (
 	}
 )
 
-var HTTPUserAgent = "Navidrome" + "/" + Version
+var HTTPUserAgent = DisplayName + "/" + Version
 
 var (
 	VariousArtists = "Various Artists"

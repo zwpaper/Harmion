@@ -1,5 +1,9 @@
 {
   "languageName": "English",
+  "app": {
+    "name": "Harmion",
+    "fullName": "Harmion Music Server"
+  },
   "navigation": {
     "back": "Go back",
     "forward": "Go forward"
@@ -21,6 +25,11 @@
         "genre": "Genre",
         "compilation": "Compilation",
         "year": "Year",
+        "date": "Recording Date",
+        "originalYear": "Original Year",
+        "originalDate": "Original Date",
+        "releaseYear": "Release Year",
+        "releaseDate": "Release Date",
         "size": "File size",
         "updatedAt": "Updated at",
         "bitRate": "Bit rate",
@@ -30,7 +39,9 @@
         "trackGain": "Track gain",
         "channels": "Channels",
         "disc": "Disc %{discNumber}",
+        "discNumber": "Disc Number",
         "discSubtitle": "Disc Subtitle",
+        "catalogNum": "Catalog Number",
         "starred": "Favourite",
         "comment": "Comment",
         "rating": "Rating",
@@ -54,8 +65,13 @@
         "shuffleAll": "Shuffle All",
         "download": "Download",
         "playNext": "Play Next",
+        "edit": "Edit track information",
+        "more": "More actions",
         "info": "Get Info",
         "instantMix": "Instant Mix"
+      },
+      "notifications": {
+        "updated": "Track information updated"
       }
     },
     "album": {
@@ -420,7 +436,7 @@
   },
   "ra": {
     "auth": {
-      "welcome1": "Thanks for installing Navidrome!",
+      "welcome1": "Thanks for installing Harmion!",
       "welcome2": "To start, create an admin user",
       "confirmPassword": "Confirm Password",
       "buttonCreateAdmin": "Create Admin",
@@ -433,7 +449,7 @@
       "sign_in_with_oidc": "Sign in with SSO",
       "or": "or",
       "logout": "Logout",
-      "insightsCollectionNote": "Navidrome collects anonymous usage data to\nhelp improve the project. Click [here] to learn\nmore and to opt-out if you want"
+      "insightsCollectionNote": "Harmion collects anonymous usage data to\nhelp improve the project. Click [here] to learn\nmore and to opt-out if you want"
     },
     "validation": {
       "invalidChars": "Please only use letters and numbers",
@@ -574,7 +590,7 @@
     "coverRemoveError": "Error removing cover art",
     "note": "NOTE",
     "transcodingDisabled": "Changing the transcoding configuration through the web interface is disabled for security reasons. If you would like to change (edit or add) transcoding options, restart the server with the %{config} configuration option.",
-    "transcodingEnabled": "Navidrome is currently running with %{config}, making it possible to run system commands from the transcoding settings using the web interface. We recommend to disable it for security reasons and only enable it when configuring Transcoding options.",
+    "transcodingEnabled": "Harmion is currently running with %{config}, making it possible to run system commands from the transcoding settings using the web interface. We recommend to disable it for security reasons and only enable it when configuring Transcoding options.",
     "songsAddedToPlaylist": "Added 1 song to playlist |||| Added %{smart_count} songs to playlist",
     "noSimilarSongsFound": "No similar songs found",
     "startingInstantMix": "Loading Instant Mix...",
@@ -587,7 +603,7 @@
     "remove_all_missing_title": "Remove all missing files",
     "remove_all_missing_content": "Are you sure you want to remove all missing files from the database? This will permanently remove any references to them, including their play counts and ratings.",
     "notifications_blocked": "You have blocked Notifications for this site in your browser's settings",
-    "notifications_not_available": "This browser does not support desktop notifications or you are not accessing Navidrome over https",
+    "notifications_not_available": "This browser does not support desktop notifications or you are not accessing Harmion over https",
     "lastfmLinkSuccess": "Last.fm successfully linked and scrobbling enabled",
     "lastfmLinkFailure": "Last.fm could not be linked",
     "lastfmUnlinkSuccess": "Last.fm unlinked and scrobbling disabled",
@@ -679,6 +695,8 @@
     "links": {
       "homepage": "Home page",
       "source": "Source code",
+      "license": "License",
+      "upstream": "Navidrome upstream",
       "featureRequests": "Feature requests",
       "lastInsightsCollection": "Last insights collection",
       "insights": {
@@ -717,6 +735,7 @@
   },
   "nowPlaying": {
     "title": "Now Playing",
+    "openAlbumTrack": "Open this track in its album",
     "empty": "Nothing playing",
     "emptyHint": "Choose a song to start a play queue.",
     "lyrics": "Lyrics",
@@ -747,7 +766,7 @@
     "minutesAgo": "%{smart_count} minute ago |||| %{smart_count} minutes ago"
   },
   "help": {
-    "title": "Navidrome Hotkeys",
+    "title": "Harmion Hotkeys",
     "hotkeys": {
       "show_help": "Show This Help",
       "toggle_menu": "Toggle Menu Side Bar",

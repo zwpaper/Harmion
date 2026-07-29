@@ -1,9 +1,9 @@
 # Jellyfin API
 
 This package implements a subset of the [Jellyfin](https://jellyfin.org/) REST API on top of
-Navidrome's existing library, users, playlists and scrobbling infrastructure. It lets
+Harmion's existing library, users, playlists and scrobbling infrastructure. It lets
 Jellyfin-compatible clients (e.g. [Finamp](https://github.com/jmshrv/finamp),
-[jftui](https://github.com/dylanmtaylor/jftui)) browse and stream a Navidrome library without
+[jftui](https://github.com/dylanmtaylor/jftui)) browse and stream a Harmion library without
 requiring a real Jellyfin server.
 
 It is **not** a full Jellyfin server implementation: only the endpoints needed to browse a music
@@ -18,7 +18,7 @@ The Jellyfin API is disabled by default. Enable it via `navidrome.toml`:
 ```toml
 [Jellyfin]
 Enabled = true
-# Optional: override the server name reported to clients (defaults to "Navidrome <version>")
+# Optional: override the server name reported to clients (defaults to "Harmion <version>")
 ServerName = "My Music Server"
 # Optional: usernames to show in the client login user-picker (default: none). See "Public user list".
 ExposedPublicUsers = "alice, bob"
@@ -48,8 +48,8 @@ since real Jellyfin clients (and `jellyfin-apiclient-python`) send mixed-case pa
 
 ## Authentication
 
-Jellyfin clients authenticate with `POST /Users/AuthenticateByName` using the user's Navidrome
-username/password, and get back an `AccessToken` (a Navidrome JWT). That token is then sent on
+Jellyfin clients authenticate with `POST /Users/AuthenticateByName` using the user's Harmion
+username/password, and get back an `AccessToken` (a Harmion JWT). That token is then sent on
 every subsequent request as the `X-Emby-Token` header (or embedded in the
 `X-Emby-Authorization`/`Authorization` header's `Token="..."` field, or as an `api_key`/`ApiKey`
 query param — all forms are accepted, matching what different clients do).
@@ -72,11 +72,11 @@ ExposedPublicUsers = "alice, bob"
 Only the named users are listed (never the full user table), resolved live per request; a configured
 name that doesn't exist is skipped and logged at `Warn`. Each entry is a minimal DTO (`Name`, `Id`)
 with no `Policy`/`Configuration`, so admin status isn't leaked to unauthenticated callers, and no
-avatar (`PrimaryImageTag` omitted — Navidrome has no per-user profile images).
+avatar (`PrimaryImageTag` omitted — Harmion has no per-user profile images).
 
 ## Players and sessions
 
-Every authenticated request registers (or refreshes) the calling device as a Navidrome player,
+Every authenticated request registers (or refreshes) the calling device as a Harmion player,
 mirroring Subsonic's `getPlayer` — so a Jellyfin client shows up in the players list (and scrobbling
 has a player) as soon as it makes any authenticated call, not only when it reports playback. The
 player id is the device id from `X-Emby-Authorization` (`DeviceId="..."`); the player name is
@@ -87,17 +87,17 @@ skipped, so it doesn't create a nameless player.
 
 ## ID encoding
 
-Navidrome item ids are **hex-encoded at the API boundary** (`dto.EncodeID`/`DecodeID`): every id
+Harmion item ids are **hex-encoded at the API boundary** (`dto.EncodeID`/`DecodeID`): every id
 is hex-encoded on the way out and hex-decoded on the way in. This is required because some clients
 parse ids as radix-16 — Finamp's queue `packIds`, for instance, does `int.parse(chunk, radix:16)`,
-which chokes on Navidrome's base-62 nanoids (e.g. `5QFKvMsJrd57QE2Le2dKKo`). Because a raw MD5 id
+which chokes on Harmion's base-62 nanoids (e.g. `5QFKvMsJrd57QE2Le2dKKo`). Because a raw MD5 id
 from an old migrated library is itself valid hex, correctness depends on every emit path encoding
 and every receive path decoding — see `dto/ids.go`.
 
 ## Multi-library behavior
 
-Jellyfin has no native concept of multiple music libraries the way Navidrome does, so each
-Navidrome library the current user can access is exposed as its own top-level Jellyfin
+Jellyfin has no native concept of multiple music libraries the way Harmion does, so each
+Harmion library the current user can access is exposed as its own top-level Jellyfin
 "CollectionFolder" view (`GET /UserViews`), instead of merging every library into a single view.
 Browsing (`/Items`), artists, and the "Latest" list are all scoped to the libraries the
 authenticated user has access to; a library (or item within it) the user cannot access returns
@@ -156,7 +156,7 @@ Playlists are the main writable surface of this API:
 - **Update** (`POST Playlists/{id}`): with `Ids` present, the track list is **replaced** (Finamp
   uses this for reordering) — an explicit empty `Ids` (`[]`) **clears** the playlist, while an
   omitted `Ids` leaves the tracks untouched and only updates `Name`/`IsPublic`. `IsPublic` maps to
-  Navidrome's `Public` flag, surfaced to clients as `OpenAccess` on `GET Playlists/{id}`.
+  Harmion's `Public` flag, surfaced to clients as `OpenAccess` on `GET Playlists/{id}`.
 - **Cover art**: `POST Items/{id}/Images/Primary` uploads a playlist cover (raw or base64 body,
   JPEG/PNG/WebP/GIF detected by magic number, extension from `Content-Type`); `DELETE` removes it.
   Only playlists are writable through this API — album/artist covers come from tag/sidecar scanning,
@@ -178,18 +178,18 @@ matching Jellyfin's lenient image handling), so it carries no authenticated user
 therefore resolved under an **elevated admin context** — the same approach `core/artwork`'s cache
 warmer uses — so user-scoped items like private playlists still resolve their cover instead of
 falling back to the placeholder. Album, artist, media-file and playlist ids are all resolved to
-their Navidrome `ArtworkID`.
+their Harmion `ArtworkID`.
 
 ## Finamp saved-queue id truncation
 
 Real Jellyfin item ids are GUIDs — 128-bit values, always 32 hex characters. Finamp relies on that
 when persisting its play queue across restarts: `packIds()` bit-packs every id into exactly 16
-bytes. Navidrome ids are longer (nanoid ids can exceed 128 bits, so they cannot be mapped into
+bytes. Harmion ids are longer (nanoid ids can exceed 128 bits, so they cannot be mapped into
 GUIDs), which means Finamp silently stores only the first 16 characters of each id and asks for
 those **truncated ids** back when restoring the queue — item lookups, then streaming, images,
 favorites and playback reports for the restored tracks.
 
-This API compensates server-side (`truncated_ids.go`): a 16-character id — a length no Navidrome
+This API compensates server-side (`truncated_ids.go`): a 16-character id — a length no Harmion
 id family uses — is resolved to the full id by unique-prefix lookup (an indexed range scan;
 ambiguity is detected and fails safe). The `/Items?ids=` batch response echoes the id **as
 requested**, because Finamp matches restored items back to its stored ids, and the other item
@@ -228,7 +228,7 @@ The stream endpoints reuse the same transcode-decision pipeline as the Subsonic 
 Compatibility shim for Jellyfin front-ends that integrate [AudioMuse-AI](https://github.com/NeptuneHub/audiomuse-ai-plugin)
 — e.g. [Symfonium](https://symfonium.app/) can use these endpoints for sonic mixes when
 connected as a Jellyfin client.
-Backed natively by Navidrome's `core/sonic` engine (the `SonicSimilarity` plugin capability) — no
+Backed natively by Harmion's `core/sonic` engine (the `SonicSimilarity` plugin capability) — no
 external AudioMuse-AI backend or proxy is involved. The endpoints are gated on a `SonicSimilarity`
 plugin being loaded, like the Subsonic `sonicSimilarity` OpenSubsonic extension.
 
@@ -242,7 +242,7 @@ plugin being loaded, like the Subsonic `sonicSimilarity` OpenSubsonic extension.
   loaded; otherwise `{"path": [{author, item_id, title, tempo?}], "total_distance": <float>}` (200), or 400
   with `start_song_id and end_song_id are required.` when either id is missing.
 
-`item_id`/`start_song_id`/`end_song_id` are the hex-encoded ids Navidrome hands Jellyfin clients.
+`item_id`/`start_song_id`/`end_song_id` are the hex-encoded ids Harmion hands Jellyfin clients.
 `tempo` comes from the track's BPM when known; the richer AudioMuse per-track features
 (`energy`, `key`, `mood_vector`, `scale`, `other_features`) are not provided. In multi-library
 setups, `find_path`'s `path` and `total_distance` only reflect hops through tracks in libraries
@@ -322,7 +322,7 @@ make test PKG=./server/jellyfin/...
 ## Known limitations
 
 - **Genres are global.** `GET Genres`/`MusicGenres` is not scoped to the current user's
-  libraries (genre tags aren't per-library entities in Navidrome's model).
+  libraries (genre tags aren't per-library entities in Harmion's model).
 - **Artist item-access relies on list-time scoping.** Unlike albums and songs (which each
   belong to exactly one library and are checked against `user.HasLibraryAccess` on every
   fetch), an artist can have content across multiple libraries via `library_artist`, so there's

@@ -2,7 +2,7 @@
 name = "nd-pdk-types"
 version = "0.1.0"
 edition = "2021"
-description = "Navidrome shared plugin data types for Rust"
+description = "Harmion shared plugin data types for Rust"
 authors = ["Navidrome Team"]
 license = "GPL-3.0"
 

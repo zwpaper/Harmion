@@ -1,4 +1,4 @@
-# Navidrome Configuration File Example
+# Harmion Configuration File Example
 # Copy this file to navidrome.toml and modify as needed
 
 # Basic Server Configuration
@@ -50,7 +50,7 @@ AdminGroup = "ADMIN"
 # RedirectURI = "https://your-navidrome.example.com/auth/oidc/callback"
 
 # Other Configuration Options
-UIWelcomeMessage = "Welcome to Navidrome!"
+UIWelcomeMessage = "Welcome to Harmion!"
 DefaultTheme = "Dark"
 DefaultLanguage = ""
 EnableDownloads = true

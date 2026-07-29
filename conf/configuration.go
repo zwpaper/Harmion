@@ -657,7 +657,7 @@ func validateEnforceNonRootUser() error {
 	}
 
 	if getEUID() == 0 {
-		return fmt.Errorf("EnforceNonRootUser is enabled but Navidrome is running as root")
+		return fmt.Errorf("EnforceNonRootUser is enabled but Harmion is running as root")
 	}
 
 	return nil
@@ -966,7 +966,7 @@ func InitConfig(cfgFile string, loadEnvVars bool) {
 
 	err := viper.ReadInConfig()
 	if viper.ConfigFileUsed() != "" && err != nil {
-		logFatal("Navidrome could not open config file:", err)
+		logFatal("Harmion could not open config file:", err)
 	}
 }
 

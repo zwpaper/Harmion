@@ -2,7 +2,7 @@
 name = "webhook-rs"
 version = "1.0.0"
 edition = "2021"
-description = "Navidrome webhook plugin that sends HTTP requests on scrobble events"
+description = "Harmion webhook plugin that sends HTTP requests on scrobble events"
 authors = ["Navidrome Team"]
 license = "GPL-3.0"
 

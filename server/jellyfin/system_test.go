@@ -35,7 +35,7 @@ var _ = Describe("System", func() {
 		Expect(info.Id).ToNot(BeEmpty())
 		Expect(info.Version).To(Equal(jellyfinVersion))
 		Expect(info.ProductName).To(Equal("Jellyfin Server"))
-		Expect(info.ServerName).To(HavePrefix("Navidrome"))
+		Expect(info.ServerName).To(HavePrefix("Harmion"))
 	})
 
 	It("returns authenticated system info with the public fields plus library monitor support", func() {
@@ -53,7 +53,7 @@ var _ = Describe("System", func() {
 		Expect(info.Id).ToNot(BeEmpty())
 		Expect(info.Version).To(Equal(jellyfinVersion))
 		Expect(info.ProductName).To(Equal("Jellyfin Server"))
-		Expect(info.ServerName).To(HavePrefix("Navidrome"))
+		Expect(info.ServerName).To(HavePrefix("Harmion"))
 		Expect(info.SupportsLibraryMonitor).To(BeTrue())
 		Expect(info.HasPendingRestart).To(BeFalse())
 		Expect(info.IsShuttingDown).To(BeFalse())
@@ -85,7 +85,7 @@ var _ = Describe("System", func() {
 		Expect(w.Code).To(Equal(http.StatusOK))
 		Expect(w.Header().Get("Content-Type")).To(ContainSubstring("text/plain"))
 		// Plain text, not a JSON-quoted string: Jellyfin clients expect the bare server name.
-		Expect(w.Body.String()).To(HavePrefix("Navidrome"))
+		Expect(w.Body.String()).To(HavePrefix("Harmion"))
 	})
 
 	It("reports quick connect as disabled", func() {

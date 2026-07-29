@@ -1,11 +1,11 @@
 <?xml version='1.0' encoding='windows-1252'?>
 <?if $(var.Platform) = x64 ?>
-	<?define ProductName = "Navidrome" ?>
+	<?define ProductName = "Harmion" ?>
 	<?define UpgradeCode = "2f154974-1443-41b6-b808-b8be530291b3" ?>
 	<?define PlatformProgramFilesFolder = "ProgramFiles64Folder" ?>
 	<?define Win64 = 'yes' ?>
 <?else ?>
-	<?define ProductName = "Navidrome (x86)" ?>
+	<?define ProductName = "Harmion (x86)" ?>
 	<?define UpgradeCode = "2f0572e4-7e8c-42e7-a186-77f70ec0911a" ?>
 	<?define PlatformProgramFilesFolder = "ProgramFilesFolder" ?>
 	<?define Win64 = "no" ?>
@@ -13,14 +13,14 @@
 <Wix xmlns='http://schemas.microsoft.com/wix/2006/wi'>
 	<?include SettingsDlg.wxs?>
 	<?include Navidrome_UI_Flow.wxs?>
-	<Product Name="$(var.ProductName)" Id="*" UpgradeCode="$(var.UpgradeCode)" Language='1033' Codepage='1252' Version='$(var.Version)' Manufacturer='Deluan'>
+	<Product Name="$(var.ProductName)" Id="*" UpgradeCode="$(var.UpgradeCode)" Language='1033' Codepage='1252' Version='$(var.Version)' Manufacturer='Harmion contributors'>
 
-		<Package Id='*' Keywords='Installer' Description="$(var.ProductName)" Comments='' Manufacturer='Deluan' InstallerVersion='200' Languages='1033' Compressed='yes' SummaryCodepage='1252' InstallScope='perMachine' />
+		<Package Id='*' Keywords='Installer' Description="$(var.ProductName)" Comments='' Manufacturer='Harmion contributors' InstallerVersion='200' Languages='1033' Compressed='yes' SummaryCodepage='1252' InstallScope='perMachine' />
 
 		<MajorUpgrade AllowDowngrades="no" DowngradeErrorMessage="A newer version of $(var.ProductName) is already installed." />
 
 		<Media Id='1' Cabinet='main.cab' EmbedCab='yes' DiskPrompt="CD-ROM #1" />
-		<Property Id='DiskPrompt' Value="Navidrome Install [1]" />
+		<Property Id='DiskPrompt' Value="Harmion Install [1]" />
 		<Property Id="REBOOT" Value="ReallySuppress" />
 
 		<Property Id="ND_PORT" Value="4533" />
@@ -51,7 +51,7 @@
 					<Component Id='MainExecutable' Guid='e645aa06-8bbc-40d6-8d3c-73b4f5b76fd7' Win64="$(var.Win64)">
 						<File Id='NavidromeExe' Name='Navidrome.exe' DiskId='1' Source='navidrome.exe' KeyPath='yes' />
 						<ServiceInstall
-							Description='Navidrome is a self-hosted music server and streamer'
+							Description='Harmion is a self-hosted music server and streamer'
 							ErrorControl='ignore'
 							Name = '$(var.ProductName)'
 							Id='NavidromeService'

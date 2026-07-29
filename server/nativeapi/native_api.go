@@ -69,6 +69,7 @@ func (api *Router) routes() http.Handler {
 		api.addUserPreferencesRoute(r)
 		api.RX(r, "/user", api.users.NewRepository, true)
 		api.R(r, "/song", model.MediaFile{}, false)
+		r.With(adminOnlyMiddleware).Put("/song/{id}", updateSongMetadata(api.ds))
 		api.addLyricsRoutes(r)
 		api.R(r, "/album", model.Album{}, false)
 		api.addArtistRoute(r)

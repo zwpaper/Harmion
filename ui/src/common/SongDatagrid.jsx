@@ -31,7 +31,7 @@ import { AlbumContextMenu } from '../common'
 import { DraggableTypes } from '../consts'
 import { formatFullDate } from '../utils'
 
-const useStyles = makeStyles({
+const useStyles = makeStyles((theme) => ({
   subtitle: {
     whiteSpace: 'nowrap',
     overflow: 'hidden',
@@ -76,7 +76,12 @@ const useStyles = makeStyles({
   contextMenu: {
     visibility: (props) => (props.isDesktop ? 'hidden' : 'visible'),
   },
-})
+  highlightedRow: {
+    backgroundColor: `${theme.palette.primary.main}22 !important`,
+    boxShadow: `inset 4px 0 0 ${theme.palette.primary.main}`,
+    scrollMarginBlock: theme.spacing(12),
+  },
+}))
 
 const DiscSubtitleRow = forwardRef(
   ({ record, onClick, colSpan, contextAlwaysVisible }, ref) => {
@@ -186,6 +191,7 @@ export const SongDatagridRow = ({
   firstTracksOfDiscs,
   contextAlwaysVisible,
   onClickSubset,
+  highlightedSongId,
   className,
   ...rest
 }) => {
@@ -229,6 +235,7 @@ export const SongDatagridRow = ({
     className,
     classes.row,
     record.missing && classes.missingRow,
+    String(record.id) === highlightedSongId && classes.highlightedRow,
   )
   const childCount = fields.length
   return (
@@ -245,6 +252,7 @@ export const SongDatagridRow = ({
       <PureDatagridRow
         ref={dragSongRef}
         record={record}
+        data-song-id={record.id}
         {...rest}
         rowClick={rowClick}
         className={computedClasses}
@@ -270,6 +278,7 @@ SongDatagridRow.defaultProps = {
 const SongDatagridBody = ({
   contextAlwaysVisible,
   showDiscSubtitles,
+  highlightedSongId,
   ...rest
 }) => {
   const dispatch = useDispatch()
@@ -324,6 +333,7 @@ const SongDatagridBody = ({
         <SongDatagridRow
           firstTracksOfDiscs={firstTracksOfDiscs}
           contextAlwaysVisible={contextAlwaysVisible}
+          highlightedSongId={highlightedSongId}
           onClickSubset={playSubset}
         />
       }
@@ -334,6 +344,7 @@ const SongDatagridBody = ({
 export const SongDatagrid = ({
   contextAlwaysVisible,
   showDiscSubtitles,
+  highlightedSongId,
   ...rest
 }) => {
   const classes = useStyles()
@@ -345,6 +356,7 @@ export const SongDatagrid = ({
       body={
         <SongDatagridBody
           contextAlwaysVisible={contextAlwaysVisible}
+          highlightedSongId={highlightedSongId}
           showDiscSubtitles={showDiscSubtitles}
         />
       }
@@ -355,5 +367,6 @@ export const SongDatagrid = ({
 SongDatagrid.propTypes = {
   contextAlwaysVisible: PropTypes.bool,
   showDiscSubtitles: PropTypes.bool,
+  highlightedSongId: PropTypes.string,
   classes: PropTypes.object,
 }

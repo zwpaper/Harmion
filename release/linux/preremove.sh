@@ -14,7 +14,7 @@ remove() {
         printf "1. /etc/navidrome/navidrome.toml (configuration file)\n"
         printf "2. /var/lib/navidrome (database/cache)\n"
         printf "3. /opt/navidrome (default location for music)\n"
-        printf "4. The Navidrome user (user name navidrome)\n"
+        printf "4. The Harmion service user (user name navidrome)\n"
     fi
 }
 
