@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react'
 
 let playbackInstance = null
 const listeners = new Set()
+let playbackAnalyser = null
+const analyserListeners = new Set()
 
 export const setPlaybackInstance = (instance) => {
   if (playbackInstance === instance) return
@@ -19,4 +21,22 @@ export const usePlaybackInstance = () => {
   }, [])
 
   return instance
+}
+
+export const setPlaybackAnalyser = (analysis) => {
+  if (playbackAnalyser === analysis) return
+  playbackAnalyser = analysis
+  analyserListeners.forEach((listener) => listener(analysis))
+}
+
+export const usePlaybackAnalyser = () => {
+  const [analysis, setAnalysis] = useState(playbackAnalyser)
+
+  useEffect(() => {
+    analyserListeners.add(setAnalysis)
+    setAnalysis(playbackAnalyser)
+    return () => analyserListeners.delete(setAnalysis)
+  }, [])
+
+  return analysis
 }

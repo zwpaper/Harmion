@@ -1,7 +1,6 @@
 import React, { useCallback } from 'react'
 import { IconButton, Slider, Tooltip } from '@material-ui/core'
 import { makeStyles } from '@material-ui/core/styles'
-import QueueMusicRoundedIcon from '@material-ui/icons/QueueMusicRounded'
 import RepeatRoundedIcon from '@material-ui/icons/RepeatRounded'
 import RepeatOneRoundedIcon from '@material-ui/icons/RepeatOneRounded'
 import ReplayRoundedIcon from '@material-ui/icons/ReplayRounded'
@@ -14,32 +13,47 @@ import { useDispatch, useSelector } from 'react-redux'
 import { openSaveQueueDialog, setEndless, setPlayMode } from '../actions'
 import { LoveButton } from '../common'
 
-const PLAY_MODES = ['order', 'orderLoop', 'singleLoop', 'shufflePlay']
-
 const useStyles = makeStyles(
   (theme) => ({
     root: {
       alignItems: 'center',
-      borderTop: `1px solid ${theme.palette.divider}`,
       display: 'flex',
       flexWrap: 'wrap',
-      gap: theme.spacing(0.5),
+      gap: theme.spacing(0.75),
       justifyContent: 'center',
-      marginTop: theme.spacing(1.5),
-      paddingTop: theme.spacing(1.5),
+      marginTop: theme.spacing(0.5),
       width: '100%',
     },
     button: {
-      color: theme.palette.text.secondary,
-      height: 40,
-      width: 40,
+      color: 'rgba(255,255,255,0.48)',
+      height: 42,
+      transition: theme.transitions.create(
+        ['background-color', 'color', 'transform'],
+        { duration: 180 },
+      ),
+      width: 42,
       '&:hover': {
-        backgroundColor: theme.palette.action.hover,
-        color: theme.palette.text.primary,
+        backgroundColor: 'rgba(255,255,255,0.09)',
+        color: '#fff',
+        transform: 'translateY(-1px)',
+      },
+      '&.Mui-disabled': {
+        color: 'rgba(255,255,255,0.18)',
       },
     },
     activeButton: {
-      color: theme.palette.primary.main,
+      color: '#fff',
+      position: 'relative',
+      '&:after': {
+        backgroundColor: '#fff',
+        borderRadius: '50%',
+        bottom: 2,
+        content: '""',
+        height: 3,
+        left: 'calc(50% - 1.5px)',
+        position: 'absolute',
+        width: 3,
+      },
     },
     icon: {
       fontSize: 21,
@@ -47,37 +61,34 @@ const useStyles = makeStyles(
     volume: {
       alignItems: 'center',
       display: 'flex',
-      marginLeft: theme.spacing(1),
-      minWidth: 148,
+      marginLeft: theme.spacing(0.75),
+      minWidth: 142,
       [theme.breakpoints.down('xs')]: {
         flexBasis: '100%',
         justifyContent: 'center',
         marginLeft: 0,
-        marginTop: theme.spacing(0.5),
+        marginTop: theme.spacing(0.25),
       },
     },
     volumeSlider: {
-      color: theme.palette.primary.main,
+      color: 'rgba(255,255,255,0.86)',
       marginLeft: theme.spacing(0.75),
       padding: theme.spacing(1.5, 0),
-      width: 96,
+      width: 90,
+      '& .MuiSlider-rail': {
+        backgroundColor: 'rgba(255,255,255,0.18)',
+        opacity: 1,
+      },
+      '& .MuiSlider-thumb': {
+        height: 10,
+        marginLeft: -5,
+        marginTop: -4,
+        width: 10,
+      },
     },
   }),
   { name: 'NDNowPlayingControls' },
 )
-
-const modeIcon = (mode) => {
-  switch (mode) {
-    case 'orderLoop':
-      return <RepeatRoundedIcon />
-    case 'singleLoop':
-      return <RepeatOneRoundedIcon />
-    case 'shufflePlay':
-      return <ShuffleRoundedIcon />
-    default:
-      return <QueueMusicRoundedIcon />
-  }
-}
 
 const NowPlayingControls = ({ currentEntry, instance, muted, volume }) => {
   const classes = useStyles()
@@ -108,7 +119,17 @@ const NowPlayingControls = ({ currentEntry, instance, muted, volume }) => {
         _: 'Add this track to favourites',
       })
   const volumeLabel = translate('player.volumeText', { _: 'Volume' })
-  const modeLabel = translate(`player.playModeText.${effectiveMode}`)
+  const shuffleLabel = translate('player.playModeText.shufflePlay', {
+    _: 'Shuffle',
+  })
+  const repeatLabel = translate(
+    effectiveMode === 'singleLoop'
+      ? 'player.playModeText.singleLoop'
+      : 'player.playModeText.orderLoop',
+    {
+      _: effectiveMode === 'singleLoop' ? 'Repeat one' : 'Repeat',
+    },
+  )
 
   const handleRestart = useCallback(() => {
     if (!instance) return
@@ -116,9 +137,19 @@ const NowPlayingControls = ({ currentEntry, instance, muted, volume }) => {
     instance.play()
   }, [instance])
 
-  const handleModeChange = useCallback(() => {
-    const currentIndex = PLAY_MODES.indexOf(effectiveMode)
-    const nextMode = PLAY_MODES[(currentIndex + 1) % PLAY_MODES.length]
+  const handleShuffle = useCallback(() => {
+    dispatch(
+      setPlayMode(effectiveMode === 'shufflePlay' ? 'order' : 'shufflePlay'),
+    )
+  }, [dispatch, effectiveMode])
+
+  const handleRepeat = useCallback(() => {
+    const nextMode =
+      effectiveMode === 'orderLoop'
+        ? 'singleLoop'
+        : effectiveMode === 'singleLoop'
+          ? 'order'
+          : 'orderLoop'
     dispatch(setPlayMode(nextMode))
   }, [dispatch, effectiveMode])
 
@@ -143,6 +174,40 @@ const NowPlayingControls = ({ currentEntry, instance, muted, volume }) => {
         _: 'More playback controls',
       })}
     >
+      <Tooltip title={shuffleLabel}>
+        <span>
+          <IconButton
+            aria-label={shuffleLabel}
+            className={`${classes.button} ${
+              effectiveMode === 'shufflePlay' ? classes.activeButton : ''
+            }`}
+            disabled={!instance || isRadio}
+            onClick={handleShuffle}
+          >
+            <ShuffleRoundedIcon />
+          </IconButton>
+        </span>
+      </Tooltip>
+      <Tooltip title={repeatLabel}>
+        <span>
+          <IconButton
+            aria-label={repeatLabel}
+            className={`${classes.button} ${
+              effectiveMode === 'orderLoop' || effectiveMode === 'singleLoop'
+                ? classes.activeButton
+                : ''
+            }`}
+            disabled={!instance || isRadio}
+            onClick={handleRepeat}
+          >
+            {effectiveMode === 'singleLoop' ? (
+              <RepeatOneRoundedIcon />
+            ) : (
+              <RepeatRoundedIcon />
+            )}
+          </IconButton>
+        </span>
+      </Tooltip>
       <Tooltip title={restartLabel}>
         <span>
           <IconButton
@@ -152,18 +217,6 @@ const NowPlayingControls = ({ currentEntry, instance, muted, volume }) => {
             onClick={handleRestart}
           >
             <ReplayRoundedIcon />
-          </IconButton>
-        </span>
-      </Tooltip>
-      <Tooltip title={modeLabel}>
-        <span>
-          <IconButton
-            aria-label={modeLabel}
-            className={classes.button}
-            disabled={!instance || isRadio}
-            onClick={handleModeChange}
-          >
-            {modeIcon(effectiveMode)}
           </IconButton>
         </span>
       </Tooltip>

@@ -26,10 +26,12 @@ type fakeLRCLIB struct {
 	downloadErr   error
 	downloadID    int64
 	mediaFile     *model.MediaFile
+	trackName     string
 }
 
-func (f *fakeLRCLIB) Search(_ context.Context, mf *model.MediaFile) ([]corelyrics.LRCLIBRecord, error) {
+func (f *fakeLRCLIB) Search(_ context.Context, mf *model.MediaFile, trackName string) ([]corelyrics.LRCLIBRecord, error) {
 	f.mediaFile = mf
+	f.trackName = trackName
 	return f.searchRecords, f.searchErr
 }
 
@@ -81,6 +83,15 @@ var _ = Describe("LRCLIB native API", func() {
 		Expect(json.Unmarshal(response.Body.Bytes(), &records)).To(Succeed())
 		Expect(records).To(HaveLen(1))
 		Expect(records[0].Recommended).To(BeTrue())
+	})
+
+	It("passes a manually entered song name to LRCLIB", func() {
+		response := httptest.NewRecorder()
+
+		router.ServeHTTP(response, httptest.NewRequest(http.MethodGet, "/song/song-1/lyrics/search?trackName=Another%20Song", nil))
+
+		Expect(response.Code).To(Equal(http.StatusOK))
+		Expect(fake.trackName).To(Equal("Another Song"))
 	})
 
 	It("downloads the manually selected record", func() {

@@ -83,7 +83,7 @@ describe('<NowPlayingControls />', () => {
     expect(instance.play).toHaveBeenCalled()
   })
 
-  it('cycles the play mode and exposes the queue actions', () => {
+  it('exposes independent shuffle and repeat controls with queue actions', () => {
     render(
       <NowPlayingControls
         currentEntry={currentEntry}
@@ -93,15 +93,16 @@ describe('<NowPlayingControls />', () => {
       />,
     )
 
-    fireEvent.click(screen.getByLabelText('player.playModeText.order'))
+    fireEvent.click(screen.getByLabelText('Shuffle'))
+    fireEvent.click(screen.getByLabelText('Repeat'))
     fireEvent.click(screen.getByLabelText('Save queue to playlist'))
     fireEvent.click(screen.getByLabelText('Enable endless play'))
 
+    expect(setPlayMode).toHaveBeenCalledWith('shufflePlay')
     expect(setPlayMode).toHaveBeenCalledWith('orderLoop')
-    expect(dispatch).toHaveBeenCalledWith({
-      type: 'PLAYER_SET_MODE',
-      data: { mode: 'orderLoop' },
-    })
+    expect(dispatch).toHaveBeenCalledWith(
+      expect.objectContaining({ type: 'PLAYER_SET_MODE' }),
+    )
     expect(dispatch).toHaveBeenCalledWith({ type: 'OPEN_SAVE_QUEUE_DIALOG' })
     expect(setEndless).toHaveBeenCalledWith(true)
   })

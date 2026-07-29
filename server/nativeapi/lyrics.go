@@ -6,6 +6,7 @@ import (
 	"math"
 	"net/http"
 	"strconv"
+	"strings"
 	"time"
 
 	"github.com/go-chi/chi/v5"
@@ -36,7 +37,12 @@ func (api *Router) searchLyrics(w http.ResponseWriter, r *http.Request) {
 	if !ok {
 		return
 	}
-	records, err := api.lrclib.Search(r.Context(), mf)
+	trackName := strings.TrimSpace(r.URL.Query().Get("trackName"))
+	if len(trackName) > 200 {
+		http.Error(w, "trackName must be 200 characters or fewer", http.StatusBadRequest)
+		return
+	}
+	records, err := api.lrclib.Search(r.Context(), mf, trackName)
 	if err != nil {
 		writeLyricsError(w, r, err)
 		return

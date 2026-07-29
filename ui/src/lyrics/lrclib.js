@@ -6,8 +6,11 @@ const endpoint = (trackId, suffix = '') =>
 export const recordLyrics = (record) =>
   record?.syncedLyrics || record?.plainLyrics || ''
 
-export const searchLRCLIB = (trackId) =>
-  httpClient(endpoint(trackId, '/search'))
+export const searchLRCLIB = (trackId, trackName = '') => {
+  const title = trackName.trim()
+  const query = title ? `?trackName=${encodeURIComponent(title)}` : ''
+  return httpClient(endpoint(trackId, `/search${query}`))
+}
 
 export const autoDownloadLRCLIB = (trackId) =>
   httpClient(endpoint(trackId, '/auto'), { method: 'POST' })

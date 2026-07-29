@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
+	"net/url"
 	"os"
 	"path/filepath"
 	"sync/atomic"
@@ -71,7 +72,7 @@ var _ = Describe("LRCLIB", func() {
 		defer server.Close()
 		client, _ := newTestClient(server)
 
-		records, err := client.Search(GinkgoT().Context(), track(GinkgoT().TempDir()))
+		records, err := client.Search(GinkgoT().Context(), track(GinkgoT().TempDir()), "")
 
 		Expect(err).ToNot(HaveOccurred())
 		Expect(query).To(Equal(map[string]string{
@@ -82,6 +83,23 @@ var _ = Describe("LRCLIB", func() {
 		Expect(records).To(HaveLen(2))
 		Expect(records[0].ID).To(Equal(int64(2)))
 		Expect(records[0].Recommended).To(BeTrue())
+	})
+
+	It("uses a manually supplied song name while retaining other track metadata", func() {
+		var query url.Values
+		server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			query = r.URL.Query()
+			_ = json.NewEncoder(w).Encode([]LRCLIBRecord{})
+		}))
+		defer server.Close()
+		client, _ := newTestClient(server)
+
+		_, err := client.Search(GinkgoT().Context(), track(GinkgoT().TempDir()), "The Weeping Dawn")
+
+		Expect(err).ToNot(HaveOccurred())
+		Expect(query.Get("track_name")).To(Equal("The Weeping Dawn"))
+		Expect(query.Get("artist_name")).To(Equal("Borislav Slavov"))
+		Expect(query.Get("album_name")).To(Equal("Baldur's Gate 3 (Original Game Soundtrack)"))
 	})
 
 	It("accepts a five-second duration difference and picks the nearest acceptable match", func() {
@@ -137,7 +155,7 @@ var _ = Describe("LRCLIB", func() {
 		defer server.Close()
 		client, delays := newTestClient(server)
 
-		_, err := client.Search(GinkgoT().Context(), track(GinkgoT().TempDir()))
+		_, err := client.Search(GinkgoT().Context(), track(GinkgoT().TempDir()), "")
 
 		Expect(err).ToNot(HaveOccurred())
 		Expect(requests.Load()).To(Equal(int32(4)))
@@ -162,7 +180,7 @@ var _ = Describe("LRCLIB", func() {
 		defer server.Close()
 		client, delays := newTestClient(server)
 
-		_, err := client.Search(GinkgoT().Context(), track(GinkgoT().TempDir()))
+		_, err := client.Search(GinkgoT().Context(), track(GinkgoT().TempDir()), "")
 
 		Expect(err).ToNot(HaveOccurred())
 		Expect(requests.Load()).To(Equal(int32(2)))

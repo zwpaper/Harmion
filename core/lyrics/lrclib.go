@@ -62,7 +62,7 @@ func (e *LRCLIBError) Error() string {
 
 // LRCLIB provides the operations used by the native API.
 type LRCLIB interface {
-	Search(ctx context.Context, mf *model.MediaFile) ([]LRCLIBRecord, error)
+	Search(ctx context.Context, mf *model.MediaFile, trackName string) ([]LRCLIBRecord, error)
 	AutoDownload(ctx context.Context, mf *model.MediaFile) (*LRCLIBRecord, bool, error)
 	Download(ctx context.Context, mf *model.MediaFile, id int64) (*LRCLIBRecord, error)
 }
@@ -112,20 +112,27 @@ func sleepWithContext(ctx context.Context, delay time.Duration) error {
 
 // Search sends every non-empty metadata field supported by /api/search, then
 // ranks the results using the track's duration and availability of synced lyrics.
-func (c *lrclibClient) Search(ctx context.Context, mf *model.MediaFile) ([]LRCLIBRecord, error) {
-	params := url.Values{"track_name": {mf.Title}}
-	if strings.TrimSpace(mf.Artist) != "" {
-		params.Set("artist_name", mf.Artist)
+// A non-empty trackName lets the listener correct or broaden the title without
+// discarding the current song's useful artist, album, and duration context.
+func (c *lrclibClient) Search(ctx context.Context, mf *model.MediaFile, trackName string) ([]LRCLIBRecord, error) {
+	searchTarget := *mf
+	if title := strings.TrimSpace(trackName); title != "" {
+		searchTarget.Title = title
 	}
-	if strings.TrimSpace(mf.Album) != "" {
-		params.Set("album_name", mf.Album)
+
+	params := url.Values{"track_name": {searchTarget.Title}}
+	if strings.TrimSpace(searchTarget.Artist) != "" {
+		params.Set("artist_name", searchTarget.Artist)
+	}
+	if strings.TrimSpace(searchTarget.Album) != "" {
+		params.Set("album_name", searchTarget.Album)
 	}
 
 	var records []LRCLIBRecord
 	if err := c.getJSON(ctx, "/api/search", params, &records); err != nil {
 		return nil, err
 	}
-	rankLRCLIBRecords(records, mf)
+	rankLRCLIBRecords(records, &searchTarget)
 	return records, nil
 }
 
@@ -164,7 +171,7 @@ func (c *lrclibClient) AutoDownload(ctx context.Context, mf *model.MediaFile) (*
 		return nil, false, exactErr
 	}
 
-	records, err := c.Search(ctx, mf)
+	records, err := c.Search(ctx, mf, "")
 	if err != nil {
 		return nil, false, err
 	}

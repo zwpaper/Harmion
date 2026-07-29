@@ -57,13 +57,13 @@ describe('<LyricsSearch />', () => {
   afterEach(cleanup)
 
   it('shows the ranked search list and downloads the chosen record', async () => {
-    render(<LyricsSearch trackId="song-1" />)
+    render(<LyricsSearch trackId="song-1" trackName="Song" />)
 
     fireEvent.click(screen.getByLabelText('Search LRCLIB'))
 
     await screen.findByText('Best match')
     expect(screen.getByText('Synced')).toBeInTheDocument()
-    expect(searchLRCLIB).toHaveBeenCalledWith('song-1')
+    expect(searchLRCLIB).toHaveBeenCalledWith('song-1', 'Song')
 
     fireEvent.click(screen.getByText('Use lyrics'))
 
@@ -80,6 +80,22 @@ describe('<LyricsSearch />', () => {
     })
     await waitFor(() =>
       expect(screen.getByText('Best match')).not.toBeVisible(),
+    )
+  })
+
+  it('lets the listener search with an edited song name', async () => {
+    render(<LyricsSearch trackId="song-1" trackName="Song" />)
+
+    fireEvent.click(screen.getByLabelText('Search LRCLIB'))
+    await screen.findByText('Best match')
+
+    fireEvent.change(screen.getByLabelText('Song name'), {
+      target: { value: 'Another Song' },
+    })
+    fireEvent.click(screen.getByRole('button', { name: 'Search' }))
+
+    await waitFor(() =>
+      expect(searchLRCLIB).toHaveBeenLastCalledWith('song-1', 'Another Song'),
     )
   })
 })

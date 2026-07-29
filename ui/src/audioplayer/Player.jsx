@@ -44,7 +44,7 @@ import {
   createPlaybackDiagnostic,
   shouldSkipCorruptTail,
 } from './playbackDiagnostics'
-import { setPlaybackInstance } from './playbackInstance'
+import { setPlaybackAnalyser, setPlaybackInstance } from './playbackInstance'
 import { history } from '../navigationHistory'
 import { autoDownloadLRCLIB, recordLyrics } from '../lyrics/lrclib'
 
@@ -193,12 +193,19 @@ const Player = () => {
       audioInstance.crossOrigin = 'anonymous'
       const source = ctx.createMediaElementSource(audioInstance)
       const gain = ctx.createGain()
+      const analyser = ctx.createAnalyser()
+      analyser.fftSize = 512
+      analyser.minDecibels = -88
+      analyser.maxDecibels = -18
+      analyser.smoothingTimeConstant = 0.82
 
       source.connect(gain)
-      gain.connect(ctx.destination)
+      gain.connect(analyser)
+      analyser.connect(ctx.destination)
 
       setContext(ctx)
       setGainNode(gain)
+      setPlaybackAnalyser({ analyser, context: ctx })
     }
   }, [audioInstance, context, gainInfo.gainMode])
 
@@ -621,6 +628,8 @@ const Player = () => {
     setPlaybackInstance(audioInstance)
     return () => setPlaybackInstance(null)
   }, [audioInstance])
+
+  useEffect(() => () => setPlaybackAnalyser(null), [])
 
   useEffect(() => {
     const diagnostics = playbackDiagnosticsRef.current
