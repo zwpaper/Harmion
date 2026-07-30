@@ -1,6 +1,6 @@
 version: v1-draft
 exports:
-    nd_task_execute:
+    harmion_task_execute:
         description: |-
             OnTaskExecute is called when a queued task is ready to run.
             The returned string is a status/result message stored in the tasks table.

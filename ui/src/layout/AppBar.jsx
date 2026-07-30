@@ -62,7 +62,7 @@ const useStyles = makeStyles(
     },
   }),
   {
-    name: 'NDAppBar',
+    name: 'HarmionAppBar',
   },
 )
 

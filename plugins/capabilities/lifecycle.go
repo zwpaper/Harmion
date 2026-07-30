@@ -9,11 +9,11 @@ package capabilities
 // called when the plugin is hot-reloaded. Plugins should not assume this
 // function will be called on every startup.
 //
-//nd:capability name=lifecycle
+//harmion:capability name=lifecycle
 type Lifecycle interface {
 	// OnInit is called after a plugin is fully loaded with all services registered.
 	// Plugins can use this function to perform one-time initialization tasks.
 	// Errors are logged but will not prevent the plugin from being loaded.
-	//nd:export name=nd_on_init
+	//harmion:export name=harmion_on_init
 	OnInit() error
 }

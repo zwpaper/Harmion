@@ -13,13 +13,13 @@ import (
 	"time"
 
 	"github.com/Masterminds/squirrel"
-	"github.com/navidrome/navidrome/conf"
-	"github.com/navidrome/navidrome/core/external"
-	"github.com/navidrome/navidrome/core/ffmpeg"
-	"github.com/navidrome/navidrome/log"
-	"github.com/navidrome/navidrome/model"
-	"github.com/navidrome/navidrome/utils"
-	"github.com/navidrome/navidrome/utils/natural"
+	"github.com/zwpaper/harmion/conf"
+	"github.com/zwpaper/harmion/core/external"
+	"github.com/zwpaper/harmion/core/ffmpeg"
+	"github.com/zwpaper/harmion/log"
+	"github.com/zwpaper/harmion/model"
+	"github.com/zwpaper/harmion/utils"
+	"github.com/zwpaper/harmion/utils/natural"
 )
 
 type albumArtworkReader struct {

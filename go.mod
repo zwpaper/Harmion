@@ -1,4 +1,4 @@
-module github.com/navidrome/navidrome
+module github.com/zwpaper/harmion
 
 go 1.26
 

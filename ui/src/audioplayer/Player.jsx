@@ -361,15 +361,18 @@ const Player = () => {
     }
   }, [downloadLyrics, lyricsPreferenceReady, requestTrackLyrics])
 
-  const onAudioProgress = useCallback((info) => {
-    if (info.ended) {
-      document.title = appName
-    }
+  const onAudioProgress = useCallback(
+    (info) => {
+      if (info.ended) {
+        document.title = appName
+      }
 
-    if (!info.isRadio && info.currentTime != null) {
-      lastPositionMsRef.current = Math.floor(info.currentTime * 1000)
-    }
-  }, [appName])
+      if (!info.isRadio && info.currentTime != null) {
+        lastPositionMsRef.current = Math.floor(info.currentTime * 1000)
+      }
+    },
+    [appName],
+  )
 
   const onAudioVolumeChange = useCallback(
     // sqrt to compensate for the logarithmic volume
@@ -635,10 +638,10 @@ const Player = () => {
 
   useEffect(() => {
     const diagnostics = playbackDiagnosticsRef.current
-    window.__navidromePlaybackDiagnostics = diagnostics
+    window.__harmionPlaybackDiagnostics = diagnostics
     return () => {
-      if (window.__navidromePlaybackDiagnostics === diagnostics) {
-        delete window.__navidromePlaybackDiagnostics
+      if (window.__harmionPlaybackDiagnostics === diagnostics) {
+        delete window.__harmionPlaybackDiagnostics
       }
     }
   }, [])

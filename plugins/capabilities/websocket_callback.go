@@ -6,22 +6,22 @@ package capabilities
 // Plugins that use the WebSocket host service must implement this capability
 // to handle incoming events.
 //
-//nd:capability name=websocket
+//harmion:capability name=websocket
 type WebSocketCallback interface {
 	// OnTextMessage is called when a text message is received on a WebSocket connection.
-	//nd:export name=nd_websocket_on_text_message
+	//harmion:export name=harmion_websocket_on_text_message
 	OnTextMessage(OnTextMessageRequest) error
 
 	// OnBinaryMessage is called when a binary message is received on a WebSocket connection.
-	//nd:export name=nd_websocket_on_binary_message
+	//harmion:export name=harmion_websocket_on_binary_message
 	OnBinaryMessage(OnBinaryMessageRequest) error
 
 	// OnError is called when an error occurs on a WebSocket connection.
-	//nd:export name=nd_websocket_on_error
+	//harmion:export name=harmion_websocket_on_error
 	OnError(OnErrorRequest) error
 
 	// OnClose is called when a WebSocket connection is closed.
-	//nd:export name=nd_websocket_on_close
+	//harmion:export name=harmion_websocket_on_close
 	OnClose(OnCloseRequest) error
 }
 

@@ -582,12 +582,12 @@ const NautilineTheme = {
         },
       },
     },
-    NDAppBar: {
+    HarmionAppBar: {
       root: {
         color: colors.text.primary,
       },
     },
-    NDLogin: {
+    HarmionLogin: {
       main: {
         backgroundColor: colors.background.primary,
       },
@@ -597,7 +597,7 @@ const NautilineTheme = {
         boxShadow: `0 ${spacing.xs} ${spacing.xl} ${colors.ui.shadow}`,
       },
     },
-    NDAlbumGridView: {
+    HarmionAlbumGridView: {
       albumContainer: {
         borderRadius: radii.md,
         '& img': {
@@ -623,7 +623,7 @@ const NautilineTheme = {
         },
       },
     },
-    NDAlbumDetails: {
+    HarmionAlbumDetails: {
       root: {
         [`@media (max-width: ${breakpoints.xs}px)`]: {
           padding: '0.7em',
@@ -674,13 +674,13 @@ const NautilineTheme = {
         marginLeft: spacing.sm,
       },
     },
-    NDAlbumShow: {
+    HarmionAlbumShow: {
       albumActions: actionButtonsStyle(),
     },
-    NDPlaylistShow: {
+    HarmionPlaylistShow: {
       playlistActions: actionButtonsStyle(),
     },
-    NDSubMenu: {
+    HarmionSubMenu: {
       icon: menuIconStyle(),
       menuHeader: {
         color: colors.text.primary,
@@ -700,7 +700,7 @@ const NautilineTheme = {
       },
       active: activeLinkStyle,
     },
-    NDDesktopArtistDetails: {
+    HarmionDesktopArtistDetails: {
       root: {
         [`@media (min-width: ${breakpoints.sm}px)`]: {
           padding: '1em',
@@ -737,7 +737,7 @@ const NautilineTheme = {
         marginBottom: spacing.sm,
       },
     },
-    NDMobileArtistDetails: {
+    HarmionMobileArtistDetails: {
       cover: {
         borderRadius: radii.md,
       },

@@ -1,4 +1,5 @@
 # Rust build artifacts
 # Cargo.lock is not needed for library crates (this is a cdylib)
 Cargo.lock
+!pdk/rust/harmion-pdk-host/Cargo.lock
 target

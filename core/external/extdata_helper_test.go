@@ -4,9 +4,9 @@ import (
 	"context"
 	"errors"
 
-	"github.com/navidrome/navidrome/core/agents"
-	"github.com/navidrome/navidrome/model"
 	"github.com/stretchr/testify/mock"
+	"github.com/zwpaper/harmion/core/agents"
+	"github.com/zwpaper/harmion/model"
 )
 
 // --- Shared Mock Implementations ---

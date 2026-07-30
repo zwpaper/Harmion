@@ -6,8 +6,8 @@ import (
 	"os"
 	"path"
 
-	"github.com/navidrome/navidrome/conf"
-	"github.com/navidrome/navidrome/utils/merge"
+	"github.com/zwpaper/harmion/conf"
+	"github.com/zwpaper/harmion/utils/merge"
 )
 
 //go:embed *

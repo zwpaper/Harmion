@@ -5,9 +5,9 @@ package plugins
 import (
 	"context"
 
-	"github.com/navidrome/navidrome/model"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
+	"github.com/zwpaper/harmion/model"
 )
 
 var _ = Describe("LyricsPlugin", Ordered, func() {

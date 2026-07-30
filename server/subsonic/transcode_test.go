@@ -9,14 +9,14 @@ import (
 	"net/http"
 	"net/http/httptest"
 
-	"github.com/navidrome/navidrome/core/ffmpeg"
-	"github.com/navidrome/navidrome/core/stream"
-	"github.com/navidrome/navidrome/model"
-	"github.com/navidrome/navidrome/model/request"
-	"github.com/navidrome/navidrome/server/subsonic/responses"
-	"github.com/navidrome/navidrome/tests"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
+	"github.com/zwpaper/harmion/core/ffmpeg"
+	"github.com/zwpaper/harmion/core/stream"
+	"github.com/zwpaper/harmion/model"
+	"github.com/zwpaper/harmion/model/request"
+	"github.com/zwpaper/harmion/server/subsonic/responses"
+	"github.com/zwpaper/harmion/tests"
 )
 
 var _ = Describe("Transcode endpoints", func() {
@@ -283,7 +283,7 @@ var _ = Describe("Transcode endpoints", func() {
 
 		Describe("player MaxBitRate cap", func() {
 			withPlayer := func(r *http.Request, maxBitRate int) *http.Request {
-				ctx := request.WithPlayer(r.Context(), model.Player{Client: "NavidromeUI", MaxBitRate: maxBitRate})
+				ctx := request.WithPlayer(r.Context(), model.Player{Client: "HarmionUI", MaxBitRate: maxBitRate})
 				return r.WithContext(ctx)
 			}
 
@@ -356,7 +356,7 @@ var _ = Describe("Transcode endpoints", func() {
 				ctx := r.Context()
 				ctx = request.WithTranscoding(ctx, model.Transcoding{TargetFormat: format})
 				if maxBitRate > 0 {
-					ctx = request.WithPlayer(ctx, model.Player{Client: "NavidromeUI", MaxBitRate: maxBitRate})
+					ctx = request.WithPlayer(ctx, model.Player{Client: "HarmionUI", MaxBitRate: maxBitRate})
 				}
 				return r.WithContext(ctx)
 			}

@@ -9,12 +9,12 @@ import (
 	"path/filepath"
 	"time"
 
-	"github.com/navidrome/navidrome/conf"
-	"github.com/navidrome/navidrome/conf/configtest"
-	"github.com/navidrome/navidrome/core"
-	"github.com/navidrome/navidrome/model"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
+	"github.com/zwpaper/harmion/conf"
+	"github.com/zwpaper/harmion/conf/configtest"
+	"github.com/zwpaper/harmion/core"
+	"github.com/zwpaper/harmion/model"
 )
 
 var _ = Describe("artistArtworkReader", func() {

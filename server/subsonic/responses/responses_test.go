@@ -5,11 +5,11 @@ import (
 	"encoding/xml"
 	"time"
 
-	"github.com/navidrome/navidrome/consts"
-	"github.com/navidrome/navidrome/server/subsonic/responses"
-	. "github.com/navidrome/navidrome/server/subsonic/responses"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
+	"github.com/zwpaper/harmion/consts"
+	"github.com/zwpaper/harmion/server/subsonic/responses"
+	. "github.com/zwpaper/harmion/server/subsonic/responses"
 )
 
 var _ = Describe("Responses", func() {
@@ -471,7 +471,7 @@ var _ = Describe("Responses", func() {
 
 		Context("with data", func() {
 			BeforeEach(func() {
-				response.User.Email = "navidrome@deluan.com"
+				response.User.Email = "harmion@deluan.com"
 				response.User.Folder = []int32{1}
 			})
 
@@ -502,7 +502,7 @@ var _ = Describe("Responses", func() {
 		Context("with data", func() {
 			BeforeEach(func() {
 				u := User{Username: "deluan"}
-				u.Email = "navidrome@deluan.com"
+				u.Email = "harmion@deluan.com"
 				u.AdminRole = true
 				u.Folder = []int32{1}
 				response.Users = &Users{User: []User{u}}

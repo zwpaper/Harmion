@@ -8,8 +8,8 @@ import (
 
 	. "github.com/Masterminds/squirrel"
 	"github.com/deluan/rest"
-	"github.com/navidrome/navidrome/model"
 	"github.com/pocketbase/dbx"
+	"github.com/zwpaper/harmion/model"
 )
 
 // Format of a tag in the DB

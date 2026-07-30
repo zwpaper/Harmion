@@ -40,34 +40,34 @@ type QueueConfig struct {
 // This service allows plugins to create named queues with configurable concurrency,
 // retry policies, and rate limiting. Tasks are persisted to SQLite and survive
 // server restarts. When a task is ready to execute, the host calls the plugin's
-// nd_task_execute callback function.
+// harmion_task_execute callback function.
 //
-//nd:hostservice name=Task permission=taskqueue
+//harmion:hostservice name=Task permission=taskqueue
 type TaskService interface {
 	// CreateQueue creates a named task queue with the given configuration.
 	// Zero-value fields in config use sensible defaults.
 	// If a queue with the same name already exists, returns an error.
 	// On startup, this also recovers any stale "running" tasks from a previous crash.
-	//nd:hostfunc
+	//harmion:hostfunc
 	CreateQueue(ctx context.Context, name string, config QueueConfig) error
 
 	// Enqueue adds a task to the named queue. Returns the task ID.
 	// payload is opaque bytes passed back to the plugin on execution.
-	//nd:hostfunc
+	//harmion:hostfunc
 	Enqueue(ctx context.Context, queueName string, payload []byte) (string, error)
 
 	// Get returns the current state of a task including its status,
 	// message, and attempt count.
-	//nd:hostfunc
+	//harmion:hostfunc
 	Get(ctx context.Context, taskID string) (*TaskInfo, error)
 
 	// Cancel cancels a pending task. Returns error if already
 	// running, completed, or failed.
-	//nd:hostfunc
+	//harmion:hostfunc
 	Cancel(ctx context.Context, taskID string) error
 
 	// ClearQueue removes all pending tasks from the named queue.
 	// Running tasks are not affected. Returns the number of tasks removed.
-	//nd:hostfunc
+	//harmion:hostfunc
 	ClearQueue(ctx context.Context, queueName string) (int64, error)
 }

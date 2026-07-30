@@ -4,8 +4,8 @@ import (
 	"context"
 	"database/sql"
 
-	"github.com/navidrome/navidrome/log"
 	"github.com/pressly/goose/v3"
+	"github.com/zwpaper/harmion/log"
 )
 
 func init() {

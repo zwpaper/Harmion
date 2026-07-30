@@ -3,20 +3,20 @@ package scanner_test
 import (
 	"context"
 
-	"github.com/navidrome/navidrome/conf/configtest"
-	"github.com/navidrome/navidrome/consts"
-	"github.com/navidrome/navidrome/core"
-	"github.com/navidrome/navidrome/core/artwork"
-	"github.com/navidrome/navidrome/core/metrics"
-	"github.com/navidrome/navidrome/core/playlists"
-	"github.com/navidrome/navidrome/db"
-	"github.com/navidrome/navidrome/model"
-	"github.com/navidrome/navidrome/persistence"
-	"github.com/navidrome/navidrome/scanner"
-	"github.com/navidrome/navidrome/server/events"
-	"github.com/navidrome/navidrome/tests"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
+	"github.com/zwpaper/harmion/conf/configtest"
+	"github.com/zwpaper/harmion/consts"
+	"github.com/zwpaper/harmion/core"
+	"github.com/zwpaper/harmion/core/artwork"
+	"github.com/zwpaper/harmion/core/metrics"
+	"github.com/zwpaper/harmion/core/playlists"
+	"github.com/zwpaper/harmion/db"
+	"github.com/zwpaper/harmion/model"
+	"github.com/zwpaper/harmion/persistence"
+	"github.com/zwpaper/harmion/scanner"
+	"github.com/zwpaper/harmion/server/events"
+	"github.com/zwpaper/harmion/tests"
 )
 
 var _ = Describe("Controller", func() {

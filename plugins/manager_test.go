@@ -8,10 +8,10 @@ import (
 	"net/http"
 	"sync"
 
-	"github.com/navidrome/navidrome/core/agents"
-	"github.com/navidrome/navidrome/server/events"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
+	"github.com/zwpaper/harmion/core/agents"
+	"github.com/zwpaper/harmion/server/events"
 )
 
 var _ = Describe("Manager", Ordered, func() {

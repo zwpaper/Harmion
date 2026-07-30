@@ -12,9 +12,9 @@ import (
 	"strings"
 	"unicode"
 
-	"github.com/navidrome/navidrome/log"
-	"github.com/navidrome/navidrome/utils/gg"
-	"github.com/navidrome/navidrome/utils/str"
+	"github.com/zwpaper/harmion/log"
+	"github.com/zwpaper/harmion/utils/gg"
+	"github.com/zwpaper/harmion/utils/str"
 )
 
 const (
@@ -22,7 +22,7 @@ const (
 	defaultTTMLSubFrameRate = 1.0
 	defaultTTMLTickRate     = 1.0
 
-	ttmlBackgroundAgentPrefix = "__nd_bg__|"
+	ttmlBackgroundAgentPrefix = "__harmion_bg__|"
 )
 
 var offsetTimeRegex = regexp.MustCompile(`^([0-9]+(?:\.[0-9]+)?)(h|m|s|ms|f|t)$`)

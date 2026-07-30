@@ -33,7 +33,7 @@ describe('<LinkToVersion />', () => {
 
     const link = screen.queryByRole('link')
     expect(link.href).toBe(
-      'https://github.com/zwpaper/navidrome/releases/tag/v0.40.0',
+      'https://github.com/zwpaper/harmion/releases/tag/v0.40.0',
     )
     expect(link.textContent).toBe('0.40.0')
 
@@ -47,7 +47,7 @@ describe('<LinkToVersion />', () => {
 
     const link = screen.queryByRole('link')
     expect(link.href).toBe(
-      'https://github.com/zwpaper/navidrome/compare/v0.40.0...300a0292',
+      'https://github.com/zwpaper/harmion/compare/v0.40.0...300a0292',
     )
     expect(link.textContent).toBe('0.40.0-SNAPSHOT')
 

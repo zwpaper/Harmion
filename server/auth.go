@@ -18,14 +18,14 @@ import (
 	"github.com/coreos/go-oidc/v3/oidc"
 	"github.com/deluan/rest"
 	"github.com/go-chi/jwtauth/v5"
-	"github.com/navidrome/navidrome/conf"
-	"github.com/navidrome/navidrome/consts"
-	"github.com/navidrome/navidrome/core/auth"
-	"github.com/navidrome/navidrome/log"
-	"github.com/navidrome/navidrome/model"
-	"github.com/navidrome/navidrome/model/id"
-	"github.com/navidrome/navidrome/model/request"
-	"github.com/navidrome/navidrome/utils/gravatar"
+	"github.com/zwpaper/harmion/conf"
+	"github.com/zwpaper/harmion/consts"
+	"github.com/zwpaper/harmion/core/auth"
+	"github.com/zwpaper/harmion/log"
+	"github.com/zwpaper/harmion/model"
+	"github.com/zwpaper/harmion/model/id"
+	"github.com/zwpaper/harmion/model/request"
+	"github.com/zwpaper/harmion/utils/gravatar"
 	"golang.org/x/oauth2"
 	"golang.org/x/text/cases"
 	"golang.org/x/text/language"
@@ -783,7 +783,7 @@ func claimsFromOIDCToken(ctx context.Context, provider *oidc.Provider, token *oa
 	return claims, nil
 }
 
-// oidcRefresh exchanges the provider refresh token for a new Navidrome session.
+// oidcRefresh exchanges the provider refresh token for a new Harmion session.
 func oidcRefresh(ds model.DataStore) func(w http.ResponseWriter, r *http.Request) {
 	return func(w http.ResponseWriter, r *http.Request) {
 		if !conf.Server.OIDC.Enabled {

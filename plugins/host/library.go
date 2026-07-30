@@ -22,7 +22,7 @@ type Library struct {
 // including statistics and optionally filesystem access to library directories.
 // Filesystem access is controlled via the `filesystem` permission flag.
 //
-//nd:hostservice name=Library permission=library
+//harmion:hostservice name=Library permission=library
 type LibraryService interface {
 	// GetLibrary retrieves metadata for a specific library by ID.
 	//
@@ -30,12 +30,12 @@ type LibraryService interface {
 	//   - id: The library's unique identifier
 	//
 	// Returns the library metadata, or an error if the library is not found.
-	//nd:hostfunc
+	//harmion:hostfunc
 	GetLibrary(ctx context.Context, id int32) (*Library, error)
 
 	// GetAllLibraries retrieves metadata for all configured libraries.
 	//
 	// Returns a slice of all libraries with their metadata.
-	//nd:hostfunc
+	//harmion:hostfunc
 	GetAllLibraries(ctx context.Context) ([]Library, error)
 }

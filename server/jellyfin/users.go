@@ -4,10 +4,10 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/navidrome/navidrome/conf"
-	"github.com/navidrome/navidrome/log"
-	"github.com/navidrome/navidrome/model/request"
-	"github.com/navidrome/navidrome/server/jellyfin/dto"
+	"github.com/zwpaper/harmion/conf"
+	"github.com/zwpaper/harmion/log"
+	"github.com/zwpaper/harmion/model/request"
+	"github.com/zwpaper/harmion/server/jellyfin/dto"
 )
 
 // getUserViews returns one CollectionFolder view per accessible library, so clients browse each

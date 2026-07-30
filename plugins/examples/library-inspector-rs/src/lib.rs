@@ -1,6 +1,6 @@
-//! Library Inspector Plugin for Navidrome
+//! Library Inspector Plugin for Harmion
 //!
-//! This plugin demonstrates how to use the nd-pdk crate for accessing Navidrome
+//! This plugin demonstrates how to use the harmion-pdk crate for accessing Harmion
 //! host services and implementing capabilities in Rust. It periodically logs details
 //! about all music libraries and finds the largest file in the root of each library.
 //!
@@ -13,14 +13,14 @@
 //! ```
 
 use extism_pdk::*;
-use nd_pdk::host::{library, scheduler};
-use nd_pdk::lifecycle::{Error as LifecycleError, InitProvider};
-use nd_pdk::scheduler::{CallbackProvider, Error as SchedulerError, SchedulerCallbackRequest};
+use harmion_pdk::host::{library, scheduler};
+use harmion_pdk::lifecycle::{Error as LifecycleError, InitProvider};
+use harmion_pdk::scheduler::{CallbackProvider, Error as SchedulerError, SchedulerCallbackRequest};
 use std::fs;
 
 // Register capabilities using PDK macros
-nd_pdk::register_lifecycle_init!(LibraryInspector);
-nd_pdk::register_scheduler_callback!(LibraryInspector);
+harmion_pdk::register_lifecycle_init!(LibraryInspector);
+harmion_pdk::register_scheduler_callback!(LibraryInspector);
 
 // ============================================================================
 // Plugin Implementation
@@ -42,7 +42,7 @@ impl InitProvider for LibraryInspector {
 
         info!("Scheduling library inspection with cron: {}", cron);
 
-        // Schedule the recurring task using nd-pdk host scheduler
+        // Schedule the recurring task using harmion-pdk host scheduler
         match scheduler::schedule_recurring(&cron, "inspect", "library-inspect") {
             Ok(schedule_id) => {
                 info!("Scheduled inspection task with ID: {}", schedule_id);

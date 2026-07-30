@@ -5,8 +5,8 @@ import (
 	"database/sql"
 	"fmt"
 
-	"github.com/navidrome/navidrome/utils/str"
 	"github.com/pressly/goose/v3"
+	"github.com/zwpaper/harmion/utils/str"
 )
 
 func init() {

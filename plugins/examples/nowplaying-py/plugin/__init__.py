@@ -1,7 +1,7 @@
-# Now Playing Logger Plugin for Navidrome
+# Now Playing Logger Plugin for Harmion
 #
 # This plugin demonstrates the Scheduler and SubsonicAPI host services by
-# periodically logging what is currently playing in Navidrome.
+# periodically logging what is currently playing in Harmion.
 #
 # Build with:
 #   extism-py plugin/__init__.py -o nowplaying-py.wasm
@@ -21,7 +21,7 @@ SCHEDULE_ID = "nowplaying-check"
 # =============================================================================
 # Host Function Imports
 # =============================================================================
-# These are custom host functions provided by Navidrome.
+# These are custom host functions provided by Harmion.
 # We import them using the extism:host/user namespace.
 
 
@@ -102,7 +102,7 @@ def subsonicapi_call(uri: str) -> dict:
 
 
 @extism.plugin_fn
-def nd_on_init():
+def harmion_on_init():
     """Initialize the plugin by scheduling the recurring task."""
     # Read cron expression from config, default to every minute
     cron = extism.Config.get_str("cron")
@@ -121,7 +121,7 @@ def nd_on_init():
 
 
 @extism.plugin_fn
-def nd_scheduler_callback():
+def harmion_scheduler_callback():
     """Handle scheduler callback - check and log now playing tracks."""
     input_data = extism.input_json()
     schedule_id = input_data.get("scheduleId", "")

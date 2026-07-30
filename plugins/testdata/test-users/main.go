@@ -1,28 +1,28 @@
-// Test Users plugin for Navidrome plugin system integration tests.
+// Test Users plugin for Harmion plugin system integration tests.
 // This plugin tests user metadata access via the Users host service.
 // Build with: tinygo build -o ../test-users.wasm -target wasip1 -buildmode=c-shared .
 package main
 
 import (
-	"github.com/navidrome/navidrome/plugins/pdk/go/host"
-	"github.com/navidrome/navidrome/plugins/pdk/go/pdk"
+	"github.com/zwpaper/harmion/plugins/pdk/go/host"
+	"github.com/zwpaper/harmion/plugins/pdk/go/pdk"
 )
 
-// TestUsersInput is the input for nd_test_users callback.
+// TestUsersInput is the input for harmion_test_users callback.
 type TestUsersInput struct {
 	Operation string `json:"operation"` // "get_users", "get_admins"
 }
 
-// TestUsersOutput is the output from nd_test_users callback.
+// TestUsersOutput is the output from harmion_test_users callback.
 type TestUsersOutput struct {
 	Users []host.User `json:"users,omitempty"`
 	Error *string     `json:"error,omitempty"`
 }
 
-// nd_test_users is the test callback that tests the users host functions.
+// harmion_test_users is the test callback that tests the users host functions.
 //
-//go:wasmexport nd_test_users
-func ndTestUsers() int32 {
+//go:wasmexport harmion_test_users
+func harmionTestUsers() int32 {
 	var input TestUsersInput
 	if err := pdk.InputJSON(&input); err != nil {
 		errStr := err.Error()

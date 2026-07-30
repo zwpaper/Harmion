@@ -5,9 +5,9 @@ import (
 	"os"
 	"strings"
 
-	"github.com/navidrome/navidrome/model"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
+	"github.com/zwpaper/harmion/model"
 )
 
 var _ = Describe("targetArguments", func() {
@@ -81,7 +81,7 @@ var _ = Describe("targetArguments", func() {
 
 			// Verify the file exists and has correct format
 			filePath := args[1]
-			Expect(filePath).To(ContainSubstring("navidrome-scan-targets-"))
+			Expect(filePath).To(ContainSubstring("harmion-scan-targets-"))
 			Expect(filePath).To(HaveSuffix(".txt"))
 
 			// Verify file actually exists
@@ -105,7 +105,7 @@ var _ = Describe("targetArguments", func() {
 
 			// Verify file exists with correct format
 			filePath := args[1]
-			Expect(filePath).To(ContainSubstring("navidrome-scan-targets-"))
+			Expect(filePath).To(ContainSubstring("harmion-scan-targets-"))
 			Expect(filePath).To(HaveSuffix(".txt"))
 
 			// Verify file content

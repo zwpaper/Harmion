@@ -7,12 +7,12 @@ import (
 	"time"
 
 	"github.com/go-chi/chi/v5"
-	"github.com/navidrome/navidrome/log"
-	"github.com/navidrome/navidrome/model"
-	"github.com/navidrome/navidrome/model/request"
-	"github.com/navidrome/navidrome/server/jellyfin/dto"
-	"github.com/navidrome/navidrome/utils/req"
-	"github.com/navidrome/navidrome/utils/slice"
+	"github.com/zwpaper/harmion/log"
+	"github.com/zwpaper/harmion/model"
+	"github.com/zwpaper/harmion/model/request"
+	"github.com/zwpaper/harmion/server/jellyfin/dto"
+	"github.com/zwpaper/harmion/utils/req"
+	"github.com/zwpaper/harmion/utils/slice"
 )
 
 // similarWait bounds how long a Similar request waits for the provider fetch. Returning the real

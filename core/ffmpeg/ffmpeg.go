@@ -17,9 +17,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/navidrome/navidrome/conf"
-	"github.com/navidrome/navidrome/consts"
-	"github.com/navidrome/navidrome/log"
+	"github.com/zwpaper/harmion/conf"
+	"github.com/zwpaper/harmion/consts"
+	"github.com/zwpaper/harmion/log"
 )
 
 // TranscodeOptions contains all parameters for a transcoding operation.

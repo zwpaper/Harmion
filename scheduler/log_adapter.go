@@ -1,7 +1,7 @@
 package scheduler
 
 import (
-	"github.com/navidrome/navidrome/log"
+	"github.com/zwpaper/harmion/log"
 )
 
 type logger struct{}

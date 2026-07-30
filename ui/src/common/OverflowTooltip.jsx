@@ -21,7 +21,7 @@ const useStyles = makeStyles(
       maxWidth: 300,
     },
   }),
-  { name: 'NDOverflowTooltip' },
+  { name: 'HarmionOverflowTooltip' },
 )
 
 const transitionProps = { timeout: 0 }

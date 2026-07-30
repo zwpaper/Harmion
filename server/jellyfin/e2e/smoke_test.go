@@ -3,9 +3,9 @@ package e2e
 import (
 	"net/http"
 
-	"github.com/navidrome/navidrome/server/jellyfin/dto"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
+	"github.com/zwpaper/harmion/server/jellyfin/dto"
 )
 
 // Smoke test: proves the harness boots (DB, scan, snapshot, router, token auth) and the seeded

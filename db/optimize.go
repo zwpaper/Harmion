@@ -9,14 +9,14 @@ import (
 	"sync"
 	"time"
 
-	"github.com/navidrome/navidrome/consts"
-	"github.com/navidrome/navidrome/log"
+	"github.com/zwpaper/harmion/consts"
+	"github.com/zwpaper/harmion/log"
 )
 
 var analyzeMux sync.Mutex
 
 // Optimize refreshes the query-planner statistics with a full ANALYZE. PRAGMA optimize is avoided
-// because its limited analysis misestimates Navidrome's low-cardinality indexes.
+// because its limited analysis misestimates Harmion's low-cardinality indexes.
 func Optimize(ctx context.Context) error {
 	analyzeMux.Lock()
 	defer analyzeMux.Unlock()

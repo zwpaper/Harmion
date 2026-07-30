@@ -47,7 +47,7 @@ describe('SchemaConfigEditor', () => {
     )
     // Check that the wrapper div is rendered (class name is generated)
     expect(
-      container.querySelector('[class*="NDSchemaConfigEditor-root"]'),
+      container.querySelector('[class*="HarmionSchemaConfigEditor-root"]'),
     ).toBeTruthy()
   })
 

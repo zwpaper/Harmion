@@ -1,9 +1,9 @@
 # GoReleaser config
-project_name: navidrome
+project_name: harmion
 version: 2
 
 builds:
-  - id: navidrome
+  - id: harmion
     # Instead of compiling the binary with goreleaser, we just copy it from `binaries` folder
     # This is because we need to compile the binaries with our Dockerfile, and to avoid having to
     # compile it twice, we just copy the docker build output. The xxgo script handles this for us
@@ -37,11 +37,11 @@ snapshot:
   version_template: "{{ .Version }}-SNAPSHOT"
 
 nfpms:
-  - id: navidrome
-    package_name: navidrome
+  - id: harmion
+    package_name: harmion
     file_name_template: '{{ .PackageName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}{{ with .Arm }}{{ . }}{{ end }}{{ with .Mips }}_{{ . }}{{ end }}{{ if not (eq .Amd64 "v1") }}{{ .Amd64 }}{{ end }}'
 
-    homepage: https://github.com/zwpaper/navidrome
+    homepage: https://github.com/zwpaper/harmion
     description: |-
       Harmion, your personal streaming service
 
@@ -64,32 +64,32 @@ nfpms:
           - "(ffmpeg or ffmpeg-free)"
 
     contents:
-      - src: release/linux/navidrome.toml
-        dst: /etc/navidrome/navidrome.toml
+      - src: release/linux/harmion.toml
+        dst: /etc/harmion/harmion.toml
         type: "config|noreplace"
         file_info:
           mode: 0644
-          owner: navidrome
-          group: navidrome
+          owner: harmion
+          group: harmion
 
-      - dst: /var/lib/navidrome
+      - dst: /var/lib/harmion
         type: dir
         file_info:
-          owner: navidrome
-          group: navidrome
+          owner: harmion
+          group: harmion
 
-      - dst: /opt/navidrome/music
+      - dst: /opt/harmion/music
         type: dir
         file_info:
-          owner: navidrome
-          group: navidrome
+          owner: harmion
+          group: harmion
 
       - src: release/linux/.package.rpm  # contents: "rpm"
-        dst: /var/lib/navidrome/.package
+        dst: /var/lib/harmion/.package
         type: "config|noreplace"
         packager: rpm
       - src: release/linux/.package.deb  # contents: "deb"
-        dst: /var/lib/navidrome/.package
+        dst: /var/lib/harmion/.package
         type: "config|noreplace"
         packager: deb
 
@@ -102,20 +102,20 @@ release:
   draft: true
   mode: append
   footer: |
-    **Full Changelog**: https://github.com/zwpaper/navidrome/compare/{{ .PreviousTag }}...{{ .Tag }}
+    **Full Changelog**: https://github.com/zwpaper/harmion/compare/{{ .PreviousTag }}...{{ .Tag }}
 
     ## Where to go next?
 
-    * Read the [Harmion README](https://github.com/zwpaper/navidrome#readme).
-    * Report problems in the [Harmion issue tracker](https://github.com/zwpaper/navidrome/issues).
-    * Harmion is a GPL-3.0-licensed fork of [Navidrome](https://github.com/navidrome/navidrome).
+    * Read the [Harmion README](https://github.com/zwpaper/harmion#readme).
+    * Report problems in the [Harmion issue tracker](https://github.com/zwpaper/harmion/issues).
+    * Harmion is a modified fork of [Navidrome](https://github.com/navidrome/navidrome).
 
   # Add the MSI installers to the release
   extra_files:
-    - glob: binaries/navidrome_386.msi
-      name_template: navidrome_{{.Version}}_windows_386_installer.msi
-    - glob: binaries/navidrome_amd64.msi
-      name_template: navidrome_{{.Version}}_windows_amd64_installer.msi
+    - glob: binaries/harmion_386.msi
+      name_template: harmion_{{.Version}}_windows_386_installer.msi
+    - glob: binaries/harmion_amd64.msi
+      name_template: harmion_{{.Version}}_windows_amd64_installer.msi
 
 changelog:
   sort: asc

@@ -3,17 +3,17 @@ package plugins
 import (
 	"context"
 
-	"github.com/navidrome/navidrome/core/sonic"
-	"github.com/navidrome/navidrome/model"
-	"github.com/navidrome/navidrome/plugins/capabilities"
-	"github.com/navidrome/navidrome/plugins/types"
+	"github.com/zwpaper/harmion/core/sonic"
+	"github.com/zwpaper/harmion/model"
+	"github.com/zwpaper/harmion/plugins/capabilities"
+	"github.com/zwpaper/harmion/plugins/types"
 )
 
 const CapabilitySonicSimilarity Capability = "SonicSimilarity"
 
 const (
-	FuncGetSonicSimilarTracks = "nd_get_sonic_similar_tracks"
-	FuncFindSonicPath         = "nd_find_sonic_path"
+	FuncGetSonicSimilarTracks = "harmion_get_sonic_similar_tracks"
+	FuncFindSonicPath         = "harmion_find_sonic_path"
 )
 
 func init() {

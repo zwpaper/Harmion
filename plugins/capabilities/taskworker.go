@@ -5,12 +5,12 @@ package capabilities
 // are ready to execute. Plugins that use the taskqueue host service must
 // implement this capability.
 //
-//nd:capability name=taskworker
+//harmion:capability name=taskworker
 type TaskWorker interface {
 	// OnTaskExecute is called when a queued task is ready to run.
 	// The returned string is a status/result message stored in the tasks table.
 	// Return an error to trigger retry (if retries are configured).
-	//nd:export name=nd_task_execute
+	//harmion:export name=harmion_task_execute
 	OnTaskExecute(TaskExecuteRequest) (string, error)
 }
 

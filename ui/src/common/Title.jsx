@@ -9,7 +9,11 @@ export const Title = ({ subTitle, args }) => {
   const appName = translate('app.name', { _: 'Harmion' })
 
   if (isDesktop) {
-    return <span>{appName} {text ? ` - ${text}` : ''}</span>
+    return (
+      <span>
+        {appName} {text ? ` - ${text}` : ''}
+      </span>
+    )
   }
   return <span>{text ? text : appName}</span>
 }

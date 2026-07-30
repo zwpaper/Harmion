@@ -8,13 +8,13 @@ import (
 	"net/http/httptest"
 	"time"
 
-	"github.com/navidrome/navidrome/core/agents"
-	"github.com/navidrome/navidrome/core/auth"
-	"github.com/navidrome/navidrome/model"
-	"github.com/navidrome/navidrome/model/request"
-	"github.com/navidrome/navidrome/tests"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
+	"github.com/zwpaper/harmion/core/agents"
+	"github.com/zwpaper/harmion/core/auth"
+	"github.com/zwpaper/harmion/model"
+	"github.com/zwpaper/harmion/model/request"
+	"github.com/zwpaper/harmion/tests"
 )
 
 var _ = Describe("auth_router", func() {
@@ -56,7 +56,7 @@ var _ = Describe("auth_router", func() {
 
 	stubGetSessionOK := func(sessionKey string) {
 		httpClient.Res = http.Response{
-			Body:       io.NopCloser(bytes.NewBufferString(`{"session":{"name":"Navidrome","key":"` + sessionKey + `","subscriber":0}}`)),
+			Body:       io.NopCloser(bytes.NewBufferString(`{"session":{"name":"Harmion","key":"` + sessionKey + `","subscriber":0}}`)),
 			StatusCode: 200,
 		}
 	}

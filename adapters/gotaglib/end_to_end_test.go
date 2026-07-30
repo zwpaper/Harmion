@@ -6,10 +6,10 @@ import (
 	"time"
 
 	"github.com/djherbis/times"
-	"github.com/navidrome/navidrome/model"
-	"github.com/navidrome/navidrome/model/metadata"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
+	"github.com/zwpaper/harmion/model"
+	"github.com/zwpaper/harmion/model/metadata"
 )
 
 type testFileInfo struct {

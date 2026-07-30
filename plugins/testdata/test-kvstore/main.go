@@ -1,13 +1,13 @@
-// Test KVStore plugin for Navidrome plugin system integration tests.
+// Test KVStore plugin for Harmion plugin system integration tests.
 // Build with: tinygo build -o ../test-kvstore.wasm -target wasip1 -buildmode=c-shared .
 package main
 
 import (
-	"github.com/navidrome/navidrome/plugins/pdk/go/host"
-	"github.com/navidrome/navidrome/plugins/pdk/go/pdk"
+	"github.com/zwpaper/harmion/plugins/pdk/go/host"
+	"github.com/zwpaper/harmion/plugins/pdk/go/pdk"
 )
 
-// TestKVStoreInput is the input for nd_test_kvstore callback.
+// TestKVStoreInput is the input for harmion_test_kvstore callback.
 type TestKVStoreInput struct {
 	Operation  string   `json:"operation"`             // "set", "get", "delete", "has", "list", "get_storage_used", "set_with_ttl", "delete_by_prefix", "get_many"
 	Key        string   `json:"key"`                   // Storage key
@@ -17,7 +17,7 @@ type TestKVStoreInput struct {
 	Keys       []string `json:"keys,omitempty"`        // For get_many
 }
 
-// TestKVStoreOutput is the output from nd_test_kvstore callback.
+// TestKVStoreOutput is the output from harmion_test_kvstore callback.
 type TestKVStoreOutput struct {
 	Value        []byte            `json:"value,omitempty"`
 	Values       map[string][]byte `json:"values,omitempty"`
@@ -28,10 +28,10 @@ type TestKVStoreOutput struct {
 	Error        *string           `json:"error,omitempty"`
 }
 
-// nd_test_kvstore is the test callback that tests the kvstore host functions.
+// harmion_test_kvstore is the test callback that tests the kvstore host functions.
 //
-//go:wasmexport nd_test_kvstore
-func ndTestKVStore() int32 {
+//go:wasmexport harmion_test_kvstore
+func harmionTestKVStore() int32 {
 	var input TestKVStoreInput
 	if err := pdk.InputJSON(&input); err != nil {
 		errStr := err.Error()

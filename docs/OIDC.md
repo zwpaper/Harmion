@@ -13,7 +13,7 @@ This guide explains how to configure OpenID Connect (OIDC) authentication in Har
 
 ### Basic Setup
 
-Add the following configuration to your `navidrome.toml` file:
+Add the following configuration to your `harmion.toml` file:
 
 ```toml
 [OIDC]
@@ -31,13 +31,13 @@ AdminGroup = "ADMIN"
 You can also configure OIDC using environment variables:
 
 ```bash
-export ND_OIDC_ENABLED=true
-export ND_OIDC_ISSUERURL="https://your-provider.example.com"
-export ND_OIDC_CLIENTID="your-client-id"
-export ND_OIDC_CLIENTSECRET="your-client-secret"
-export ND_OIDC_REDIRECTURI="https://your-harmion.example.com/auth/oidc/callback"
-export ND_OIDC_SCOPES="openid,profile,email,groups"
-export ND_OIDC_ADMINGROUP="ADMIN"
+export HARMION_OIDC_ENABLED=true
+export HARMION_OIDC_ISSUERURL="https://your-provider.example.com"
+export HARMION_OIDC_CLIENTID="your-client-id"
+export HARMION_OIDC_CLIENTSECRET="your-client-secret"
+export HARMION_OIDC_REDIRECTURI="https://your-harmion.example.com/auth/oidc/callback"
+export HARMION_OIDC_SCOPES="openid,profile,email,groups"
+export HARMION_OIDC_ADMINGROUP="ADMIN"
 ```
 
 ## Provider Examples

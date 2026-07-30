@@ -5,8 +5,8 @@ import (
 	"database/sql"
 	"encoding/json"
 
-	"github.com/navidrome/navidrome/model"
 	"github.com/pressly/goose/v3"
+	"github.com/zwpaper/harmion/model"
 )
 
 func init() {

@@ -7,11 +7,11 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/navidrome/navidrome/consts"
-	"github.com/navidrome/navidrome/resources"
-	"github.com/navidrome/navidrome/tests"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
+	"github.com/zwpaper/harmion/consts"
+	"github.com/zwpaper/harmion/resources"
+	"github.com/zwpaper/harmion/tests"
 )
 
 var _ = Describe("Translations", func() {

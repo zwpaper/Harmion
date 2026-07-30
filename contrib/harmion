@@ -1,0 +1,14 @@
+#!/sbin/openrc-run
+
+name=$RC_SVCNAME
+command="/opt/harmion/${RC_SVCNAME}"
+command_args="-datafolder /opt/harmion"
+command_user="${RC_SVCNAME}"
+pidfile="/var/run/${RC_SVCNAME}.pid"
+output_log="/opt/harmion/${RC_SVCNAME}.log"
+error_log="/opt/harmion/${RC_SVCNAME}.err"
+command_background="yes"
+
+depend() {
+        need net
+}

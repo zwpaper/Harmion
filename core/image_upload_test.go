@@ -6,12 +6,12 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/navidrome/navidrome/conf"
-	"github.com/navidrome/navidrome/conf/configtest"
-	"github.com/navidrome/navidrome/consts"
-	"github.com/navidrome/navidrome/core"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
+	"github.com/zwpaper/harmion/conf"
+	"github.com/zwpaper/harmion/conf/configtest"
+	"github.com/zwpaper/harmion/consts"
+	"github.com/zwpaper/harmion/core"
 )
 
 var _ = Describe("ImageUploadService", func() {

@@ -2,11 +2,11 @@ package e2e
 
 import (
 	"github.com/google/uuid"
-	"github.com/navidrome/navidrome/conf"
-	"github.com/navidrome/navidrome/conf/configtest"
-	"github.com/navidrome/navidrome/server/subsonic/responses"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
+	"github.com/zwpaper/harmion/conf"
+	"github.com/zwpaper/harmion/conf/configtest"
+	"github.com/zwpaper/harmion/server/subsonic/responses"
 )
 
 var _ = Describe("Search Endpoints", func() {

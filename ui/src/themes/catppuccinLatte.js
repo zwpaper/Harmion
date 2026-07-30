@@ -71,7 +71,7 @@ export default {
       },
     },
 
-    NDLogin: {
+    HarmionLogin: {
       systemNameLink: {
         color: '#8839ef', // mauve
       },
@@ -89,7 +89,7 @@ export default {
       },
     },
 
-    NDMobileArtistDetails: {
+    HarmionMobileArtistDetails: {
       bgContainer: {
         background:
           'linear-gradient(to bottom, rgba(255 255 255 / 72%), rgb(239 241 245))!important',

@@ -2,16 +2,16 @@ package core
 
 import (
 	"github.com/google/wire"
-	"github.com/navidrome/navidrome/core/agents"
-	"github.com/navidrome/navidrome/core/external"
-	"github.com/navidrome/navidrome/core/ffmpeg"
-	"github.com/navidrome/navidrome/core/lyrics"
-	"github.com/navidrome/navidrome/core/matcher"
-	"github.com/navidrome/navidrome/core/metrics"
-	"github.com/navidrome/navidrome/core/playback"
-	"github.com/navidrome/navidrome/core/playlists"
-	"github.com/navidrome/navidrome/core/scrobbler"
-	"github.com/navidrome/navidrome/core/stream"
+	"github.com/zwpaper/harmion/core/agents"
+	"github.com/zwpaper/harmion/core/external"
+	"github.com/zwpaper/harmion/core/ffmpeg"
+	"github.com/zwpaper/harmion/core/lyrics"
+	"github.com/zwpaper/harmion/core/matcher"
+	"github.com/zwpaper/harmion/core/metrics"
+	"github.com/zwpaper/harmion/core/playback"
+	"github.com/zwpaper/harmion/core/playlists"
+	"github.com/zwpaper/harmion/core/scrobbler"
+	"github.com/zwpaper/harmion/core/stream"
 )
 
 var Set = wire.NewSet(

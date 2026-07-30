@@ -20,10 +20,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/navidrome/navidrome/conf"
-	"github.com/navidrome/navidrome/core/storage/local"
-	"github.com/navidrome/navidrome/log"
-	"github.com/navidrome/navidrome/model/metadata"
+	"github.com/zwpaper/harmion/conf"
+	"github.com/zwpaper/harmion/core/storage/local"
+	"github.com/zwpaper/harmion/log"
+	"github.com/zwpaper/harmion/model/metadata"
 	"go.senan.xyz/taglib"
 )
 

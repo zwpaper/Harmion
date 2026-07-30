@@ -7,7 +7,7 @@ import "context"
 // This service allows plugins to schedule both one-time and recurring tasks using
 // cron expressions. All scheduled tasks can be cancelled using their schedule ID.
 //
-//nd:hostservice name=Scheduler permission=scheduler
+//harmion:hostservice name=Scheduler permission=scheduler
 type SchedulerService interface {
 	// ScheduleOneTime schedules a one-time event to be triggered after the specified delay.
 	// Plugins that use this function must also implement the SchedulerCallback capability
@@ -18,7 +18,7 @@ type SchedulerService interface {
 	//   - scheduleID: Optional unique identifier for the scheduled job. If empty, one will be generated
 	//
 	// Returns the schedule ID that can be used to cancel the job, or an error if scheduling fails.
-	//nd:hostfunc
+	//harmion:hostfunc
 	ScheduleOneTime(ctx context.Context, delaySeconds int32, payload string, scheduleID string) (newScheduleID string, err error)
 
 	// ScheduleRecurring schedules a recurring event using a cron expression.
@@ -30,7 +30,7 @@ type SchedulerService interface {
 	//   - scheduleID: Optional unique identifier for the scheduled job. If empty, one will be generated
 	//
 	// Returns the schedule ID that can be used to cancel the job, or an error if scheduling fails.
-	//nd:hostfunc
+	//harmion:hostfunc
 	ScheduleRecurring(ctx context.Context, cronExpression string, payload string, scheduleID string) (newScheduleID string, err error)
 
 	// CancelSchedule cancels a scheduled job identified by its schedule ID.
@@ -39,6 +39,6 @@ type SchedulerService interface {
 	// any future events.
 	//
 	// Returns an error if the schedule ID is not found or if cancellation fails.
-	//nd:hostfunc
+	//harmion:hostfunc
 	CancelSchedule(ctx context.Context, scheduleID string) error
 }

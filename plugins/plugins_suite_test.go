@@ -15,20 +15,20 @@ import (
 	"testing"
 	"time"
 
-	"github.com/navidrome/navidrome/conf"
-	"github.com/navidrome/navidrome/conf/configtest"
-	"github.com/navidrome/navidrome/log"
-	"github.com/navidrome/navidrome/model"
-	"github.com/navidrome/navidrome/tests"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
+	"github.com/zwpaper/harmion/conf"
+	"github.com/zwpaper/harmion/conf/configtest"
+	"github.com/zwpaper/harmion/log"
+	"github.com/zwpaper/harmion/model"
+	"github.com/zwpaper/harmion/tests"
 )
 
 const testDataDir = "plugins/testdata"
 
 // Shared test state initialized in BeforeSuite
 var (
-	testdataDir   string // Path to testdata folder with test plugin .ndp packages
+	testdataDir   string // Path to testdata folder with test plugin .hmp packages
 	tmpPluginsDir string // Temp directory for plugin tests that modify files
 	testManager   *Manager
 )
@@ -102,7 +102,7 @@ func createTestManagerWithPluginsAndMetrics(pluginConfig map[string]map[string]s
 		// Compute SHA256 for the plugin
 		hash := sha256.Sum256(data)
 		hashHex := hex.EncodeToString(hash[:])
-		pluginName := plugin[:len(plugin)-len(PackageExtension)] // Remove .ndp extension
+		pluginName := plugin[:len(plugin)-len(PackageExtension)] // Remove .hmp extension
 
 		// Build config JSON if provided
 		configJSON := ""
@@ -154,7 +154,7 @@ func createTestManagerWithPluginsAndMetrics(pluginConfig map[string]map[string]s
 }
 
 var _ = BeforeSuite(func() {
-	// Get testdata directory (where test plugin .ndp packages live)
+	// Get testdata directory (where test plugin .hmp packages live)
 	_, currentFile, _, ok := runtime.Caller(0)
 	Expect(ok).To(BeTrue())
 	testdataDir = filepath.Join(filepath.Dir(currentFile), "testdata")

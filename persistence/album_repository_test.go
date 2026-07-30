@@ -8,13 +8,13 @@ import (
 
 	"github.com/Masterminds/squirrel"
 	"github.com/deluan/rest"
-	"github.com/navidrome/navidrome/conf"
-	"github.com/navidrome/navidrome/consts"
-	"github.com/navidrome/navidrome/model"
-	"github.com/navidrome/navidrome/model/id"
-	"github.com/navidrome/navidrome/model/request"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
+	"github.com/zwpaper/harmion/conf"
+	"github.com/zwpaper/harmion/consts"
+	"github.com/zwpaper/harmion/model"
+	"github.com/zwpaper/harmion/model/id"
+	"github.com/zwpaper/harmion/model/request"
 )
 
 var _ = Describe("AlbumRepository", func() {

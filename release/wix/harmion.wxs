@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="windows-1252"?>
+<?if $(var.Platform) = x64 ?>
+	<?define ProductName = "Harmion" ?>
+	<?define UpgradeCode = "0ed46f83-f592-4d97-8fb3-152d32017adf" ?>
+	<?define PlatformProgramFilesFolder = "ProgramFiles64Folder" ?>
+	<?define Win64 = 'yes' ?>
+<?else ?>
+	<?define ProductName = "Harmion (x86)" ?>
+	<?define UpgradeCode = "4875872b-15e9-422a-aed6-e06224d5ef74" ?>
+	<?define PlatformProgramFilesFolder = "ProgramFilesFolder" ?>
+	<?define Win64 = "no" ?>
+<?endif ?>
+<Wix xmlns='http://schemas.microsoft.com/wix/2006/wi'>
+	<?include SettingsDlg.wxs?>
+	<?include Harmion_UI_Flow.wxs?>
+	<Product Name="$(var.ProductName)" Id="*" UpgradeCode="$(var.UpgradeCode)" Language='1033' Codepage='1252' Version='$(var.Version)' Manufacturer='Harmion contributors'>
+
+		<Package Id='*' Keywords='Installer' Description="$(var.ProductName)" Comments='' Manufacturer='Harmion contributors' InstallerVersion='200' Languages='1033' Compressed='yes' SummaryCodepage='1252' InstallScope='perMachine' />
+
+		<MajorUpgrade AllowDowngrades="no" DowngradeErrorMessage="A newer version of $(var.ProductName) is already installed." />
+
+		<Media Id='1' Cabinet='main.cab' EmbedCab='yes' DiskPrompt="CD-ROM #1" />
+		<Property Id='DiskPrompt' Value="Harmion Install [1]" />
+		<Property Id="REBOOT" Value="ReallySuppress" />
+
+		<Property Id="HARMION_PORT" Value="4533" />
+		<Property Id="HARMION_MUSICFOLDER" Value="C:\Music" />
+		<Property Id="HARMION_DATAFOLDER" Value="C:\ProgramData\Harmion" />
+
+		<UIRef Id="Harmion_UI_Flow"/>
+
+		<Directory Id='TARGETDIR' Name='SourceDir'>
+			<Directory Id="$(var.PlatformProgramFilesFolder)">
+				<Directory Id='INSTALLDIR' Name='Harmion'>
+
+					<Component Id='LICENSEFile' Guid='35c6ddc2-ed29-4a0f-ab88-a14b1797a227' Win64="$(var.Win64)">
+						<File Id='LICENSE' Name='LICENSE' DiskId='1' Source='LICENSE' KeyPath='yes' />
+					</Component>
+
+					<Component Id='README.mdFile' Guid='fd746375-fcee-4282-ac09-4cc2a871af67' Win64="$(var.Win64)">
+						<File Id='README.md' Name='README.md' DiskId='1' Source='README.md' KeyPath='yes' />
+					</Component>
+
+					<Component Id="Configuration" Guid="4d965fa6-d315-4a7b-99dc-3961ec6afacd" Win64="$(var.Win64)">
+						<IniFile Id="ConfigurationPort" Name="harmion.ini" Action="createLine" Directory="INSTALLDIR" Key="Port" Section="default" Value="&apos;[HARMION_PORT]&apos;" />
+						<IniFile Id="ConfigurationMusicDir" Name="harmion.ini" Action="createLine" Directory="INSTALLDIR" Key="MusicFolder" Section="default" Value="&apos;[HARMION_MUSICFOLDER]&apos;" />
+						<IniFile Id="ConfigurationDataDir" Name="harmion.ini" Action="createLine" Directory="INSTALLDIR" Key="DataFolder" Section="default" Value="&apos;[HARMION_DATAFOLDER]&apos;" />
+						<IniFile Id="FFmpegPath" Name="harmion.ini" Action="createLine" Directory="INSTALLDIR" Key="FFmpegPath" Section="default" Value="&apos;[INSTALLDIR]ffmpeg.exe&apos;" />
+					</Component>
+
+					<Component Id='MainExecutable' Guid='9b4e9804-0b5c-4942-8df0-39737a38312c' Win64="$(var.Win64)">
+						<File Id='HarmionExe' Name='Harmion.exe' DiskId='1' Source='harmion.exe' KeyPath='yes' />
+						<ServiceInstall
+							Description='Harmion is a self-hosted music server and streamer'
+							ErrorControl='ignore'
+							Name = '$(var.ProductName)'
+							Id='HarmionService'
+							Start='auto'
+							Type='ownProcess'
+							Vital='yes'
+							Arguments='service execute --configfile &quot;[INSTALLDIR]harmion.ini&quot; --logfile &quot;[HARMION_DATAFOLDER]\harmion.log&quot;'
+						/>
+						<ServiceControl Id='StartHarmionService' Start='install' Stop='both' Remove='uninstall' Name='$(var.ProductName)' Wait='yes' />
+					</Component>
+
+					<Component Id='FFMpegExecutable' Guid='ac186457-4dda-4670-a9a3-1bec3ca16bd3' Win64="$(var.Win64)">
+						<File Id='ffmpeg.exe' Name='ffmpeg.exe' DiskId='1' Source='ffmpeg.exe' KeyPath='yes' />
+					</Component>
+
+					<Component Id='FFProbeExecutable' Guid='dd29639f-ea1d-4451-8e9e-1b4e32f74c52' Win64="$(var.Win64)">
+						<File Id='ffprobe.exe' Name='ffprobe.exe' DiskId='1' Source='ffprobe.exe' KeyPath='yes' />
+					</Component>
+
+				</Directory>
+			</Directory>
+
+			<Directory Id="HARMION_DATAFOLDER" name="[HARMION_DATAFOLDER]">
+				<Component Id='PackageFile' Guid='d97a1fb0-40ad-4584-af86-1d60041d6c31' Win64="$(var.Win64)">
+					<File Id='package' Name='.package' DiskId='1' Source='.package' KeyPath='no' />
+				</Component>
+			</Directory>
+		</Directory>
+
+		<InstallUISequence>
+			<Show Dialog="MyCustomPropertiesDlg" After="WelcomeDlg">Not Installed AND NOT WIX_UPGRADE_DETECTED</Show>
+		</InstallUISequence>
+
+		<Feature Id='Complete' Level='1'>
+			<ComponentRef Id='LICENSEFile' />
+			<ComponentRef Id='README.mdFile' />
+			<ComponentRef Id='Configuration'/>
+			<ComponentRef Id='MainExecutable' />
+			<ComponentRef Id='FFMpegExecutable' />
+			<ComponentRef Id='FFProbeExecutable' />
+			<ComponentRef Id='PackageFile' />
+		</Feature>
+	</Product>
+</Wix>

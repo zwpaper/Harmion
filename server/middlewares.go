@@ -15,13 +15,13 @@ import (
 	"github.com/go-chi/chi/v5"
 	"github.com/go-chi/chi/v5/middleware"
 	"github.com/go-chi/cors"
-	"github.com/navidrome/navidrome/conf"
-	"github.com/navidrome/navidrome/consts"
-	"github.com/navidrome/navidrome/log"
-	"github.com/navidrome/navidrome/model"
-	"github.com/navidrome/navidrome/model/request"
-	"github.com/navidrome/navidrome/utils"
 	"github.com/unrolled/secure"
+	"github.com/zwpaper/harmion/conf"
+	"github.com/zwpaper/harmion/consts"
+	"github.com/zwpaper/harmion/log"
+	"github.com/zwpaper/harmion/model"
+	"github.com/zwpaper/harmion/model/request"
+	"github.com/zwpaper/harmion/utils"
 )
 
 func requestLogger(next http.Handler) http.Handler {
@@ -97,7 +97,7 @@ func corsHandler() func(http.Handler) http.Handler {
 		},
 		AllowedHeaders:   []string{"*"},
 		AllowCredentials: false,
-		ExposedHeaders:   []string{"x-content-duration", "x-total-count", "x-nd-authorization"},
+		ExposedHeaders:   []string{"x-content-duration", "x-total-count", "x-harmion-authorization"},
 	})
 }
 
@@ -166,7 +166,7 @@ func clientUniqueIDMiddleware(next http.Handler) http.Handler {
 }
 
 // realIPMiddleware applies middleware.RealIP, and additionally saves the request's original RemoteAddr to the request's
-// context if navidrome is behind a trusted reverse proxy.
+// context if harmion is behind a trusted reverse proxy.
 func realIPMiddleware(next http.Handler) http.Handler {
 	if conf.Server.ExtAuth.TrustedSources != "" {
 		return chi.Chain(
@@ -176,7 +176,7 @@ func realIPMiddleware(next http.Handler) http.Handler {
 	}
 
 	// The middleware is applied without a trusted reverse proxy to support other use-cases such as multiple clients
-	// behind a caching proxy. In this case, navidrome only uses the request's RemoteAddr for logging, so the security
+	// behind a caching proxy. In this case, harmion only uses the request's RemoteAddr for logging, so the security
 	// impact of reading the headers from untrusted sources is limited.
 	return middleware.RealIP(next)
 }

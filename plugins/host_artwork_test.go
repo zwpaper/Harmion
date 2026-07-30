@@ -12,13 +12,13 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/navidrome/navidrome/conf"
-	"github.com/navidrome/navidrome/conf/configtest"
-	"github.com/navidrome/navidrome/core/auth"
-	"github.com/navidrome/navidrome/model"
-	"github.com/navidrome/navidrome/tests"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
+	"github.com/zwpaper/harmion/conf"
+	"github.com/zwpaper/harmion/conf/configtest"
+	"github.com/zwpaper/harmion/core/auth"
+	"github.com/zwpaper/harmion/model"
+	"github.com/zwpaper/harmion/tests"
 )
 
 var _ = Describe("ArtworkService", Ordered, func() {
@@ -122,7 +122,7 @@ var _ = Describe("ArtworkService", Ordered, func() {
 				Size:        size,
 			}
 			inputBytes, _ := json.Marshal(input)
-			_, outputBytes, err := instance.Call("nd_test_artwork", inputBytes)
+			_, outputBytes, err := instance.Call("harmion_test_artwork", inputBytes)
 			if err != nil {
 				return "", err
 			}

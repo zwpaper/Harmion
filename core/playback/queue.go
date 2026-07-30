@@ -5,8 +5,8 @@ import (
 	"math/rand"
 	"strings"
 
-	"github.com/navidrome/navidrome/log"
-	"github.com/navidrome/navidrome/model"
+	"github.com/zwpaper/harmion/log"
+	"github.com/zwpaper/harmion/model"
 )
 
 type Queue struct {

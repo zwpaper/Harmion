@@ -215,7 +215,7 @@ export default {
         backgroundColor: '#4C566A',
       },
     },
-    NDAlbumGridView: {
+    HarmionAlbumGridView: {
       albumName: {
         marginTop: '0.5rem',
         fontWeight: 700,
@@ -246,7 +246,7 @@ export default {
         },
       },
     },
-    NDPlaylistDetails: {
+    HarmionPlaylistDetails: {
       container: {
         borderRadius: 0,
         paddingTop: '2.5rem !important',
@@ -262,13 +262,13 @@ export default {
         color: 'rgba(255,255,255, 0.8)',
       },
     },
-    NDAlbumShow: {
+    HarmionAlbumShow: {
       albumActions: musicListActions,
     },
-    NDPlaylistShow: {
+    HarmionPlaylistShow: {
       playlistActions: musicListActions,
     },
-    NDAlbumDetails: {
+    HarmionAlbumDetails: {
       root: {
         background: '#434C5E',
         borderRadius: 0,
@@ -291,13 +291,13 @@ export default {
         color: 'rgba(255,255,255, 0.8)',
       },
     },
-    NDCollapsibleComment: {
+    HarmionCollapsibleComment: {
       commentBlock: {
         fontSize: '.875rem',
         color: 'rgba(255,255,255, 0.8)',
       },
     },
-    NDAudioPlayer: {
+    HarmionAudioPlayer: {
       audioTitle: {
         color: '#D8DEE9',
         fontSize: '0.875rem',
@@ -314,7 +314,7 @@ export default {
         backgroundColor: '#4C566A !important',
       },
     },
-    NDLogin: {
+    HarmionLogin: {
       main: {
         boxShadow: 'inset 0 0 0 2000px rgba(0, 0, 0, .75)',
       },
@@ -328,7 +328,7 @@ export default {
         marginBottom: 0,
       },
     },
-    NDSubMenu: {
+    HarmionSubMenu: {
       sidebarIsClosed: {
         '& a': {
           paddingLeft: '10px',

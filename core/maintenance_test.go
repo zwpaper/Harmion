@@ -5,12 +5,12 @@ import (
 	"errors"
 	"sync"
 
-	"github.com/navidrome/navidrome/model"
-	"github.com/navidrome/navidrome/model/request"
-	"github.com/navidrome/navidrome/tests"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 	"github.com/sirupsen/logrus"
+	"github.com/zwpaper/harmion/model"
+	"github.com/zwpaper/harmion/model/request"
+	"github.com/zwpaper/harmion/tests"
 )
 
 var _ = Describe("Maintenance", func() {

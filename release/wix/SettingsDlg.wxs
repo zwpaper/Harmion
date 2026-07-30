@@ -18,17 +18,17 @@
         <Control Id="NameLabel1" Type="Text" X="30" Y="60" Width="220" Height="15" TabSkip="no" Text="&amp;Installation Folder (executable and configuration file):" />
         <Control Id="NameEdit1" Type="Edit" X="30" Y="75" Width="220" Height="18" Property="INSTALLDIR" Text="[INSTALLDIR]" />
 
-        <!-- NAVIDROME_PORT -->
+        <!-- HARMION_PORT -->
         <Control Id="NameLabel2" Type="Text" X="30" Y="93" Width="100" Height="15" TabSkip="no" Text="&amp;Port:" />
-        <Control Id="NameEdit2" Type="Edit" X="30" Y="108" Width="220" Height="18" Property="ND_PORT" Text="[ND_PORT]" />
+        <Control Id="NameEdit2" Type="Edit" X="30" Y="108" Width="220" Height="18" Property="HARMION_PORT" Text="[HARMION_PORT]" />
 
-        <!-- NAVIDROME_MUSICDIR -->
+        <!-- HARMION_MUSICDIR -->
         <Control Id="NameLabel3" Type="Text" X="30" Y="126" Width="100" Height="15" TabSkip="no" Text="&amp;Music Folder:" />
-        <Control Id="NameEdit3" Type="Edit" X="30" Y="141" Width="220" Height="18" Property="ND_MUSICFOLDER" Text="[ND_MUSICFOLDER]" />
+        <Control Id="NameEdit3" Type="Edit" X="30" Y="141" Width="220" Height="18" Property="HARMION_MUSICFOLDER" Text="[HARMION_MUSICFOLDER]" />
 
-        <!-- NAVIDROME_DATADIR -->
+        <!-- HARMION_DATADIR -->
         <Control Id="NameLabel4" Type="Text" X="30" Y="159" Width="100" Height="15" TabSkip="no" Text="&amp;Data Folder:" />
-        <Control Id="NameEdit5" Type="Edit" X="30" Y="174" Width="220" Height="18" Property="ND_DATAFOLDER" Text="[ND_DATAFOLDER]" />
+        <Control Id="NameEdit5" Type="Edit" X="30" Y="174" Width="220" Height="18" Property="HARMION_DATAFOLDER" Text="[HARMION_DATAFOLDER]" />
 
         <!--Footer-->
         <Control Id="BottomLine" Type="Line" X="0" Y="234" Width="370" Height="0" />

@@ -11,13 +11,13 @@ import (
 	"sync"
 
 	"github.com/andybalholm/cascadia"
-	"github.com/navidrome/navidrome/conf"
-	"github.com/navidrome/navidrome/consts"
-	"github.com/navidrome/navidrome/core/agents"
-	"github.com/navidrome/navidrome/core/scrobbler"
-	"github.com/navidrome/navidrome/log"
-	"github.com/navidrome/navidrome/model"
-	"github.com/navidrome/navidrome/utils/cache"
+	"github.com/zwpaper/harmion/conf"
+	"github.com/zwpaper/harmion/consts"
+	"github.com/zwpaper/harmion/core/agents"
+	"github.com/zwpaper/harmion/core/scrobbler"
+	"github.com/zwpaper/harmion/log"
+	"github.com/zwpaper/harmion/model"
+	"github.com/zwpaper/harmion/utils/cache"
 	"golang.org/x/net/html"
 )
 

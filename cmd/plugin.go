@@ -12,11 +12,11 @@ import (
 	"text/tabwriter"
 	"time"
 
-	"github.com/navidrome/navidrome/conf"
-	"github.com/navidrome/navidrome/log"
-	"github.com/navidrome/navidrome/model"
-	"github.com/navidrome/navidrome/plugins"
 	"github.com/spf13/cobra"
+	"github.com/zwpaper/harmion/conf"
+	"github.com/zwpaper/harmion/log"
+	"github.com/zwpaper/harmion/model"
+	"github.com/zwpaper/harmion/plugins"
 )
 
 // pluginManager is the subset of *plugins.Manager the CLI needs.
@@ -120,8 +120,8 @@ var (
 
 var (
 	pluginInfoCmd = &cobra.Command{
-		Use:   "info <id|file.ndp>",
-		Short: "Show details for an installed plugin or a .ndp package",
+		Use:   "info <id|file.hmp>",
+		Short: "Show details for an installed plugin or a .hmp package",
 		Args:  cobra.ExactArgs(1),
 		Run: func(cmd *cobra.Command, args []string) {
 			runPluginInfo(cmd.Context(), args[0])
@@ -129,8 +129,8 @@ var (
 	}
 
 	pluginValidateCmd = &cobra.Command{
-		Use:   "validate <id|file.ndp>",
-		Short: "Validate an installed plugin or a .ndp package manifest",
+		Use:   "validate <id|file.hmp>",
+		Short: "Validate an installed plugin or a .hmp package manifest",
 		Args:  cobra.ExactArgs(1),
 		Run: func(cmd *cobra.Command, args []string) {
 			runPluginValidate(cmd.Context(), args[0])
@@ -341,7 +341,7 @@ func runPluginList(ctx context.Context) {
 	fmt.Print(out)
 }
 
-// requirePluginsEnabled gates DB/manager-backed commands; off-disk .ndp
+// requirePluginsEnabled gates DB/manager-backed commands; off-disk .hmp
 // inspection deliberately skips this so it works without a configured server.
 func requirePluginsEnabled(ctx context.Context) {
 	if !conf.Server.Plugins.Enabled {

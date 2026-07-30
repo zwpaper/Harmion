@@ -1,14 +1,14 @@
 {
   "status": "ok",
   "version": "1.16.1",
-  "type": "navidrome",
+  "type": "harmion",
   "serverVersion": "v0.55.0",
   "openSubsonic": true,
   "users": {
     "user": [
       {
         "username": "deluan",
-        "email": "navidrome@deluan.com",
+        "email": "harmion@deluan.com",
         "scrobblingEnabled": false,
         "adminRole": true,
         "settingsRole": false,

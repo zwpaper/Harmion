@@ -23,21 +23,21 @@ A Python example plugin that demonstrates the **Scheduler** and **SubsonicAPI** 
 From the `plugins/examples` directory:
 
 ```bash
-make nowplaying-py.ndp
+make nowplaying-py.hmp
 ```
 
 Or directly:
 
 ```bash
 extism-py plugin/__init__.py -o plugin.wasm
-zip -j nowplaying-py.ndp manifest.json plugin.wasm
+zip -j nowplaying-py.hmp manifest.json plugin.wasm
 ```
 
 ## Installation
 
-1. Copy `nowplaying-py.ndp` to your Harmion plugins folder
+1. Copy `nowplaying-py.hmp` to your Harmion plugins folder
 
-2. Enable plugins in `navidrome.toml`:
+2. Enable plugins in `harmion.toml`:
    ```toml
    [Plugins]
    Enabled = true
@@ -58,7 +58,7 @@ zip -j nowplaying-py.ndp manifest.json plugin.wasm
 Test the manifest:
 
 ```bash
-extism call nowplaying-py.wasm nd_manifest --wasi
+extism call nowplaying-py.wasm harmion_manifest --wasi
 ```
 
 ## Output
@@ -78,9 +78,9 @@ Or when no one is playing:
 
 ## How It Works
 
-1. **Initialization (`nd_on_init`)**: Reads the cron expression from config and schedules a recurring task using the Scheduler host service.
+1. **Initialization (`harmion_on_init`)**: Reads the cron expression from config and schedules a recurring task using the Scheduler host service.
 
-2. **Callback (`nd_scheduler_callback`)**: When the scheduled task fires, calls the SubsonicAPI `getNowPlaying` endpoint and logs the results.
+2. **Callback (`harmion_scheduler_callback`)**: When the scheduled task fires, calls the SubsonicAPI `getNowPlaying` endpoint and logs the results.
 
 ## Host Function Usage (Python)
 

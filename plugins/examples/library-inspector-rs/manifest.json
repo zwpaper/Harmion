@@ -1,9 +1,9 @@
 {
   "name": "Library Inspector",
-  "author": "Navidrome Team",
+  "author": "Harmion Team",
   "version": "1.0.0",
   "description": "Periodically logs library details and finds largest files",
-  "website": "https://github.com/navidrome/navidrome/tree/master/plugins/examples/library-inspector",
+  "website": "https://github.com/zwpaper/harmion/tree/main/plugins/examples/library-inspector-rs",
   "permissions": {
     "library": {
       "reason": "To read library metadata and scan directories for file sizes",

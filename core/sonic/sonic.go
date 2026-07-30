@@ -4,10 +4,10 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/navidrome/navidrome/core/agents"
-	"github.com/navidrome/navidrome/core/matcher"
-	"github.com/navidrome/navidrome/log"
-	"github.com/navidrome/navidrome/model"
+	"github.com/zwpaper/harmion/core/agents"
+	"github.com/zwpaper/harmion/core/matcher"
+	"github.com/zwpaper/harmion/log"
+	"github.com/zwpaper/harmion/model"
 )
 
 const capabilitySonicSimilarity = "SonicSimilarity"

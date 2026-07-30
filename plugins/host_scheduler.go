@@ -7,18 +7,18 @@ import (
 	"sync"
 	"time"
 
-	"github.com/navidrome/navidrome/log"
-	"github.com/navidrome/navidrome/model/id"
-	"github.com/navidrome/navidrome/plugins/capabilities"
-	"github.com/navidrome/navidrome/plugins/host"
-	"github.com/navidrome/navidrome/scheduler"
+	"github.com/zwpaper/harmion/log"
+	"github.com/zwpaper/harmion/model/id"
+	"github.com/zwpaper/harmion/plugins/capabilities"
+	"github.com/zwpaper/harmion/plugins/host"
+	"github.com/zwpaper/harmion/scheduler"
 )
 
 // CapabilityScheduler indicates the plugin can receive scheduled event callbacks.
 // Detected when the plugin exports the scheduler callback function.
 const CapabilityScheduler Capability = "Scheduler"
 
-const FuncSchedulerCallback = "nd_scheduler_callback"
+const FuncSchedulerCallback = "harmion_scheduler_callback"
 
 func init() {
 	registerCapability(
@@ -163,7 +163,7 @@ func (s *schedulerServiceImpl) Close() error {
 	return nil
 }
 
-// invokeCallback calls the plugin's nd_scheduler_callback function.
+// invokeCallback calls the plugin's harmion_scheduler_callback function.
 func (s *schedulerServiceImpl) invokeCallback(ctx context.Context, scheduleID string) {
 	log.Debug(ctx, "Scheduler callback invoked", "plugin", s.pluginName, "scheduleID", scheduleID)
 

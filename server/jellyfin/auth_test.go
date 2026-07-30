@@ -7,12 +7,12 @@ import (
 	"net/http/httptest"
 	"strings"
 
-	"github.com/navidrome/navidrome/core/auth"
-	"github.com/navidrome/navidrome/model"
-	"github.com/navidrome/navidrome/server/jellyfin/dto"
-	"github.com/navidrome/navidrome/tests"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
+	"github.com/zwpaper/harmion/core/auth"
+	"github.com/zwpaper/harmion/model"
+	"github.com/zwpaper/harmion/server/jellyfin/dto"
+	"github.com/zwpaper/harmion/tests"
 )
 
 var _ = Describe("AuthenticateByName", func() {

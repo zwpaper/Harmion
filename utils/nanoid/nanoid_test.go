@@ -3,9 +3,9 @@ package nanoid_test
 import (
 	"testing"
 
-	"github.com/navidrome/navidrome/utils/nanoid"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
+	"github.com/zwpaper/harmion/utils/nanoid"
 )
 
 func TestNanoid(t *testing.T) {

@@ -4,8 +4,8 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/navidrome/navidrome/model"
-	"github.com/navidrome/navidrome/plugins/host"
+	"github.com/zwpaper/harmion/model"
+	"github.com/zwpaper/harmion/plugins/host"
 )
 
 type libraryServiceImpl struct {

@@ -16,14 +16,14 @@ import (
 	"path/filepath"
 	"testing/fstest"
 
-	"github.com/navidrome/navidrome/consts"
-	"github.com/navidrome/navidrome/core/external"
-	"github.com/navidrome/navidrome/core/storage/storagetest"
-	"github.com/navidrome/navidrome/model"
-	"github.com/navidrome/navidrome/resources"
-	"github.com/navidrome/navidrome/tests"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
+	"github.com/zwpaper/harmion/consts"
+	"github.com/zwpaper/harmion/core/external"
+	"github.com/zwpaper/harmion/core/storage/storagetest"
+	"github.com/zwpaper/harmion/model"
+	"github.com/zwpaper/harmion/resources"
+	"github.com/zwpaper/harmion/tests"
 	"go.senan.xyz/taglib"
 )
 

@@ -12,15 +12,15 @@ import (
 	"strings"
 	"time"
 
-	"github.com/navidrome/navidrome/conf"
-	"github.com/navidrome/navidrome/consts"
-	"github.com/navidrome/navidrome/core/auth"
-	"github.com/navidrome/navidrome/model"
-	"github.com/navidrome/navidrome/model/id"
-	"github.com/navidrome/navidrome/model/request"
-	"github.com/navidrome/navidrome/tests"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
+	"github.com/zwpaper/harmion/conf"
+	"github.com/zwpaper/harmion/consts"
+	"github.com/zwpaper/harmion/core/auth"
+	"github.com/zwpaper/harmion/model"
+	"github.com/zwpaper/harmion/model/id"
+	"github.com/zwpaper/harmion/model/request"
+	"github.com/zwpaper/harmion/tests"
 )
 
 var _ = Describe("Auth", func() {
@@ -155,7 +155,7 @@ var _ = Describe("Auth", func() {
 			})
 
 			It("does not set auth data when listening on unix socket without whitelist", func() {
-				conf.Server.Address = "unix:/tmp/navidrome-test"
+				conf.Server.Address = "unix:/tmp/harmion-test"
 				conf.Server.ExtAuth.TrustedSources = ""
 
 				// No ReverseProxyIp in request context
@@ -166,7 +166,7 @@ var _ = Describe("Auth", func() {
 			})
 
 			It("does not set auth data when listening on unix socket with incorrect whitelist", func() {
-				conf.Server.Address = "unix:/tmp/navidrome-test"
+				conf.Server.Address = "unix:/tmp/harmion-test"
 
 				req = req.WithContext(request.WithReverseProxyIp(req.Context(), "@"))
 				serveIndex(ds, fs, nil)(resp, req)
@@ -176,7 +176,7 @@ var _ = Describe("Auth", func() {
 			})
 
 			It("sets auth data when listening on unix socket with correct whitelist", func() {
-				conf.Server.Address = "unix:/tmp/navidrome-test"
+				conf.Server.Address = "unix:/tmp/harmion-test"
 				conf.Server.ExtAuth.TrustedSources = conf.Server.ExtAuth.TrustedSources + ",@"
 
 				req = req.WithContext(request.WithReverseProxyIp(req.Context(), "@"))
@@ -409,9 +409,9 @@ var _ = Describe("Auth", func() {
 
 			conf.Server.OIDC.Enabled = true
 			conf.Server.OIDC.IssuerURL = providerURL
-			conf.Server.OIDC.ClientID = "navidrome"
+			conf.Server.OIDC.ClientID = "harmion"
 			conf.Server.OIDC.ClientSecret = "secret"
-			conf.Server.OIDC.RedirectURI = "http://navidrome.test/auth/oidc/callback"
+			conf.Server.OIDC.RedirectURI = "http://harmion.test/auth/oidc/callback"
 			conf.Server.OIDC.Scopes = []string{"openid", "profile", "email"}
 			conf.Server.BaseScheme = "https"
 
@@ -424,7 +424,7 @@ var _ = Describe("Auth", func() {
 			})).To(Succeed())
 		})
 
-		It("exchanges the provider refresh token and returns a new Navidrome token", func() {
+		It("exchanges the provider refresh token and returns a new Harmion token", func() {
 			req := httptest.NewRequest(http.MethodPost, "/auth/oidc/refresh", nil)
 			req.AddCookie(&http.Cookie{
 				Name:  oidcRefreshTokenCookie,

@@ -4,8 +4,8 @@ import (
 	"errors"
 	"time"
 
-	"github.com/navidrome/navidrome/model"
-	"github.com/navidrome/navidrome/model/id"
+	"github.com/zwpaper/harmion/model"
+	"github.com/zwpaper/harmion/model/id"
 )
 
 func CreateMockAlbumRepo() *MockAlbumRepo {

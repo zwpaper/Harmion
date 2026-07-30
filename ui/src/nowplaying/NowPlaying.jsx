@@ -671,7 +671,7 @@ const useStyles = makeStyles(
       },
     },
   }),
-  { name: 'NDNowPlaying' },
+  { name: 'HarmionNowPlaying' },
 )
 
 const usePlaybackClock = (instance, currentEntry) => {

@@ -44,7 +44,7 @@ const useStyles = makeStyles(
     },
   }),
   {
-    name: 'NDArtistShow',
+    name: 'HarmionArtistShow',
   },
 )
 

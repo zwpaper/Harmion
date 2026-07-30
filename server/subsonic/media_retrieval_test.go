@@ -12,14 +12,14 @@ import (
 	"slices"
 	"time"
 
-	"github.com/navidrome/navidrome/conf"
-	"github.com/navidrome/navidrome/conf/configtest"
-	"github.com/navidrome/navidrome/core/artwork"
-	"github.com/navidrome/navidrome/core/lyrics"
-	"github.com/navidrome/navidrome/model"
-	"github.com/navidrome/navidrome/tests"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
+	"github.com/zwpaper/harmion/conf"
+	"github.com/zwpaper/harmion/conf/configtest"
+	"github.com/zwpaper/harmion/core/artwork"
+	"github.com/zwpaper/harmion/core/lyrics"
+	"github.com/zwpaper/harmion/model"
+	"github.com/zwpaper/harmion/tests"
 )
 
 var _ = Describe("MediaRetrievalController", func() {

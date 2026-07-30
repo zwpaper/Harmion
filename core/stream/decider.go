@@ -6,13 +6,13 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/navidrome/navidrome/conf"
-	"github.com/navidrome/navidrome/consts"
-	"github.com/navidrome/navidrome/core/ffmpeg"
-	"github.com/navidrome/navidrome/log"
-	"github.com/navidrome/navidrome/model"
-	"github.com/navidrome/navidrome/model/request"
-	"github.com/navidrome/navidrome/utils/gg"
+	"github.com/zwpaper/harmion/conf"
+	"github.com/zwpaper/harmion/consts"
+	"github.com/zwpaper/harmion/core/ffmpeg"
+	"github.com/zwpaper/harmion/log"
+	"github.com/zwpaper/harmion/model"
+	"github.com/zwpaper/harmion/model/request"
+	"github.com/zwpaper/harmion/utils/gg"
 )
 
 const fallbackBitrate = 256 // kbps
@@ -188,7 +188,7 @@ func parseProbeData(data string) (*ffmpeg.AudioProbeResult, error) {
 	return &result, nil
 }
 
-// matchesPCMWAVBridge bridges Navidrome's internal "pcm" codec name with the
+// matchesPCMWAVBridge bridges Harmion's internal "pcm" codec name with the
 // "wav" codec name that browsers use to advertise audio/wav support. The match
 // is scoped to WAV-container sources so AIFF files (which also normalize to
 // codec "pcm" but use a different container) cannot false-match a codec-only

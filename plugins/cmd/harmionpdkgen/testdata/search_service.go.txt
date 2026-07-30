@@ -1,0 +1,13 @@
+package testpkg
+
+import "context"
+
+type Result struct {
+	ID string
+}
+
+//harmion:hostservice name=Search permission=search
+type SearchService interface {
+	//harmion:hostfunc
+	Find(ctx context.Context, query string) (results []Result, total int32, err error)
+}

@@ -7,11 +7,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/navidrome/navidrome/model"
-	"github.com/navidrome/navidrome/plugins"
-	"github.com/navidrome/navidrome/tests"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
+	"github.com/zwpaper/harmion/model"
+	"github.com/zwpaper/harmion/plugins"
+	"github.com/zwpaper/harmion/tests"
 )
 
 var samplePlugins = model.Plugins{
@@ -214,11 +214,11 @@ var _ = Describe("applyPluginEdit", func() {
 })
 
 var _ = Describe("isPackagePath", func() {
-	It("is true for any .ndp path", func() {
-		Expect(isPackagePath("/some/dir/x.ndp")).To(BeTrue())
+	It("is true for any .hmp path", func() {
+		Expect(isPackagePath("/some/dir/x.hmp")).To(BeTrue())
 	})
-	It("is true for a non-existent .ndp path (so ReadManifest reports the error)", func() {
-		Expect(isPackagePath("/nope/x.ndp")).To(BeTrue())
+	It("is true for a non-existent .hmp path (so ReadManifest reports the error)", func() {
+		Expect(isPackagePath("/nope/x.hmp")).To(BeTrue())
 	})
 	It("is false for a bare plugin id", func() {
 		Expect(isPackagePath("my-plugin")).To(BeFalse())

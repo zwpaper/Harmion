@@ -6,9 +6,9 @@ import (
 	"fmt"
 	"regexp"
 
-	"github.com/navidrome/navidrome/db"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
+	"github.com/zwpaper/harmion/db"
 )
 
 // When creating migrations that change existing columns, it is easy to miss the original collation of a column.

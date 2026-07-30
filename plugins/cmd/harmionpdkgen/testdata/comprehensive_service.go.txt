@@ -1,0 +1,36 @@
+package testpkg
+
+import "context"
+
+type User2 struct {
+	ID   string
+	Name string
+}
+
+type Filter2 struct {
+	Active bool
+}
+
+//harmion:hostservice name=Comprehensive permission=comprehensive
+type ComprehensiveService interface {
+	//harmion:hostfunc
+	SimpleParams(ctx context.Context, name string, count int32) (string, error)
+	//harmion:hostfunc
+	StructParam(ctx context.Context, user User2) error
+	//harmion:hostfunc
+	MixedParams(ctx context.Context, id string, filter Filter2) (int32, error)
+	//harmion:hostfunc
+	NoError(ctx context.Context, name string) string
+	//harmion:hostfunc
+	NoParams(ctx context.Context) error
+	//harmion:hostfunc
+	NoParamsNoReturns(ctx context.Context)
+	//harmion:hostfunc
+	PointerParams(ctx context.Context, id *string, user *User2) (*User2, error)
+	//harmion:hostfunc
+	MapParams(ctx context.Context, data map[string]any) (interface{}, error)
+	//harmion:hostfunc
+	MultipleReturns(ctx context.Context, query string) (results []User2, total int32, err error)
+	//harmion:hostfunc
+	ByteSlice(ctx context.Context, data []byte) ([]byte, error)
+}

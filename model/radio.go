@@ -3,7 +3,7 @@ package model
 import (
 	"time"
 
-	"github.com/navidrome/navidrome/consts"
+	"github.com/zwpaper/harmion/consts"
 )
 
 type Radio struct {

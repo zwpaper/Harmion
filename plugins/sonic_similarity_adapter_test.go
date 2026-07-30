@@ -3,11 +3,11 @@
 package plugins
 
 import (
-	"github.com/navidrome/navidrome/core/sonic"
-	"github.com/navidrome/navidrome/model"
-	"github.com/navidrome/navidrome/plugins/capabilities"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
+	"github.com/zwpaper/harmion/core/sonic"
+	"github.com/zwpaper/harmion/model"
+	"github.com/zwpaper/harmion/plugins/capabilities"
 )
 
 var _ = Describe("SonicSimilarityPlugin", Ordered, func() {

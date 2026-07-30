@@ -12,8 +12,8 @@ import (
 	"path"
 	"slices"
 
-	"github.com/navidrome/navidrome/conf"
-	"github.com/navidrome/navidrome/log"
+	"github.com/zwpaper/harmion/conf"
+	"github.com/zwpaper/harmion/log"
 )
 
 const (

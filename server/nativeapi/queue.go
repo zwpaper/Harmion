@@ -6,11 +6,11 @@ import (
 	"errors"
 	"net/http"
 
-	"github.com/navidrome/navidrome/log"
-	"github.com/navidrome/navidrome/model"
-	"github.com/navidrome/navidrome/model/request"
-	. "github.com/navidrome/navidrome/utils/gg"
-	"github.com/navidrome/navidrome/utils/slice"
+	"github.com/zwpaper/harmion/log"
+	"github.com/zwpaper/harmion/model"
+	"github.com/zwpaper/harmion/model/request"
+	. "github.com/zwpaper/harmion/utils/gg"
+	"github.com/zwpaper/harmion/utils/slice"
 )
 
 type updateQueuePayload struct {

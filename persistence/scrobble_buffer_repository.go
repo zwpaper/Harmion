@@ -6,9 +6,9 @@ import (
 	"time"
 
 	. "github.com/Masterminds/squirrel"
-	"github.com/navidrome/navidrome/model"
-	"github.com/navidrome/navidrome/model/id"
 	"github.com/pocketbase/dbx"
+	"github.com/zwpaper/harmion/model"
+	"github.com/zwpaper/harmion/model/id"
 )
 
 type scrobbleBufferRepository struct {

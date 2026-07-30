@@ -1,6 +1,6 @@
 version: v1-draft
 exports:
-    nd_scrobbler_is_authorized:
+    harmion_scrobbler_is_authorized:
         description: IsAuthorized checks if a user is authorized to scrobble to this service.
         input:
             $ref: '#/components/schemas/IsAuthorizedRequest'
@@ -8,17 +8,17 @@ exports:
         output:
             type: boolean
             contentType: application/json
-    nd_scrobbler_now_playing:
+    harmion_scrobbler_now_playing:
         description: NowPlaying sends a now playing notification to the scrobbling service.
         input:
             $ref: '#/components/schemas/NowPlayingRequest'
             contentType: application/json
-    nd_scrobbler_scrobble:
+    harmion_scrobbler_scrobble:
         description: Scrobble submits a completed scrobble to the scrobbling service.
         input:
             $ref: '#/components/schemas/ScrobbleRequest'
             contentType: application/json
-    nd_scrobbler_playback_report:
+    harmion_scrobbler_playback_report:
         description: PlaybackReport sends a playback state report to the scrobbling service.
         input:
             $ref: '#/components/schemas/PlaybackReportRequest'

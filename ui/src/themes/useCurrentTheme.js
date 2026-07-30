@@ -24,14 +24,14 @@ const useCurrentTheme = () => {
     const styles = document.getElementsByTagName('style')
     let style
     for (let i = 0; i < styles.length; i++) {
-      if (styles[i].id === 'nd-player-style-override') {
+      if (styles[i].id === 'harmion-player-style-override') {
         style = styles[i]
       }
     }
     if (theme.player.stylesheet) {
       if (style === undefined) {
         style = document.createElement('style')
-        style.id = 'nd-player-style-override'
+        style.id = 'harmion-player-style-override'
         style.innerHTML = theme.player.stylesheet
         document.head.appendChild(style)
       } else {

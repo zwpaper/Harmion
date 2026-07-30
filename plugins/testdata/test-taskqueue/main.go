@@ -1,13 +1,13 @@
-// Test TaskQueue plugin for Navidrome plugin system integration tests.
+// Test TaskQueue plugin for Harmion plugin system integration tests.
 // Build with: tinygo build -o ../test-taskqueue.wasm -target wasip1 -buildmode=c-shared .
 package main
 
 import (
 	"fmt"
 
-	"github.com/navidrome/navidrome/plugins/pdk/go/host"
-	"github.com/navidrome/navidrome/plugins/pdk/go/pdk"
-	"github.com/navidrome/navidrome/plugins/pdk/go/taskworker"
+	"github.com/zwpaper/harmion/plugins/pdk/go/host"
+	"github.com/zwpaper/harmion/plugins/pdk/go/pdk"
+	"github.com/zwpaper/harmion/plugins/pdk/go/taskworker"
 )
 
 func init() {
@@ -45,8 +45,8 @@ type TestOutput struct {
 	Error   *string `json:"error,omitempty"`
 }
 
-//go:wasmexport nd_test_taskqueue
-func ndTestTaskQueue() int32 {
+//go:wasmexport harmion_test_taskqueue
+func harmionTestTaskQueue() int32 {
 	var input TestInput
 	if err := pdk.InputJSON(&input); err != nil {
 		errStr := err.Error()

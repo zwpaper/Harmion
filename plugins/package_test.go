@@ -11,7 +11,7 @@ import (
 	. "github.com/onsi/gomega"
 )
 
-var _ = Describe("ndpPackage", func() {
+var _ = Describe("harmionPackage", func() {
 	var tmpDir string
 
 	BeforeEach(func() {
@@ -25,8 +25,8 @@ var _ = Describe("ndpPackage", func() {
 	})
 
 	Describe("openPackage", func() {
-		It("should load a valid .ndp package", func() {
-			ndpPath := filepath.Join(tmpDir, "test.ndp")
+		It("should load a valid .hmp package", func() {
+			packagePath := filepath.Join(tmpDir, "test.hmp")
 			manifest := &Manifest{
 				Name:    "Test Plugin",
 				Author:  "Test Author",
@@ -34,10 +34,10 @@ var _ = Describe("ndpPackage", func() {
 			}
 			wasmBytes := []byte{0x00, 0x61, 0x73, 0x6d} // Minimal wasm header
 
-			err := createTestPackage(ndpPath, manifest, wasmBytes)
+			err := createTestPackage(packagePath, manifest, wasmBytes)
 			Expect(err).ToNot(HaveOccurred())
 
-			pkg, err := openPackage(ndpPath)
+			pkg, err := openPackage(packagePath)
 			Expect(err).ToNot(HaveOccurred())
 			Expect(pkg.Manifest.Name).To(Equal("Test Plugin"))
 			Expect(pkg.Manifest.Author).To(Equal("Test Author"))
@@ -46,10 +46,10 @@ var _ = Describe("ndpPackage", func() {
 		})
 
 		It("should return error for missing manifest.json", func() {
-			ndpPath := filepath.Join(tmpDir, "no-manifest.ndp")
+			packagePath := filepath.Join(tmpDir, "no-manifest.hmp")
 
 			// Create a zip with only plugin.wasm
-			f, err := os.Create(ndpPath)
+			f, err := os.Create(packagePath)
 			Expect(err).ToNot(HaveOccurred())
 			defer f.Close()
 
@@ -59,16 +59,16 @@ var _ = Describe("ndpPackage", func() {
 			err = zw.close()
 			Expect(err).ToNot(HaveOccurred())
 
-			_, err = openPackage(ndpPath)
+			_, err = openPackage(packagePath)
 			Expect(err).To(HaveOccurred())
 			Expect(err.Error()).To(ContainSubstring("missing manifest.json"))
 		})
 
 		It("should return error for missing plugin.wasm", func() {
-			ndpPath := filepath.Join(tmpDir, "no-wasm.ndp")
+			packagePath := filepath.Join(tmpDir, "no-wasm.hmp")
 
 			// Create a zip with only manifest.json
-			f, err := os.Create(ndpPath)
+			f, err := os.Create(packagePath)
 			Expect(err).ToNot(HaveOccurred())
 			defer f.Close()
 
@@ -78,15 +78,15 @@ var _ = Describe("ndpPackage", func() {
 			err = zw.close()
 			Expect(err).ToNot(HaveOccurred())
 
-			_, err = openPackage(ndpPath)
+			_, err = openPackage(packagePath)
 			Expect(err).To(HaveOccurred())
 			Expect(err.Error()).To(ContainSubstring("missing plugin.wasm"))
 		})
 
 		It("should return error for invalid manifest JSON", func() {
-			ndpPath := filepath.Join(tmpDir, "invalid-json.ndp")
+			packagePath := filepath.Join(tmpDir, "invalid-json.hmp")
 
-			f, err := os.Create(ndpPath)
+			f, err := os.Create(packagePath)
 			Expect(err).ToNot(HaveOccurred())
 			defer f.Close()
 
@@ -98,15 +98,15 @@ var _ = Describe("ndpPackage", func() {
 			err = zw.close()
 			Expect(err).ToNot(HaveOccurred())
 
-			_, err = openPackage(ndpPath)
+			_, err = openPackage(packagePath)
 			Expect(err).To(HaveOccurred())
 			Expect(err.Error()).To(ContainSubstring("parsing manifest"))
 		})
 
 		It("should return error for manifest missing required fields", func() {
-			ndpPath := filepath.Join(tmpDir, "invalid-manifest.ndp")
+			packagePath := filepath.Join(tmpDir, "invalid-manifest.hmp")
 
-			f, err := os.Create(ndpPath)
+			f, err := os.Create(packagePath)
 			Expect(err).ToNot(HaveOccurred())
 			defer f.Close()
 
@@ -118,7 +118,7 @@ var _ = Describe("ndpPackage", func() {
 			err = zw.close()
 			Expect(err).ToNot(HaveOccurred())
 
-			_, err = openPackage(ndpPath)
+			_, err = openPackage(packagePath)
 			Expect(err).To(HaveOccurred())
 			// JSON schema validation happens during unmarshaling
 			Expect(err.Error()).To(ContainSubstring("parsing manifest"))
@@ -126,7 +126,7 @@ var _ = Describe("ndpPackage", func() {
 		})
 
 		It("should return error for non-existent file", func() {
-			_, err := openPackage(filepath.Join(tmpDir, "nonexistent.ndp"))
+			_, err := openPackage(filepath.Join(tmpDir, "nonexistent.hmp"))
 			Expect(err).To(HaveOccurred())
 			Expect(err.Error()).To(ContainSubstring("opening package"))
 		})
@@ -134,7 +134,7 @@ var _ = Describe("ndpPackage", func() {
 
 	Describe("ReadManifest", func() {
 		It("parses the manifest from a package that also contains wasm", func() {
-			ndpPath := filepath.Join(tmpDir, "test.ndp")
+			packagePath := filepath.Join(tmpDir, "test.hmp")
 			manifest := &Manifest{
 				Name:        "Test Plugin",
 				Author:      "Test Author",
@@ -142,45 +142,45 @@ var _ = Describe("ndpPackage", func() {
 				Description: new("A test plugin"),
 			}
 
-			err := createTestPackage(ndpPath, manifest, nil)
+			err := createTestPackage(packagePath, manifest, nil)
 			Expect(err).ToNot(HaveOccurred())
 
-			m, err := ReadManifest(ndpPath)
+			m, err := ReadManifest(packagePath)
 			Expect(err).ToNot(HaveOccurred())
 			Expect(m.Name).To(Equal("Test Plugin"))
 			Expect(*m.Description).To(Equal("A test plugin"))
 		})
 
 		It("returns an error for a non-existent file", func() {
-			_, err := ReadManifest(filepath.Join(tmpDir, "does-not-exist.ndp"))
+			_, err := ReadManifest(filepath.Join(tmpDir, "does-not-exist.hmp"))
 			Expect(err).To(HaveOccurred())
 		})
 
 		It("returns a specific error for a package missing manifest.json", func() {
-			ndpPath := filepath.Join(tmpDir, "no-manifest.ndp")
-			f, err := os.Create(ndpPath)
+			packagePath := filepath.Join(tmpDir, "no-manifest.hmp")
+			f, err := os.Create(packagePath)
 			Expect(err).ToNot(HaveOccurred())
 			defer f.Close()
 			zw := newTestZipWriter(f)
 			Expect(zw.addFile("plugin.wasm", []byte{0x00})).To(Succeed())
 			Expect(zw.close()).To(Succeed())
 
-			_, err = ReadManifest(ndpPath)
+			_, err = ReadManifest(packagePath)
 			Expect(err).To(HaveOccurred())
 			Expect(err.Error()).To(ContainSubstring("missing manifest.json"))
 		})
 
 		It("fails for a package with a schema-invalid manifest", func() {
-			ndp := filepath.Join(tmpDir, "bad.ndp")
+			hmp := filepath.Join(tmpDir, "bad.hmp")
 			// empty required fields violate the manifest JSON schema
-			err := createTestPackage(ndp, &Manifest{}, nil)
+			err := createTestPackage(hmp, &Manifest{}, nil)
 			Expect(err).ToNot(HaveOccurred())
-			_, err = ReadManifest(ndp)
+			_, err = ReadManifest(hmp)
 			Expect(err).To(HaveOccurred())
 		})
 
 		It("enforces cross-field validation", func() {
-			ndp := filepath.Join(tmpDir, "crossfield.ndp")
+			hmp := filepath.Join(tmpDir, "crossfield.hmp")
 			// subsonicapi permission without users: violates cross-field rule
 			manifest := &Manifest{
 				Name:        "X",
@@ -188,10 +188,10 @@ var _ = Describe("ndpPackage", func() {
 				Version:     "1.0.0",
 				Permissions: &Permissions{Subsonicapi: &SubsonicAPIPermission{}},
 			}
-			err := createTestPackage(ndp, manifest, nil)
+			err := createTestPackage(hmp, manifest, nil)
 			Expect(err).ToNot(HaveOccurred())
 
-			_, err = ReadManifest(ndp)
+			_, err = ReadManifest(hmp)
 			Expect(err).To(HaveOccurred())
 			Expect(err.Error()).To(ContainSubstring("subsonicapi"))
 			Expect(err.Error()).To(ContainSubstring("users"))
@@ -233,10 +233,10 @@ func (h *testZipHelper) close() error {
 	return zw.Close()
 }
 
-// createTestPackage creates an .ndp package file from a manifest and wasm bytes.
+// createTestPackage creates an .hmp package file from a manifest and wasm bytes.
 // This is primarily used for testing.
-func createTestPackage(ndpPath string, manifest *Manifest, wasmBytes []byte) error {
-	f, err := os.Create(ndpPath)
+func createTestPackage(packagePath string, manifest *Manifest, wasmBytes []byte) error {
+	f, err := os.Create(packagePath)
 	if err != nil {
 		return fmt.Errorf("creating package file: %w", err)
 	}

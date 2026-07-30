@@ -9,12 +9,12 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/navidrome/navidrome/conf"
-	"github.com/navidrome/navidrome/conf/configtest"
-	"github.com/navidrome/navidrome/model"
-	"github.com/navidrome/navidrome/tests"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
+	"github.com/zwpaper/harmion/conf"
+	"github.com/zwpaper/harmion/conf/configtest"
+	"github.com/zwpaper/harmion/model"
+	"github.com/zwpaper/harmion/tests"
 )
 
 var _ = Describe("loadPluginWithConfig", func() {
@@ -70,7 +70,7 @@ var _ = Describe("loadPluginWithConfig", func() {
 
 	Describe("unstarted manager", func() {
 		It("enables a taskqueue plugin on a manager that was never started", func() {
-			// CLI commands (navidrome plugin enable) use the manager without calling Start
+			// CLI commands (harmion plugin enable) use the manager without calling Start
 			Expect(manager.EnablePlugin(GinkgoT().Context(), "test-taskqueue")).To(Succeed())
 			DeferCleanup(func() { _ = manager.unloadPlugin("test-taskqueue") })
 		})

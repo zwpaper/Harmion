@@ -7,8 +7,8 @@ docker-compose*.yml
 data
 *.db
 testDB
-navidrome
-navidrome.toml
+harmion
+harmion.toml
 tmp
 !tmp/taglib
 dist

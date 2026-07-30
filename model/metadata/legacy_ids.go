@@ -6,12 +6,12 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/navidrome/navidrome/conf"
-	"github.com/navidrome/navidrome/consts"
-	"github.com/navidrome/navidrome/model"
+	"github.com/zwpaper/harmion/conf"
+	"github.com/zwpaper/harmion/consts"
+	"github.com/zwpaper/harmion/model"
 )
 
-// These are the legacy ID functions that were used in the original Navidrome ID generation.
+// These are the legacy ID functions inherited from Navidrome's original ID generation.
 // They are kept here for backwards compatibility with existing databases.
 
 func legacyTrackID(mf model.MediaFile, prependLibId bool) string {

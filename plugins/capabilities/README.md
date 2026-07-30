@@ -12,7 +12,7 @@ Go developers should use the generated PDK packages in `plugins/pdk/go/`. See th
 
 ## For Rust Plugin Developers
 
-Rust developers should use the generated PDK crate in `plugins/pdk/rust/nd-pdk`. See the example Rust plugins in `plugins/examples` for usage patterns.
+Rust developers should use the generated PDK crate in `plugins/pdk/rust/harmion-pdk`. See the example Rust plugins in `plugins/examples` for usage patterns.
 
 ## For Non-Go Plugin Developers
 
@@ -72,11 +72,11 @@ After generating the scaffolding, implement the required functions and build you
 
 ## XTP Schema Generation
 
-The YAML schemas in this package are automatically generated from the capability Go interfaces using `ndpgen`.
+The YAML schemas in this package are automatically generated from the capability Go interfaces using `harmionpdkgen`.
 To regenerate the schemas after modifying the interfaces, run:
 
 ```bash
-cd plugins/cmd/ndpgen && go run . -schemas -input=../../capabilities -shared=../../types
+cd plugins/cmd/harmionpdkgen && go run . -schemas -input=../../capabilities -shared=../../types
 ```
 
 ## Resources

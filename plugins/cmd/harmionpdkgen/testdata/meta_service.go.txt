@@ -1,0 +1,11 @@
+package testpkg
+
+import "context"
+
+//harmion:hostservice name=Meta permission=meta
+type MetaService interface {
+	//harmion:hostfunc
+	Get(ctx context.Context, key string) (value interface{}, err error)
+	//harmion:hostfunc
+	Set(ctx context.Context, data map[string]any) error
+}

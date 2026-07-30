@@ -7,7 +7,7 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/navidrome/navidrome/utils/slice"
+	"github.com/zwpaper/harmion/utils/slice"
 )
 
 const LocalSchemaID = "file"

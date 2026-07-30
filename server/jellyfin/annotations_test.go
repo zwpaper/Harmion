@@ -6,13 +6,13 @@ import (
 	"net/http"
 	"net/http/httptest"
 
-	"github.com/navidrome/navidrome/model"
-	"github.com/navidrome/navidrome/model/request"
-	"github.com/navidrome/navidrome/server/events"
-	"github.com/navidrome/navidrome/server/jellyfin/dto"
-	"github.com/navidrome/navidrome/tests"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
+	"github.com/zwpaper/harmion/model"
+	"github.com/zwpaper/harmion/model/request"
+	"github.com/zwpaper/harmion/server/events"
+	"github.com/zwpaper/harmion/server/jellyfin/dto"
+	"github.com/zwpaper/harmion/tests"
 )
 
 var _ = Describe("Annotations", func() {
@@ -173,7 +173,7 @@ var _ = Describe("Annotations", func() {
 	})
 
 	Describe("setRating / removeRating", func() {
-		It("maps a Jellyfin 0-10 rating to Navidrome's 0-5 scale", func() {
+		It("maps a Jellyfin 0-10 rating to Harmion's 0-5 scale", func() {
 			mfRepo := ds.MediaFile(context.Background()).(*tests.MockMediaFileRepo)
 			mfRepo.SetData(model.MediaFiles{{ID: "s1", Title: "Song", LibraryID: 1}})
 			w := httptest.NewRecorder()
@@ -268,7 +268,7 @@ var _ = Describe("Annotations", func() {
 			Expect(mfRepo.Data["s1"].Rating).To(Equal(4))
 		})
 
-		It("clamps a Rating above 10 to Navidrome's max (5)", func() {
+		It("clamps a Rating above 10 to Harmion's max (5)", func() {
 			mfRepo := ds.MediaFile(context.Background()).(*tests.MockMediaFileRepo)
 			mfRepo.SetData(model.MediaFiles{{ID: "s1", Title: "Song", LibraryID: 1}})
 			w := httptest.NewRecorder()
@@ -279,7 +279,7 @@ var _ = Describe("Annotations", func() {
 			Expect(mfRepo.Data["s1"].Rating).To(Equal(5))
 		})
 
-		It("clamps a negative Rating to Navidrome's min (0)", func() {
+		It("clamps a negative Rating to Harmion's min (0)", func() {
 			mfRepo := ds.MediaFile(context.Background()).(*tests.MockMediaFileRepo)
 			mfRepo.SetData(model.MediaFiles{{ID: "s1", Title: "Song", LibraryID: 1}})
 			w := httptest.NewRecorder()

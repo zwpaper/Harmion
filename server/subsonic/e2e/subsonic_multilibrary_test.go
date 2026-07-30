@@ -5,18 +5,18 @@ import (
 	"testing/fstest"
 
 	"github.com/Masterminds/squirrel"
-	"github.com/navidrome/navidrome/conf"
-	"github.com/navidrome/navidrome/core"
-	"github.com/navidrome/navidrome/core/artwork"
-	"github.com/navidrome/navidrome/core/metrics"
-	"github.com/navidrome/navidrome/core/playlists"
-	"github.com/navidrome/navidrome/core/storage/storagetest"
-	"github.com/navidrome/navidrome/model"
-	"github.com/navidrome/navidrome/scanner"
-	"github.com/navidrome/navidrome/server/events"
-	"github.com/navidrome/navidrome/server/subsonic/responses"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
+	"github.com/zwpaper/harmion/conf"
+	"github.com/zwpaper/harmion/core"
+	"github.com/zwpaper/harmion/core/artwork"
+	"github.com/zwpaper/harmion/core/metrics"
+	"github.com/zwpaper/harmion/core/playlists"
+	"github.com/zwpaper/harmion/core/storage/storagetest"
+	"github.com/zwpaper/harmion/model"
+	"github.com/zwpaper/harmion/scanner"
+	"github.com/zwpaper/harmion/server/events"
+	"github.com/zwpaper/harmion/server/subsonic/responses"
 )
 
 var _ = Describe("Multi-Library Support", Ordered, func() {

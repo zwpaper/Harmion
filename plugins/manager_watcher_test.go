@@ -8,10 +8,10 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/navidrome/navidrome/conf"
-	"github.com/navidrome/navidrome/tests"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
+	"github.com/zwpaper/harmion/conf"
+	"github.com/zwpaper/harmion/tests"
 )
 
 var _ = Describe("Plugin Watcher", func() {
@@ -168,7 +168,7 @@ var _ = Describe("Plugin Watcher", func() {
 		})
 
 		It("returns actionUpdate when file exists", func() {
-			filePath := filepath.Join(tmpDir, "test.ndp")
+			filePath := filepath.Join(tmpDir, "test.hmp")
 			err := os.WriteFile(filePath, []byte("test"), 0600)
 			Expect(err).ToNot(HaveOccurred())
 
@@ -176,7 +176,7 @@ var _ = Describe("Plugin Watcher", func() {
 		})
 
 		It("returns actionRemove when file does not exist", func() {
-			filePath := filepath.Join(tmpDir, "nonexistent.ndp")
+			filePath := filepath.Join(tmpDir, "nonexistent.hmp")
 			Expect(determinePluginAction(filePath)).To(Equal(actionRemove))
 		})
 	})

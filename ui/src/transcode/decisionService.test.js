@@ -44,7 +44,7 @@ describe('decisionService', () => {
   let mockFetchFn
 
   const fakeProfile = {
-    name: 'NavidromeUI',
+    name: 'HarmionUI',
     platform: 'test',
     directPlayProfiles: [],
     transcodingProfiles: [],

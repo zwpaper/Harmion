@@ -5,8 +5,8 @@ import (
 	"fmt"
 
 	. "github.com/Masterminds/squirrel"
-	"github.com/navidrome/navidrome/model"
-	"github.com/navidrome/navidrome/utils/slice"
+	"github.com/zwpaper/harmion/model"
+	"github.com/zwpaper/harmion/utils/slice"
 )
 
 type participant struct {

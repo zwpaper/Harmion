@@ -8,9 +8,9 @@ import (
 
 	"github.com/deluan/rest"
 	"github.com/go-chi/chi/v5"
-	"github.com/navidrome/navidrome/consts"
-	"github.com/navidrome/navidrome/model"
-	"github.com/navidrome/navidrome/server"
+	"github.com/zwpaper/harmion/consts"
+	"github.com/zwpaper/harmion/model"
+	"github.com/zwpaper/harmion/server"
 )
 
 func (api *Router) addRadioRoute(r chi.Router) {

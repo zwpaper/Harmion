@@ -61,7 +61,7 @@ describe('httpClient OIDC refresh', () => {
     )
     expect(fetchUtils.fetchJson).toHaveBeenCalledTimes(2)
     const retryOptions = fetchUtils.fetchJson.mock.calls[1][1]
-    expect(retryOptions.headers.get('X-ND-Authorization')).toBe(
+    expect(retryOptions.headers.get('X-Harmion-Authorization')).toBe(
       'Bearer refreshed-token',
     )
     expect(localStorage.getItem('token')).toBe('refreshed-token')

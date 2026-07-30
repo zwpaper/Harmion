@@ -1,4 +1,4 @@
-// Test Library plugin for Navidrome plugin system integration tests.
+// Test Library plugin for Harmion plugin system integration tests.
 // This plugin tests library metadata access WITH filesystem permission,
 // allowing tests for both metadata and filesystem access.
 // Build with: tinygo build -o ../test-library.wasm -target wasip1 -buildmode=c-shared .
@@ -8,11 +8,11 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/navidrome/navidrome/plugins/pdk/go/host"
-	"github.com/navidrome/navidrome/plugins/pdk/go/pdk"
+	"github.com/zwpaper/harmion/plugins/pdk/go/host"
+	"github.com/zwpaper/harmion/plugins/pdk/go/pdk"
 )
 
-// TestLibraryInput is the input for nd_test_library callback.
+// TestLibraryInput is the input for harmion_test_library callback.
 type TestLibraryInput struct {
 	Operation  string `json:"operation"` // "get_library", "get_all_libraries", "read_file", "list_dir"
 	LibraryID  int32  `json:"library_id,omitempty"`
@@ -20,7 +20,7 @@ type TestLibraryInput struct {
 	FilePath   string `json:"file_path,omitempty"`   // For read_file operation (relative to mount point)
 }
 
-// TestLibraryOutput is the output from nd_test_library callback.
+// TestLibraryOutput is the output from harmion_test_library callback.
 type TestLibraryOutput struct {
 	Library     *host.Library  `json:"library,omitempty"`
 	Libraries   []host.Library `json:"libraries,omitempty"`
@@ -29,10 +29,10 @@ type TestLibraryOutput struct {
 	Error       *string        `json:"error,omitempty"`
 }
 
-// nd_test_library is the test callback that tests the library host functions.
+// harmion_test_library is the test callback that tests the library host functions.
 //
-//go:wasmexport nd_test_library
-func ndTestLibrary() int32 {
+//go:wasmexport harmion_test_library
+func harmionTestLibrary() int32 {
 	var input TestLibraryInput
 	if err := pdk.InputJSON(&input); err != nil {
 		errStr := err.Error()

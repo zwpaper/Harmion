@@ -81,5 +81,5 @@ export const usePluginShowStyles = makeStyles(
       },
     },
   }),
-  { name: 'NDPluginShow' },
+  { name: 'HarmionPluginShow' },
 )

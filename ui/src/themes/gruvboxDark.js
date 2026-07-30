@@ -104,7 +104,7 @@ export default {
         background: '#3c3836 !important',
       },
     },
-    NDLogin: {
+    HarmionLogin: {
       systemNameLink: {
         color: '#8ec07c',
       },
@@ -131,13 +131,13 @@ export default {
         },
       },
     },
-    NDMobileArtistDetails: {
+    HarmionMobileArtistDetails: {
       bgContainer: {
         background:
           'linear-gradient(to bottom, rgba(52 52 52 / 72%), rgb(48 48 48))!important',
       },
     },
-    NDAlbumGridView: {
+    HarmionAlbumGridView: {
       albumName: {
         marginTop: '0.5rem',
         fontWeight: 700,

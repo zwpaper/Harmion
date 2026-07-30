@@ -1,20 +1,20 @@
-// Test Matcher plugin for Navidrome plugin system integration tests.
+// Test Matcher plugin for Harmion plugin system integration tests.
 // Build with: tinygo build -o ../test-matcher.wasm -target wasip1 -buildmode=c-shared .
 package main
 
 import (
-	"github.com/navidrome/navidrome/plugins/pdk/go/host"
-	"github.com/navidrome/navidrome/plugins/pdk/go/pdk"
-	"github.com/navidrome/navidrome/plugins/pdk/go/types"
+	"github.com/zwpaper/harmion/plugins/pdk/go/host"
+	"github.com/zwpaper/harmion/plugins/pdk/go/pdk"
+	"github.com/zwpaper/harmion/plugins/pdk/go/types"
 )
 
-// TestMatcherInput is the input for the nd_test_matcher callback.
+// TestMatcherInput is the input for the harmion_test_matcher callback.
 type TestMatcherInput struct {
 	Songs    []types.SongRef `json:"songs"`
 	Username string          `json:"username,omitempty"`
 }
 
-// TestMatcherOutput is the output from the nd_test_matcher callback.
+// TestMatcherOutput is the output from the harmion_test_matcher callback.
 // MatchedIDs and Starred are aligned to the input: an empty string at index i
 // means no match; Starred[i] reflects the matched track's starred flag.
 type TestMatcherOutput struct {
@@ -23,10 +23,10 @@ type TestMatcherOutput struct {
 	Error      *string  `json:"error,omitempty"`
 }
 
-// nd_test_matcher forwards the input song list to the host matcher and returns matched track IDs.
+// harmion_test_matcher forwards the input song list to the host matcher and returns matched track IDs.
 //
-//go:wasmexport nd_test_matcher
-func ndTestMatcher() int32 {
+//go:wasmexport harmion_test_matcher
+func harmionTestMatcher() int32 {
 	var input TestMatcherInput
 	if err := pdk.InputJSON(&input); err != nil {
 		errStr := err.Error()

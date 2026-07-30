@@ -1,10 +1,10 @@
-// Wikimedia plugin for Navidrome - fetches artist metadata from Wikidata, DBpedia and Wikipedia.
+// Wikimedia plugin for Harmion - fetches artist metadata from Wikidata, DBpedia and Wikipedia.
 //
 // Build with:
 //
 //	tinygo build -o wikimedia.wasm -target wasip1 -buildmode=c-shared .
 //
-// Install by copying the .ndp file to your Navidrome plugins folder.
+// Install by copying the .hmp file to your Harmion plugins folder.
 package main
 
 import (
@@ -14,9 +14,9 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/navidrome/navidrome/plugins/pdk/go/host"
-	"github.com/navidrome/navidrome/plugins/pdk/go/metadata"
-	"github.com/navidrome/navidrome/plugins/pdk/go/pdk"
+	"github.com/zwpaper/harmion/plugins/pdk/go/host"
+	"github.com/zwpaper/harmion/plugins/pdk/go/metadata"
+	"github.com/zwpaper/harmion/plugins/pdk/go/pdk"
 )
 
 // wikimediaPlugin implements the metadata provider interfaces for the methods we support.
@@ -86,7 +86,7 @@ func sparqlQuery(endpoint, query string) (*SPARQLResult, error) {
 		Headers: map[string]string{
 			"Accept":       "application/sparql-results+json",
 			"Content-Type": "application/x-www-form-urlencoded",
-			"User-Agent":   "NavidromeWikimediaPlugin/1.0",
+			"User-Agent":   "HarmionWikimediaPlugin/1.0",
 		},
 		Body:      []byte(form.Encode()),
 		TimeoutMs: 10000,
@@ -117,7 +117,7 @@ func mediawikiQuery(params url.Values) ([]byte, error) {
 		URL:    apiURL,
 		Headers: map[string]string{
 			"Accept":     "application/json",
-			"User-Agent": "NavidromeWikimediaPlugin/1.0",
+			"User-Agent": "HarmionWikimediaPlugin/1.0",
 		},
 		TimeoutMs: 10000,
 	})

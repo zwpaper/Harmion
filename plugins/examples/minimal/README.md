@@ -9,22 +9,22 @@ This is a minimal example demonstrating how to create a Harmion plugin using Go 
    ```bash
    go mod tidy
    tinygo build -o plugin.wasm -target wasip1 -buildmode=c-shared .
-   zip -j minimal.ndp manifest.json plugin.wasm
+   zip -j minimal.hmp manifest.json plugin.wasm
    ```
 
 Or using the examples Makefile:
    ```bash
    cd plugins/examples
-   make minimal.ndp
+   make minimal.hmp
    ```
 
 ## Installing
 
-Copy `minimal.ndp` to your Harmion plugins folder (default: `<data-folder>/plugins/`).
+Copy `minimal.hmp` to your Harmion plugins folder (default: `<data-folder>/plugins/`).
 
 ## Configuration
 
-Enable plugins in your `navidrome.toml`:
+Enable plugins in your `harmion.toml`:
 
 ```toml
 [Plugins]
@@ -36,7 +36,7 @@ Agents = "lastfm,spotify,minimal"
 
 ## What This Example Demonstrates
 
-- Plugin package structure (`.ndp` = zip with `manifest.json` + `plugin.wasm`)
+- Plugin package structure (`.hmp` = zip with `manifest.json` + `plugin.wasm`)
 - Using the Harmion PDK `metadata` subpackage
 - Implementing the `ArtistBiographyProvider` interface
 - Registration pattern with `metadata.Register()`
@@ -44,7 +44,7 @@ Agents = "lastfm,spotify,minimal"
 ## PDK Usage
 
 ```go
-import "github.com/navidrome/navidrome/plugins/pdk/go/metadata"
+import "github.com/zwpaper/harmion/plugins/pdk/go/metadata"
 
 type myPlugin struct{}
 

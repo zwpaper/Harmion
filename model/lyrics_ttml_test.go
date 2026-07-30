@@ -129,7 +129,7 @@ var _ = Describe("parseTTML", func() {
 			Expect(list).To(HaveLen(1))
 			Expect(list[0].Agents).To(Equal([]Agent{
 				{ID: "main", Role: "main"},
-				{ID: "__nd_bg__|main", Role: "bg"},
+				{ID: "__harmion_bg__|main", Role: "bg"},
 			}))
 			Expect(list[0].Line).To(HaveLen(1))
 
@@ -141,7 +141,7 @@ var _ = Describe("parseTTML", func() {
 
 			Expect(line.Cue[0]).To(Equal(Cue{Start: new(int64(1000)), End: new(int64(1400)), Value: "He", ByteStart: 0, ByteEnd: 1, AgentID: "main"}))
 			Expect(line.Cue[1]).To(Equal(Cue{Start: new(int64(1400)), End: new(int64(1800)), Value: "llo", ByteStart: 2, ByteEnd: 4, AgentID: "main"}))
-			Expect(line.Cue[2]).To(Equal(Cue{Start: new(int64(2000)), End: new(int64(2500)), Value: "echo", ByteStart: 6, ByteEnd: 9, AgentID: "__nd_bg__|main"}))
+			Expect(line.Cue[2]).To(Equal(Cue{Start: new(int64(2000)), End: new(int64(2500)), Value: "echo", ByteStart: 6, ByteEnd: 9, AgentID: "__harmion_bg__|main"}))
 		})
 
 		It("should append role tokens exactly instead of using substring matches", func() {
@@ -160,12 +160,12 @@ var _ = Describe("parseTTML", func() {
 			Expect(list).To(HaveLen(1))
 			Expect(list[0].Agents).To(Equal([]Agent{
 				{ID: "main", Role: "main"},
-				{ID: "__nd_bg__|main", Role: "bg"},
+				{ID: "__harmion_bg__|main", Role: "bg"},
 			}))
 			Expect(list[0].Line).To(HaveLen(1))
 			Expect(list[0].Line[0].Cue).To(HaveLen(2))
 			Expect(list[0].Line[0].Cue[0].AgentID).To(Equal("main"))
-			Expect(list[0].Line[0].Cue[1].AgentID).To(Equal("__nd_bg__|main"))
+			Expect(list[0].Line[0].Cue[1].AgentID).To(Equal("__harmion_bg__|main"))
 		})
 
 		It("should parse named TTML agents into main, voice, and group roles", func() {
@@ -227,13 +227,13 @@ var _ = Describe("parseTTML", func() {
 			Expect(list).To(HaveLen(1))
 			Expect(list[0].Agents).To(Equal([]Agent{
 				{ID: "lead", Role: "main", Name: "Lead"},
-				{ID: "__nd_bg__|lead", Role: "bg", Name: "Lead"},
+				{ID: "__harmion_bg__|lead", Role: "bg", Name: "Lead"},
 				{ID: "lead__bg", Role: "voice", Name: "Existing Background Id"},
 			}))
 			Expect(list[0].Line).To(HaveLen(2))
 			Expect(list[0].Line[0].Cue).To(HaveLen(2))
 			Expect(list[0].Line[0].Cue[0].AgentID).To(Equal("lead"))
-			Expect(list[0].Line[0].Cue[1].AgentID).To(Equal("__nd_bg__|lead"))
+			Expect(list[0].Line[0].Cue[1].AgentID).To(Equal("__harmion_bg__|lead"))
 			Expect(list[0].Line[1].Cue).To(HaveLen(1))
 			Expect(list[0].Line[1].Cue[0].AgentID).To(Equal("lead__bg"))
 		})
@@ -298,8 +298,8 @@ var _ = Describe("parseTTML", func() {
 			Expect(line.Cue).To(HaveLen(4))
 			Expect(line.Cue[0]).To(Equal(Cue{Start: new(int64(82889)), End: new(int64(83127)), Value: "It", ByteStart: 0, ByteEnd: 1, AgentID: "v2"}))
 			Expect(line.Cue[1]).To(Equal(Cue{Start: new(int64(83374)), End: new(int64(83938)), Value: "in,", ByteStart: 3, ByteEnd: 5, AgentID: "v2"}))
-			Expect(line.Cue[2]).To(Equal(Cue{Start: new(int64(83881)), End: new(int64(84243)), Value: "(When you", ByteStart: 7, ByteEnd: 15, AgentID: "__nd_bg__|v2"}))
-			Expect(line.Cue[3]).To(Equal(Cue{Start: new(int64(86232)), End: new(int64(86859)), Value: "slide)", ByteStart: 17, ByteEnd: 22, AgentID: "__nd_bg__|v2"}))
+			Expect(line.Cue[2]).To(Equal(Cue{Start: new(int64(83881)), End: new(int64(84243)), Value: "(When you", ByteStart: 7, ByteEnd: 15, AgentID: "__harmion_bg__|v2"}))
+			Expect(line.Cue[3]).To(Equal(Cue{Start: new(int64(86232)), End: new(int64(86859)), Value: "slide)", ByteStart: 17, ByteEnd: 22, AgentID: "__harmion_bg__|v2"}))
 		})
 
 		It("should preserve explicit <br/> as a line break", func() {
@@ -384,7 +384,7 @@ var _ = Describe("parseTTML", func() {
 			Expect(*mainCues[1].Start).To(Equal(int64(85934)))
 			Expect(*mainCues[1].End).To(Equal(int64(86751)))
 
-			bgCues := cuesByAgent["__nd_bg__|v2"]
+			bgCues := cuesByAgent["__harmion_bg__|v2"]
 			Expect(bgCues).To(HaveLen(2))
 			Expect(*bgCues[0].End).To(Equal(int64(84243))) // "(When you"
 			Expect(*bgCues[1].End).To(Equal(int64(86859))) // "slide)"

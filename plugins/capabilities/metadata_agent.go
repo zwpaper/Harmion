@@ -1,6 +1,6 @@
 package capabilities
 
-import "github.com/navidrome/navidrome/plugins/types"
+import "github.com/zwpaper/harmion/plugins/types"
 
 // MetadataAgent provides artist and album metadata retrieval.
 // This capability allows plugins to provide external metadata for artists and albums,
@@ -9,56 +9,56 @@ import "github.com/navidrome/navidrome/plugins/types"
 // Plugins implementing this capability can choose which methods to implement.
 // Each method is optional - plugins only need to provide the functionality they support.
 //
-//nd:capability name=metadata
+//harmion:capability name=metadata
 type MetadataAgent interface {
 	// GetArtistMBID retrieves the MusicBrainz ID for an artist.
-	//nd:export name=nd_get_artist_mbid
+	//harmion:export name=harmion_get_artist_mbid
 	GetArtistMBID(ArtistMBIDRequest) (*ArtistMBIDResponse, error)
 
 	// GetArtistURL retrieves the external URL for an artist.
-	//nd:export name=nd_get_artist_url
+	//harmion:export name=harmion_get_artist_url
 	GetArtistURL(ArtistRequest) (*ArtistURLResponse, error)
 
 	// GetArtistBiography retrieves the biography for an artist.
-	//nd:export name=nd_get_artist_biography
+	//harmion:export name=harmion_get_artist_biography
 	GetArtistBiography(ArtistRequest) (*ArtistBiographyResponse, error)
 
 	// GetSimilarArtists retrieves similar artists for a given artist.
-	//nd:export name=nd_get_similar_artists
+	//harmion:export name=harmion_get_similar_artists
 	GetSimilarArtists(SimilarArtistsRequest) (*SimilarArtistsResponse, error)
 
 	// GetArtistImages retrieves images for an artist.
-	//nd:export name=nd_get_artist_images
+	//harmion:export name=harmion_get_artist_images
 	GetArtistImages(ArtistRequest) (*ArtistImagesResponse, error)
 
 	// GetArtistTopSongs retrieves top songs for an artist.
-	//nd:export name=nd_get_artist_top_songs
+	//harmion:export name=harmion_get_artist_top_songs
 	GetArtistTopSongs(TopSongsRequest) (*TopSongsResponse, error)
 
 	// GetAlbumInfo retrieves album information.
-	//nd:export name=nd_get_album_info
+	//harmion:export name=harmion_get_album_info
 	GetAlbumInfo(AlbumRequest) (*AlbumInfoResponse, error)
 
 	// GetAlbumImages retrieves images for an album.
-	//nd:export name=nd_get_album_images
+	//harmion:export name=harmion_get_album_images
 	GetAlbumImages(AlbumRequest) (*AlbumImagesResponse, error)
 
 	// GetSimilarSongsByTrack retrieves songs similar to a specific track.
-	//nd:export name=nd_get_similar_songs_by_track
+	//harmion:export name=harmion_get_similar_songs_by_track
 	GetSimilarSongsByTrack(SimilarSongsByTrackRequest) (*SimilarSongsResponse, error)
 
 	// GetSimilarSongsByAlbum retrieves songs similar to tracks on an album.
-	//nd:export name=nd_get_similar_songs_by_album
+	//harmion:export name=harmion_get_similar_songs_by_album
 	GetSimilarSongsByAlbum(SimilarSongsByAlbumRequest) (*SimilarSongsResponse, error)
 
 	// GetSimilarSongsByArtist retrieves songs similar to an artist's catalog.
-	//nd:export name=nd_get_similar_songs_by_artist
+	//harmion:export name=harmion_get_similar_songs_by_artist
 	GetSimilarSongsByArtist(SimilarSongsByArtistRequest) (*SimilarSongsResponse, error)
 }
 
 // ArtistMBIDRequest is the request for GetArtistMBID.
 type ArtistMBIDRequest struct {
-	// ID is the internal Navidrome artist ID.
+	// ID is the internal Harmion artist ID.
 	ID string `json:"id"`
 	// Name is the artist name.
 	Name string `json:"name"`
@@ -72,7 +72,7 @@ type ArtistMBIDResponse struct {
 
 // ArtistRequest is the common request for artist-related functions.
 type ArtistRequest struct {
-	// ID is the internal Navidrome artist ID.
+	// ID is the internal Harmion artist ID.
 	ID string `json:"id"`
 	// Name is the artist name.
 	Name string `json:"name"`
@@ -94,7 +94,7 @@ type ArtistBiographyResponse struct {
 
 // SimilarArtistsRequest is the request for GetSimilarArtists.
 type SimilarArtistsRequest struct {
-	// ID is the internal Navidrome artist ID.
+	// ID is the internal Harmion artist ID.
 	ID string `json:"id"`
 	// Name is the artist name.
 	Name string `json:"name"`
@@ -129,7 +129,7 @@ type ArtistImagesResponse struct {
 
 // TopSongsRequest is the request for GetArtistTopSongs.
 type TopSongsRequest struct {
-	// ID is the internal Navidrome artist ID.
+	// ID is the internal Harmion artist ID.
 	ID string `json:"id"`
 	// Name is the artist name.
 	Name string `json:"name"`
@@ -178,7 +178,7 @@ type AlbumImagesResponse struct {
 
 // SimilarSongsByTrackRequest is the request for GetSimilarSongsByTrack.
 type SimilarSongsByTrackRequest struct {
-	// ID is the internal Navidrome mediafile ID.
+	// ID is the internal Harmion mediafile ID.
 	ID string `json:"id"`
 	// Name is the track title.
 	Name string `json:"name"`
@@ -192,7 +192,7 @@ type SimilarSongsByTrackRequest struct {
 
 // SimilarSongsByAlbumRequest is the request for GetSimilarSongsByAlbum.
 type SimilarSongsByAlbumRequest struct {
-	// ID is the internal Navidrome album ID.
+	// ID is the internal Harmion album ID.
 	ID string `json:"id"`
 	// Name is the album name.
 	Name string `json:"name"`
@@ -206,7 +206,7 @@ type SimilarSongsByAlbumRequest struct {
 
 // SimilarSongsByArtistRequest is the request for GetSimilarSongsByArtist.
 type SimilarSongsByArtistRequest struct {
-	// ID is the internal Navidrome artist ID.
+	// ID is the internal Harmion artist ID.
 	ID string `json:"id"`
 	// Name is the artist name.
 	Name string `json:"name"`

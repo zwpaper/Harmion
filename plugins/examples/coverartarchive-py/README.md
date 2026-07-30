@@ -4,7 +4,7 @@ A Python example plugin that fetches album cover images from the [Cover Art Arch
 
 ## Features
 
-- Implements the `nd_get_album_images` method of the MetadataAgent plugin interface
+- Implements the `harmion_get_album_images` method of the MetadataAgent plugin interface
 - Returns front cover images for a given release MBID
 - Returns `not found` if no MBID is provided or no images are found
 - Demonstrates Python plugin development for Harmion
@@ -23,21 +23,21 @@ A Python example plugin that fetches album cover images from the [Cover Art Arch
 From the `plugins/examples` directory:
 
 ```bash
-make coverartarchive-py.ndp
+make coverartarchive-py.hmp
 ```
 
 Or directly:
 
 ```bash
 extism-py plugin/__init__.py -o plugin.wasm
-zip -j coverartarchive-py.ndp manifest.json plugin.wasm
+zip -j coverartarchive-py.hmp manifest.json plugin.wasm
 ```
 
 ## Installation
 
-1. Copy `coverartarchive-py.ndp` to your Harmion plugins folder
+1. Copy `coverartarchive-py.hmp` to your Harmion plugins folder
 
-2. Enable plugins in `navidrome.toml`:
+2. Enable plugins in `harmion.toml`:
    ```toml
    [Plugins]
    Enabled = true
@@ -54,15 +54,15 @@ zip -j coverartarchive-py.ndp manifest.json plugin.wasm
 Extract the wasm file and test:
 
 ```bash
-unzip -p coverartarchive-py.ndp plugin.wasm > coverartarchive-py.wasm
-extism call coverartarchive-py.wasm nd_get_album_images --wasi \
+unzip -p coverartarchive-py.hmp plugin.wasm > coverartarchive-py.wasm
+extism call coverartarchive-py.wasm harmion_get_album_images --wasi \
   --input '{"name":"Dummy","artist":"Portishead","mbid":"76df3287-6cda-33eb-8e9a-044b5e15ffdd"}' \
   --allow-host "coverartarchive.org" --allow-host "archive.org"
 ```
 
 ## How It Works
 
-1. **Album Image Request (`nd_get_album_images`)**: Receives album metadata including the MusicBrainz Release MBID.
+1. **Album Image Request (`harmion_get_album_images`)**: Receives album metadata including the MusicBrainz Release MBID.
 
 2. **API Query**: Fetches cover art metadata from `https://coverartarchive.org/release/{mbid}`.
 

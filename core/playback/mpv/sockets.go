@@ -5,8 +5,8 @@ package mpv
 import (
 	"os"
 
-	"github.com/navidrome/navidrome/log"
-	"github.com/navidrome/navidrome/utils"
+	"github.com/zwpaper/harmion/log"
+	"github.com/zwpaper/harmion/utils"
 )
 
 func socketName(prefix, suffix string) string {

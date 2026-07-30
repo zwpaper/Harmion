@@ -1,9 +1,9 @@
 package model
 
 import (
-	"github.com/navidrome/navidrome/consts"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
+	"github.com/zwpaper/harmion/consts"
 )
 
 var _ = Describe("fixAlbumArtist", func() {

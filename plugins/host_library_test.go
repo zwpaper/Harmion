@@ -12,12 +12,12 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/navidrome/navidrome/conf"
-	"github.com/navidrome/navidrome/conf/configtest"
-	"github.com/navidrome/navidrome/model"
-	"github.com/navidrome/navidrome/tests"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
+	"github.com/zwpaper/harmion/conf"
+	"github.com/zwpaper/harmion/conf/configtest"
+	"github.com/zwpaper/harmion/model"
+	"github.com/zwpaper/harmion/tests"
 )
 
 var _ = Describe("LibraryService", Ordered, func() {
@@ -451,7 +451,7 @@ var _ = Describe("LibraryService Integration", Ordered, func() {
 			defer instance.Close(ctx)
 
 			inputBytes, _ := json.Marshal(input)
-			_, outputBytes, err := instance.Call("nd_test_library", inputBytes)
+			_, outputBytes, err := instance.Call("harmion_test_library", inputBytes)
 			if err != nil {
 				return nil, err
 			}

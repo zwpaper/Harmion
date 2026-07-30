@@ -1,10 +1,10 @@
 package artworke2e_test
 
 import (
-	"github.com/navidrome/navidrome/consts"
-	"github.com/navidrome/navidrome/model"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
+	"github.com/zwpaper/harmion/consts"
+	"github.com/zwpaper/harmion/model"
 )
 
 var _ = Describe("Radio artwork resolution", func() {

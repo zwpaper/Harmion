@@ -20,7 +20,7 @@ A Harmion plugin written in Rust that sends HTTP webhook notifications when trac
 From the `plugins/examples` directory:
 
 ```bash
-make webhook-rs.ndp
+make webhook-rs.hmp
 ```
 
 Or build directly with cargo:
@@ -28,12 +28,12 @@ Or build directly with cargo:
 ```bash
 cd webhook-rs
 cargo build --release
-zip -j webhook-rs.ndp manifest.json target/wasm32-unknown-unknown/release/webhook_rs.wasm
+zip -j webhook-rs.hmp manifest.json target/wasm32-unknown-unknown/release/webhook_rs.wasm
 ```
 
 ## Installation
 
-Copy `webhook-rs.ndp` to your Harmion plugins folder (configured via `Plugins.Folder` in your config).
+Copy `webhook-rs.hmp` to your Harmion plugins folder (configured via `Plugins.Folder` in your config).
 
 ## Configuration
 
@@ -71,7 +71,7 @@ GET https://example.com/webhook?title=Song%20Name&artist=Artist%20Name&album=Alb
 
 The plugin is built using the [Extism Rust PDK](https://github.com/extism/rust-pdk). Key exports:
 
-- `nd_manifest` - Returns plugin metadata and permissions
-- `nd_scrobbler_is_authorized` - Always returns `true` (all users authorized)
-- `nd_scrobbler_now_playing` - No-op (returns success without action)
-- `nd_scrobbler_scrobble` - Sends webhooks to configured URLs
+- `harmion_manifest` - Returns plugin metadata and permissions
+- `harmion_scrobbler_is_authorized` - Always returns `true` (all users authorized)
+- `harmion_scrobbler_now_playing` - No-op (returns success without action)
+- `harmion_scrobbler_scrobble` - Sends webhooks to configured URLs

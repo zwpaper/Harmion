@@ -22,7 +22,7 @@ const useStyles = makeStyles(
             : 'inherit',
     },
   },
-  { name: 'NDLoveButton' },
+  { name: 'HarmionLoveButton' },
 )
 
 export const LoveButton = ({

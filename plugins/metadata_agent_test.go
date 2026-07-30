@@ -3,10 +3,10 @@
 package plugins
 
 import (
-	"github.com/navidrome/navidrome/core/agents"
-	"github.com/navidrome/navidrome/plugins/capabilities"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
+	"github.com/zwpaper/harmion/core/agents"
+	"github.com/zwpaper/harmion/plugins/capabilities"
 )
 
 var _ = Describe("MetadataAgent", Ordered, func() {

@@ -4,10 +4,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/navidrome/navidrome/log"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 	"github.com/robfig/cron/v3"
+	"github.com/zwpaper/harmion/log"
 )
 
 func TestScheduler(t *testing.T) {

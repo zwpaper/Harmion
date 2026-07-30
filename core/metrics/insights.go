@@ -10,22 +10,23 @@ import (
 	"path/filepath"
 	"runtime"
 	"runtime/debug"
+	"strings"
 	"sync"
 	"sync/atomic"
 	"time"
 
 	"github.com/Masterminds/squirrel"
 	"github.com/google/uuid"
-	"github.com/navidrome/navidrome/conf"
-	"github.com/navidrome/navidrome/consts"
-	"github.com/navidrome/navidrome/core/auth"
-	"github.com/navidrome/navidrome/core/metrics/insights"
-	"github.com/navidrome/navidrome/log"
-	"github.com/navidrome/navidrome/model"
-	"github.com/navidrome/navidrome/model/request"
-	"github.com/navidrome/navidrome/plugins"
-	"github.com/navidrome/navidrome/server/events"
-	"github.com/navidrome/navidrome/utils/singleton"
+	"github.com/zwpaper/harmion/conf"
+	"github.com/zwpaper/harmion/consts"
+	"github.com/zwpaper/harmion/core/auth"
+	"github.com/zwpaper/harmion/core/metrics/insights"
+	"github.com/zwpaper/harmion/log"
+	"github.com/zwpaper/harmion/model"
+	"github.com/zwpaper/harmion/model/request"
+	"github.com/zwpaper/harmion/plugins"
+	"github.com/zwpaper/harmion/server/events"
+	"github.com/zwpaper/harmion/utils/singleton"
 )
 
 type Insights interface {
@@ -85,6 +86,11 @@ func (c *insightsCollector) LastRun(context.Context) (timestamp time.Time, succe
 }
 
 func (c *insightsCollector) sendInsights(ctx context.Context) {
+	endpoint := strings.TrimSpace(conf.Server.InsightsEndpoint)
+	if endpoint == "" {
+		log.Trace(ctx, "No Insights endpoint configured, skipping data collection")
+		return
+	}
 	count, err := c.ds.User(ctx).CountAll(model.QueryOptions{})
 	if err != nil {
 		log.Trace(ctx, "Could not check user count", err)
@@ -102,7 +108,7 @@ func (c *insightsCollector) sendInsights(ctx context.Context) {
 		return
 	}
 	body := bytes.NewReader(data)
-	req, err := http.NewRequestWithContext(ctx, "POST", consts.InsightsEndpoint, body)
+	req, err := http.NewRequestWithContext(ctx, "POST", endpoint, body)
 	if err != nil {
 		log.Trace(ctx, "Could not create Insights request", err)
 		return
@@ -113,8 +119,7 @@ func (c *insightsCollector) sendInsights(ctx context.Context) {
 		log.Trace(ctx, "Could not send Insights data", err)
 		return
 	}
-	log.Info(ctx, "Sent Insights data (for details see http://navidrome.org/docs/getting-started/insights", "data",
-		string(data), "server", consts.InsightsEndpoint, "status", resp.Status)
+	log.Info(ctx, "Sent Insights data", "data", string(data), "server", endpoint, "status", resp.Status)
 	c.lastRun.Store(time.Now().UnixMilli())
 	c.lastStatus.Store(resp.StatusCode < 300)
 	resp.Body.Close()

@@ -1,10 +1,10 @@
 package e2e
 
 import (
-	"github.com/navidrome/navidrome/model"
-	"github.com/navidrome/navidrome/server/subsonic/responses"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
+	"github.com/zwpaper/harmion/model"
+	"github.com/zwpaper/harmion/server/subsonic/responses"
 )
 
 var _ = Describe("Multi-User Isolation", Ordered, func() {

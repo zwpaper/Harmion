@@ -31,7 +31,7 @@ flowchart TD
     ScheduledJob[Scheduled Job] -->|Based on Scanner.Schedule| Controller
     ServerStartup[Server Startup] -->|If Scanner.ScanOnStartup=true| Controller
     ManualTrigger[Manual Scan via UI/API] -->|Admin user action| Controller
-    CLICommand[Command Line: navidrome scan] -->|Direct invocation| Controller
+    CLICommand[Command Line: harmion scan] -->|Direct invocation| Controller
     PIDChange[PID Configuration Change] -->|Forces full scan| Controller
     DBMigration[Database Migration] -->|May require full scan| Controller
     
@@ -97,7 +97,7 @@ The External Scanner is a specialized implementation that offloads the scanning 
 sequenceDiagram
     participant MP as Main Process
     participant ES as External Scanner
-    participant SP as Subprocess (navidrome scan --subprocess)
+    participant SP as Subprocess (harmion scan --subprocess)
     participant FS as File System
     participant DB as Database
     
@@ -175,7 +175,7 @@ flowchart TD
 1. **Folder Traversal**
     - Uses `walkDirTree` to traverse the directory structure
     - Handles symbolic links and hidden files
-    - Processes `.ndignore` files for exclusions
+    - Processes `.harmionignore` files for exclusions
     - Maps files to appropriate types (audio, image, playlist)
 
 2. **Metadata Extraction**
@@ -459,7 +459,7 @@ The scanner's behavior can be customized through several configuration settings 
 | `PID.Track` | Format for track persistent IDs (critical for tracking moved files) | "musicbrainz_trackid\|albumid,discnumber,tracknumber,title"         |
 | `PID.Album` | Format for album persistent IDs (affects album grouping)            | "musicbrainz_albumid\|albumartistid,album,albumversion,releasedate" |
 
-These options can be set in the Harmion configuration file (e.g., `navidrome.toml`) or via environment variables with the `ND_` prefix (e.g., `ND_SCANNER_ENABLED=false`). For environment variables, dots in option names are replaced with underscores.
+These options can be set in the Harmion configuration file (e.g., `harmion.toml`) or via environment variables with the `HARMION_` prefix (e.g., `HARMION_SCANNER_ENABLED=false`). For environment variables, dots in option names are replaced with underscores.
 
 ## Conclusion
 

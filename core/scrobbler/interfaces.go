@@ -5,7 +5,7 @@ import (
 	"errors"
 	"time"
 
-	"github.com/navidrome/navidrome/model"
+	"github.com/zwpaper/harmion/model"
 )
 
 type Scrobble struct {

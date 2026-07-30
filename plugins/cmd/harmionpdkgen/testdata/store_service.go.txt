@@ -1,0 +1,14 @@
+package testpkg
+
+import "context"
+
+type Item struct {
+	ID   string
+	Name string
+}
+
+//harmion:hostservice name=Store permission=store
+type StoreService interface {
+	//harmion:hostfunc
+	Save(ctx context.Context, item Item) (id string, err error)
+}

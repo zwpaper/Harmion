@@ -6,11 +6,11 @@ import (
 	"net/http"
 
 	"github.com/go-chi/chi/v5"
-	"github.com/navidrome/navidrome/model"
-	"github.com/navidrome/navidrome/model/request"
-	"github.com/navidrome/navidrome/server/events"
-	"github.com/navidrome/navidrome/server/jellyfin/dto"
-	"github.com/navidrome/navidrome/utils/req"
+	"github.com/zwpaper/harmion/model"
+	"github.com/zwpaper/harmion/model/request"
+	"github.com/zwpaper/harmion/server/events"
+	"github.com/zwpaper/harmion/server/jellyfin/dto"
+	"github.com/zwpaper/harmion/utils/req"
 )
 
 // resolveAnnotated finds which annotated repo owns id, returning the resource name used in
@@ -97,14 +97,14 @@ func (api *Router) setItemRating(w http.ResponseWriter, r *http.Request, rating 
 	encodedID := dto.EncodeID(id)
 	d := &dto.UserItemDataDto{Key: encodedID, ItemId: encodedID}
 	if rating > 0 {
-		jfRating := float64(rating) * 2 // Navidrome 0-5 -> Jellyfin 0-10, mirrors dto.UserData
+		jfRating := float64(rating) * 2 // Harmion 0-5 -> Jellyfin 0-10, mirrors dto.UserData
 		d.Rating = &jfRating
 	}
 	api.ok(w, r, d)
 }
 
 // setRating maps Jellyfin's 0-10 rating (a nullable double, so fractional values are valid) to
-// Navidrome's 0-5 stars. A nonzero rating floors at one star: rounding to 0 would clear it, since
+// Harmion's 0-5 stars. A nonzero rating floors at one star: rounding to 0 would clear it, since
 // SetRating(0) is the delete path.
 func (api *Router) setRating(w http.ResponseWriter, r *http.Request) {
 	jfRating := req.Params(r).Float64Or("rating", 0)

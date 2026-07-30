@@ -4,12 +4,12 @@ import (
 	"net/http"
 	"strconv"
 
-	"github.com/navidrome/navidrome/conf"
-	"github.com/navidrome/navidrome/core/playback"
-	"github.com/navidrome/navidrome/log"
-	"github.com/navidrome/navidrome/server/subsonic/responses"
-	"github.com/navidrome/navidrome/utils/req"
-	"github.com/navidrome/navidrome/utils/slice"
+	"github.com/zwpaper/harmion/conf"
+	"github.com/zwpaper/harmion/core/playback"
+	"github.com/zwpaper/harmion/log"
+	"github.com/zwpaper/harmion/server/subsonic/responses"
+	"github.com/zwpaper/harmion/utils/req"
+	"github.com/zwpaper/harmion/utils/slice"
 )
 
 const (

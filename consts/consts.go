@@ -5,15 +5,14 @@ import (
 	"strings"
 	"time"
 
-	"github.com/navidrome/navidrome/model/id"
+	"github.com/zwpaper/harmion/model/id"
 )
 
 const (
-	// AppName is the legacy protocol-facing identifier retained for client compatibility.
-	AppName     = "navidrome"
+	AppName     = "harmion"
 	DisplayName = "Harmion"
 
-	DefaultDbPath                 = "navidrome.db?cache=shared&_busy_timeout=15000&_journal_mode=WAL&_foreign_keys=on&synchronous=normal"
+	DefaultDbPath                 = "harmion.db?cache=shared&_busy_timeout=15000&_journal_mode=WAL&_foreign_keys=on&synchronous=normal"
 	InitialSetupFlagKey           = "InitialSetup"
 	FullScanAfterMigrationFlagKey = "FullScanAfterMigration"
 	// PlaylistsImportPendingFlagKey marks that playlist import was deferred because
@@ -27,10 +26,10 @@ const (
 	DBAnalyzePendingKey           = "DBAnalyzePending"
 	DBAnalyzeFailureCountKey      = "DBAnalyzeFailureCount"
 
-	UIAuthorizationHeader  = "X-ND-Authorization"
-	UIClientUniqueIDHeader = "X-ND-Client-Unique-Id"
+	UIAuthorizationHeader  = "X-Harmion-Authorization"
+	UIClientUniqueIDHeader = "X-Harmion-Client-Unique-Id"
 	JWTSecretKey           = "JWTSecret"
-	JWTIssuer              = "ND"
+	JWTIssuer              = "Harmion"
 	DefaultSessionTimeout  = 48 * time.Hour
 	CookieExpiry           = 365 * 24 * 3600 // One year
 
@@ -38,10 +37,10 @@ const (
 	DBAnalyzeMaxAge        = 24 * time.Hour
 
 	// DefaultEncryptionKey This is the encryption key used if none is specified in the `PasswordEncryptionKey` option
-	// Never ever change this! Or it will break all Navidrome installations that don't set the config option
+	// Never change this after release; doing so would invalidate passwords encrypted with the default key.
 	DefaultEncryptionKey  = "just for obfuscation"
 	PasswordsEncryptedKey = "PasswordsEncryptedKey"
-	PasswordAutogenPrefix = "__NAVIDROME_AUTOGEN__" //nolint:gosec
+	PasswordAutogenPrefix = "__HARMION_AUTOGEN__" //nolint:gosec
 
 	DevInitialUserName = "admin"
 	DevInitialName     = "Dev Admin"
@@ -57,7 +56,7 @@ const (
 	// Jellyfin API. Jellyfin clients cache this value, so it must survive process restarts.
 	JellyfinServerIDKey = "JellyfinServerID"
 
-	// DefaultUILoginBackgroundURL uses Navidrome curated background images collection,
+	// DefaultUILoginBackgroundURL uses the upstream project's curated background image collection,
 	// available at https://unsplash.com/collections/20072696/navidrome
 	DefaultUILoginBackgroundURL = "/backgrounds"
 
@@ -79,7 +78,7 @@ const (
 	UpdatePlayerFrequency     = time.Minute
 
 	I18nFolder     = "i18n"
-	ScanIgnoreFile = ".ndignore"
+	ScanIgnoreFile = ".harmionignore"
 	ArtworkFolder  = "artwork"
 
 	PlaceholderArtistArt            = "artist-placeholder.webp"
@@ -108,7 +107,7 @@ const (
 // Prometheus options
 const (
 	PrometheusDefaultPath = "/metrics"
-	PrometheusAuthUser    = "navidrome"
+	PrometheusAuthUser    = "harmion"
 )
 
 // Cache options
@@ -145,7 +144,6 @@ const (
 
 const (
 	InsightsIDKey          = "InsightsID"
-	InsightsEndpoint       = "https://insights.navidrome.org/collect"
 	InsightsUpdateInterval = 24 * time.Hour
 	InsightsInitialDelay   = 30 * time.Minute
 )
@@ -210,8 +208,8 @@ var (
 	ServerStart = time.Now()
 
 	InContainer = func() bool {
-		// Check if the /.nddockerenv file exists
-		if _, err := os.Stat("/.nddockerenv"); err == nil {
+		// Check if the /.harmiondockerenv file exists
+		if _, err := os.Stat("/.harmiondockerenv"); err == nil {
 			return true
 		}
 		return false

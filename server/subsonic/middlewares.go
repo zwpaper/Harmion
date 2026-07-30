@@ -15,18 +15,18 @@ import (
 
 	"github.com/go-chi/chi/v5/middleware"
 	ua "github.com/mileusna/useragent"
-	"github.com/navidrome/navidrome/conf"
-	"github.com/navidrome/navidrome/consts"
-	"github.com/navidrome/navidrome/core"
-	"github.com/navidrome/navidrome/core/auth"
-	"github.com/navidrome/navidrome/core/metrics"
-	"github.com/navidrome/navidrome/log"
-	"github.com/navidrome/navidrome/model"
-	"github.com/navidrome/navidrome/model/request"
-	"github.com/navidrome/navidrome/server"
-	"github.com/navidrome/navidrome/server/subsonic/responses"
-	. "github.com/navidrome/navidrome/utils/gg"
-	"github.com/navidrome/navidrome/utils/req"
+	"github.com/zwpaper/harmion/conf"
+	"github.com/zwpaper/harmion/consts"
+	"github.com/zwpaper/harmion/core"
+	"github.com/zwpaper/harmion/core/auth"
+	"github.com/zwpaper/harmion/core/metrics"
+	"github.com/zwpaper/harmion/log"
+	"github.com/zwpaper/harmion/model"
+	"github.com/zwpaper/harmion/model/request"
+	"github.com/zwpaper/harmion/server"
+	"github.com/zwpaper/harmion/server/subsonic/responses"
+	. "github.com/zwpaper/harmion/utils/gg"
+	"github.com/zwpaper/harmion/utils/req"
 )
 
 func postFormToQueryParams(next http.Handler) http.Handler {
@@ -236,7 +236,7 @@ func getPlayer(players core.Players) func(next http.Handler) http.Handler {
 				}
 				r = r.WithContext(ctx)
 
-				cookie := &http.Cookie{ //nolint:gosec // Secure omitted: Navidrome may run over plain HTTP
+				cookie := &http.Cookie{ //nolint:gosec // Secure omitted: Harmion may run over plain HTTP
 					Name:     playerIDCookieName(userName),
 					Value:    player.ID,
 					MaxAge:   consts.CookieExpiry,
@@ -272,7 +272,7 @@ func playerIDFromCookie(r *http.Request, userName string) string {
 }
 
 func playerIDCookieName(userName string) string {
-	cookieName := fmt.Sprintf("nd-player-%x", userName)
+	cookieName := fmt.Sprintf("harmion-player-%x", userName)
 	return cookieName
 }
 

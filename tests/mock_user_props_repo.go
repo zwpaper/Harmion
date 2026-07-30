@@ -1,6 +1,6 @@
 package tests
 
-import "github.com/navidrome/navidrome/model"
+import "github.com/zwpaper/harmion/model"
 
 type MockedUserPropsRepo struct {
 	model.UserPropsRepository

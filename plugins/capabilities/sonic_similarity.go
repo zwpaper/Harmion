@@ -1,15 +1,15 @@
 package capabilities
 
-import "github.com/navidrome/navidrome/plugins/types"
+import "github.com/zwpaper/harmion/plugins/types"
 
 // SonicSimilarity provides audio-similarity based track discovery.
 //
-//nd:capability name=sonicsimilarity required=true
+//harmion:capability name=sonicsimilarity required=true
 type SonicSimilarity interface {
-	//nd:export name=nd_get_sonic_similar_tracks
+	//harmion:export name=harmion_get_sonic_similar_tracks
 	GetSonicSimilarTracks(GetSonicSimilarTracksRequest) (SonicSimilarityResponse, error)
 
-	//nd:export name=nd_find_sonic_path
+	//harmion:export name=harmion_find_sonic_path
 	FindSonicPath(FindSonicPathRequest) (SonicSimilarityResponse, error)
 }
 

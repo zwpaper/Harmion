@@ -5,10 +5,10 @@ import (
 	"crypto/sha256"
 	"database/sql"
 
-	"github.com/navidrome/navidrome/consts"
-	"github.com/navidrome/navidrome/log"
-	"github.com/navidrome/navidrome/utils"
 	"github.com/pressly/goose/v3"
+	"github.com/zwpaper/harmion/consts"
+	"github.com/zwpaper/harmion/log"
+	"github.com/zwpaper/harmion/utils"
 )
 
 func init() {

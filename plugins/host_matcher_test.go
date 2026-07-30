@@ -13,15 +13,15 @@ import (
 	"path/filepath"
 	"time"
 
-	"github.com/navidrome/navidrome/conf"
-	"github.com/navidrome/navidrome/conf/configtest"
-	"github.com/navidrome/navidrome/model"
-	"github.com/navidrome/navidrome/model/request"
-	"github.com/navidrome/navidrome/plugins/host"
-	"github.com/navidrome/navidrome/plugins/types"
-	"github.com/navidrome/navidrome/tests"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
+	"github.com/zwpaper/harmion/conf"
+	"github.com/zwpaper/harmion/conf/configtest"
+	"github.com/zwpaper/harmion/model"
+	"github.com/zwpaper/harmion/model/request"
+	"github.com/zwpaper/harmion/plugins/host"
+	"github.com/zwpaper/harmion/plugins/types"
+	"github.com/zwpaper/harmion/tests"
 )
 
 var _ = Describe("MatcherService", Ordered, func() {
@@ -450,7 +450,7 @@ var _ = Describe("MatcherService Integration", Ordered, func() {
 		call := func(in tIn) tOut {
 			inputBytes, err := json.Marshal(in)
 			Expect(err).ToNot(HaveOccurred())
-			_, outputBytes, err := instance.Call("nd_test_matcher", inputBytes)
+			_, outputBytes, err := instance.Call("harmion_test_matcher", inputBytes)
 			Expect(err).ToNot(HaveOccurred())
 			var out tOut
 			Expect(json.Unmarshal(outputBytes, &out)).To(Succeed())

@@ -4,9 +4,9 @@ import (
 	"strconv"
 	"testing"
 
-	"github.com/navidrome/navidrome/utils/hasher"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
+	"github.com/zwpaper/harmion/utils/hasher"
 )
 
 func TestHasher(t *testing.T) {

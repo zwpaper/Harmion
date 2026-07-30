@@ -6,8 +6,8 @@ import (
 	"io"
 	"time"
 
-	"github.com/navidrome/navidrome/conf"
-	"github.com/navidrome/navidrome/model"
+	"github.com/zwpaper/harmion/conf"
+	"github.com/zwpaper/harmion/model"
 )
 
 type mediafileArtworkReader struct {

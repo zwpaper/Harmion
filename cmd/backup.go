@@ -7,10 +7,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/navidrome/navidrome/conf"
-	"github.com/navidrome/navidrome/db"
-	"github.com/navidrome/navidrome/log"
 	"github.com/spf13/cobra"
+	"github.com/zwpaper/harmion/conf"
+	"github.com/zwpaper/harmion/db"
+	"github.com/zwpaper/harmion/log"
 )
 
 var (

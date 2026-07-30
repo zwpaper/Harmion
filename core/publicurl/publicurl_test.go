@@ -6,15 +6,15 @@ import (
 	"testing"
 
 	"github.com/go-chi/jwtauth/v5"
-	"github.com/navidrome/navidrome/conf"
-	"github.com/navidrome/navidrome/conf/configtest"
-	"github.com/navidrome/navidrome/core/auth"
-	"github.com/navidrome/navidrome/core/publicurl"
-	"github.com/navidrome/navidrome/log"
-	"github.com/navidrome/navidrome/model"
-	"github.com/navidrome/navidrome/tests"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
+	"github.com/zwpaper/harmion/conf"
+	"github.com/zwpaper/harmion/conf/configtest"
+	"github.com/zwpaper/harmion/core/auth"
+	"github.com/zwpaper/harmion/core/publicurl"
+	"github.com/zwpaper/harmion/log"
+	"github.com/zwpaper/harmion/model"
+	"github.com/zwpaper/harmion/tests"
 )
 
 func TestPublicURL(t *testing.T) {
@@ -143,7 +143,7 @@ var _ = Describe("Public URL Utilities", func() {
 
 		When("BasePath is set", func() {
 			BeforeEach(func() {
-				conf.Server.BasePath = "/navidrome"
+				conf.Server.BasePath = "/harmion"
 				conf.Server.BaseHost = "example.com"
 				conf.Server.BaseScheme = "https"
 			})
@@ -151,7 +151,7 @@ var _ = Describe("Public URL Utilities", func() {
 			It("prepends BasePath to the URL", func() {
 				r, _ := http.NewRequest("GET", "http://localhost/test", nil)
 				result := publicurl.AbsoluteURL(r, "/path/to/resource", nil)
-				Expect(result).To(Equal("https://example.com/navidrome/path/to/resource"))
+				Expect(result).To(Equal("https://example.com/harmion/path/to/resource"))
 			})
 		})
 

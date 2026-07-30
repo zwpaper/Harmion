@@ -87,7 +87,7 @@ const useStyles = makeStyles(
       },
     },
   }),
-  { name: 'NDNowPlayingControls' },
+  { name: 'HarmionNowPlayingControls' },
 )
 
 const NowPlayingControls = ({ currentEntry, instance, muted, volume }) => {

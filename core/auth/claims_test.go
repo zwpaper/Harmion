@@ -4,22 +4,22 @@ import (
 	"time"
 
 	"github.com/go-chi/jwtauth/v5"
-	"github.com/navidrome/navidrome/core/auth"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
+	"github.com/zwpaper/harmion/core/auth"
 )
 
 var _ = Describe("Claims", func() {
 	Describe("ToMap", func() {
 		It("includes only non-zero fields", func() {
 			c := auth.Claims{
-				Issuer:  "ND",
+				Issuer:  "Harmion",
 				Subject: "johndoe",
 				UserID:  "123",
 				IsAdmin: true,
 			}
 			m := c.ToMap()
-			Expect(m).To(HaveKeyWithValue("iss", "ND"))
+			Expect(m).To(HaveKeyWithValue("iss", "Harmion"))
 			Expect(m).To(HaveKeyWithValue("sub", "johndoe"))
 			Expect(m).To(HaveKeyWithValue("uid", "123"))
 			Expect(m).To(HaveKeyWithValue("adm", true))
@@ -66,7 +66,7 @@ var _ = Describe("Claims", func() {
 			tokenAuth := jwtauth.New("HS256", []byte("test-secret"), nil)
 			now := time.Now().Truncate(time.Second)
 			original := auth.Claims{
-				Issuer:  "ND",
+				Issuer:  "Harmion",
 				Subject: "johndoe",
 				UserID:  "123",
 				IsAdmin: true,
@@ -77,7 +77,7 @@ var _ = Describe("Claims", func() {
 			Expect(err).NotTo(HaveOccurred())
 
 			c := auth.ClaimsFromToken(token)
-			Expect(c.Issuer).To(Equal("ND"))
+			Expect(c.Issuer).To(Equal("Harmion"))
 			Expect(c.Subject).To(Equal("johndoe"))
 			Expect(c.UserID).To(Equal("123"))
 			Expect(c.IsAdmin).To(BeTrue())
@@ -87,7 +87,7 @@ var _ = Describe("Claims", func() {
 		It("round-trips public token claims through encode/decode", func() {
 			tokenAuth := jwtauth.New("HS256", []byte("test-secret"), nil)
 			original := auth.Claims{
-				Issuer:  "ND",
+				Issuer:  "Harmion",
 				ID:      "al-456",
 				Format:  "opus",
 				BitRate: 128,
@@ -97,7 +97,7 @@ var _ = Describe("Claims", func() {
 			Expect(err).NotTo(HaveOccurred())
 
 			c := auth.ClaimsFromToken(token)
-			Expect(c.Issuer).To(Equal("ND"))
+			Expect(c.Issuer).To(Equal("Harmion"))
 			Expect(c.ID).To(Equal("al-456"))
 			Expect(c.ShareID).To(Equal("abc1234567"))
 			Expect(c.Format).To(Equal("opus"))

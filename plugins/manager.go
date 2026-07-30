@@ -13,17 +13,17 @@ import (
 
 	"github.com/Masterminds/squirrel"
 	extism "github.com/extism/go-sdk"
-	"github.com/navidrome/navidrome/conf"
-	"github.com/navidrome/navidrome/core/agents"
-	"github.com/navidrome/navidrome/core/lyrics"
-	"github.com/navidrome/navidrome/core/scrobbler"
-	"github.com/navidrome/navidrome/core/sonic"
-	"github.com/navidrome/navidrome/log"
-	"github.com/navidrome/navidrome/model"
-	"github.com/navidrome/navidrome/server/events"
-	"github.com/navidrome/navidrome/utils/singleton"
 	"github.com/rjeczalik/notify"
 	"github.com/tetratelabs/wazero"
+	"github.com/zwpaper/harmion/conf"
+	"github.com/zwpaper/harmion/core/agents"
+	"github.com/zwpaper/harmion/core/lyrics"
+	"github.com/zwpaper/harmion/core/scrobbler"
+	"github.com/zwpaper/harmion/core/sonic"
+	"github.com/zwpaper/harmion/log"
+	"github.com/zwpaper/harmion/model"
+	"github.com/zwpaper/harmion/server/events"
+	"github.com/zwpaper/harmion/utils/singleton"
 )
 
 const (

@@ -1,0 +1,9 @@
+package testpkg
+
+import "context"
+
+//harmion:hostservice name=Codec permission=codec
+type CodecService interface {
+	//harmion:hostfunc
+	Encode(ctx context.Context, data []byte) ([]byte, error)
+}

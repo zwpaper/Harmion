@@ -5,7 +5,7 @@ import (
 	"strconv"
 	"sync"
 
-	"github.com/navidrome/navidrome/utils/random"
+	"github.com/zwpaper/harmion/utils/random"
 )
 
 var instance = NewHasher()

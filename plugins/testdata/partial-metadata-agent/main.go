@@ -4,7 +4,7 @@
 package main
 
 import (
-	"github.com/navidrome/navidrome/plugins/pdk/go/metadata"
+	"github.com/zwpaper/harmion/plugins/pdk/go/metadata"
 )
 
 func init() {

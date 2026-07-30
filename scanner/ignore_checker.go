@@ -7,12 +7,12 @@ import (
 	"path"
 	"strings"
 
-	"github.com/navidrome/navidrome/consts"
-	"github.com/navidrome/navidrome/log"
 	ignore "github.com/sabhiram/go-gitignore"
+	"github.com/zwpaper/harmion/consts"
+	"github.com/zwpaper/harmion/log"
 )
 
-// IgnoreChecker manages .ndignore patterns using a stack-based approach.
+// IgnoreChecker manages .harmionignore patterns using a stack-based approach.
 // Use Push() to add patterns when entering a folder, Pop() when leaving,
 // and ShouldIgnore() to check if a path should be ignored.
 type IgnoreChecker struct {
@@ -30,7 +30,7 @@ func newIgnoreChecker(fsys fs.FS) *IgnoreChecker {
 	}
 }
 
-// Push loads .ndignore patterns from the specified folder and adds them to the pattern stack.
+// Push loads .harmionignore patterns from the specified folder and adds them to the pattern stack.
 // Use this when entering a folder during directory tree traversal.
 func (ic *IgnoreChecker) Push(ctx context.Context, folder string) error {
 	patterns := ic.loadPatternsFromFolder(ctx, folder)
@@ -95,28 +95,28 @@ func (ic *IgnoreChecker) ShouldIgnore(ctx context.Context, relPath string) bool 
 
 	matches := ic.matcher.MatchesPath(relPath)
 	if matches {
-		log.Trace(ctx, "Scanner: Ignoring entry matching .ndignore", "path", relPath)
+		log.Trace(ctx, "Scanner: Ignoring entry matching .harmionignore", "path", relPath)
 	}
 	return matches
 }
 
-// loadPatternsFromFolder reads the .ndignore file in the specified folder and returns the patterns.
+// loadPatternsFromFolder reads the .harmionignore file in the specified folder and returns the patterns.
 // If the file doesn't exist, returns an empty slice.
 // If the file exists but is empty, returns a pattern to ignore everything ("**/*").
 func (ic *IgnoreChecker) loadPatternsFromFolder(ctx context.Context, folder string) []string {
 	ignoreFilePath := path.Join(folder, consts.ScanIgnoreFile)
 	var patterns []string
 
-	// Check if .ndignore file exists
+	// Check if .harmionignore file exists
 	if _, err := fs.Stat(ic.fsys, ignoreFilePath); err != nil {
-		// No .ndignore file in this folder
+		// No .harmionignore file in this folder
 		return patterns
 	}
 
-	// Read and parse the .ndignore file
+	// Read and parse the .harmionignore file
 	ignoreFile, err := ic.fsys.Open(ignoreFilePath)
 	if err != nil {
-		log.Warn(ctx, "Scanner: Error opening .ndignore file", "path", ignoreFilePath, err)
+		log.Warn(ctx, "Scanner: Error opening .harmionignore file", "path", ignoreFilePath, err)
 		return patterns
 	}
 	defer ignoreFile.Close()
@@ -131,13 +131,13 @@ func (ic *IgnoreChecker) loadPatternsFromFolder(ctx context.Context, folder stri
 	}
 
 	if err := lineScanner.Err(); err != nil {
-		log.Warn(ctx, "Scanner: Error reading .ndignore file", "path", ignoreFilePath, err)
+		log.Warn(ctx, "Scanner: Error reading .harmionignore file", "path", ignoreFilePath, err)
 		return patterns
 	}
 
-	// If the .ndignore file is empty, ignore everything
+	// If the .harmionignore file is empty, ignore everything
 	if len(patterns) == 0 {
-		log.Trace(ctx, "Scanner: .ndignore file is empty, ignoring everything", "path", folder)
+		log.Trace(ctx, "Scanner: .harmionignore file is empty, ignoring everything", "path", folder)
 		patterns = []string{"**/*"}
 	}
 

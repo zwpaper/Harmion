@@ -3,7 +3,7 @@ package scrobbler
 import (
 	"context"
 
-	"github.com/navidrome/navidrome/log"
+	"github.com/zwpaper/harmion/log"
 )
 
 func (p *playTracker) enqueuePlaybackReport(ctx context.Context, info PlaybackSession) {

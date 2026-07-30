@@ -1,30 +1,30 @@
-//! Discord Rich Presence Plugin for Navidrome - Rust Implementation
+//! Discord Rich Presence Plugin for Harmion - Rust Implementation
 //!
-//! This plugin integrates Navidrome with Discord Rich Presence. It demonstrates how to:
-//! - Use the nd-pdk crate for host service calls
+//! This plugin integrates Harmion with Discord Rich Presence. It demonstrates how to:
+//! - Use the harmion-pdk crate for host service calls
 //! - Implement the Scrobbler capability for now-playing updates
 //! - Implement SchedulerCallback for heartbeat and activity clearing
 //! - Implement WebSocketCallback for Discord gateway communication
 //!
 //! ## Configuration
 //!
-//! Configure this plugin through the Navidrome UI with:
+//! Configure this plugin through the Harmion UI with:
 //! - Discord Application Client ID
-//! - User tokens array mapping Navidrome usernames to Discord tokens
+//! - User tokens array mapping Harmion usernames to Discord tokens
 //!
 //! **WARNING**: This plugin is for demonstration purposes only. Storing Discord tokens
 //! in configuration files is not secure and may violate Discord's terms of service.
 
 use extism_pdk::*;
-use nd_pdk::host::{artwork, config, scheduler};
-use nd_pdk::scrobbler::{
+use harmion_pdk::host::{artwork, config, scheduler};
+use harmion_pdk::scrobbler::{
     Error as ScrobblerError, IsAuthorizedRequest, NowPlayingRequest, PlaybackReportRequest,
     ScrobbleRequest, Scrobbler, SCROBBLER_ERROR_NOT_AUTHORIZED, SCROBBLER_ERROR_RETRY_LATER,
 };
-use nd_pdk::scheduler::{
+use harmion_pdk::scheduler::{
     CallbackProvider, Error as SchedulerError, SchedulerCallbackRequest,
 };
-use nd_pdk::websocket::{
+use harmion_pdk::websocket::{
     BinaryMessageProvider, CloseProvider, Error as WebSocketError, ErrorProvider,
     OnBinaryMessageRequest, OnCloseRequest, OnErrorRequest, OnTextMessageRequest,
     TextMessageProvider,
@@ -34,12 +34,12 @@ use serde::Deserialize;
 mod rpc;
 
 // Register capabilities using PDK macros
-nd_pdk::register_scrobbler!(DiscordPlugin);
-nd_pdk::register_scheduler_callback!(DiscordPlugin);
-nd_pdk::register_websocket_text_message!(DiscordPlugin);
-nd_pdk::register_websocket_binary_message!(DiscordPlugin);
-nd_pdk::register_websocket_error!(DiscordPlugin);
-nd_pdk::register_websocket_close!(DiscordPlugin);
+harmion_pdk::register_scrobbler!(DiscordPlugin);
+harmion_pdk::register_scheduler_callback!(DiscordPlugin);
+harmion_pdk::register_websocket_text_message!(DiscordPlugin);
+harmion_pdk::register_websocket_binary_message!(DiscordPlugin);
+harmion_pdk::register_websocket_error!(DiscordPlugin);
+harmion_pdk::register_websocket_close!(DiscordPlugin);
 
 // ============================================================================
 // Constants

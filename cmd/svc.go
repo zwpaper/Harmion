@@ -9,9 +9,9 @@ import (
 	"time"
 
 	"github.com/kardianos/service"
-	"github.com/navidrome/navidrome/conf"
-	"github.com/navidrome/navidrome/log"
 	"github.com/spf13/cobra"
+	"github.com/zwpaper/harmion/conf"
+	"github.com/zwpaper/harmion/log"
 )
 
 var (
@@ -53,7 +53,7 @@ func (p *svcControl) Start(service.Service) error {
 	p.done = make(chan struct{})
 	p.ctx, p.cancel = context.WithCancel(context.Background())
 	go func() {
-		runNavidrome(p.ctx)
+		runHarmion(p.ctx)
 		close(p.done)
 	}()
 	return nil
@@ -86,7 +86,7 @@ var svcInstance = sync.OnceValue(func() service.Service {
 	}
 	svcConfig := &service.Config{
 		UserName:    installUser,
-		Name:        "navidrome",
+		Name:        "harmion",
 		DisplayName: "Harmion",
 		Description: "Harmion, your personal streaming service",
 		Dependencies: []string{
@@ -148,7 +148,7 @@ func buildInstallCmd() *cobra.Command {
 		if err != nil {
 			log.Fatal(err)
 		}
-		println("Service installed. Use 'navidrome svc start' to start it.")
+		println("Service installed. Use 'harmion svc start' to start it.")
 	}
 
 	cmd := &cobra.Command{
@@ -185,7 +185,7 @@ func buildStartCmd() *cobra.Command {
 			if err != nil {
 				log.Fatal(err)
 			}
-			println("Service started. Use 'navidrome svc status' to check its status.")
+			println("Service started. Use 'harmion svc status' to check its status.")
 		},
 	}
 }
@@ -199,7 +199,7 @@ func buildStopCmd() *cobra.Command {
 			if err != nil {
 				log.Fatal(err)
 			}
-			println("Service stopped. Use 'navidrome svc status' to check its status.")
+			println("Service stopped. Use 'harmion svc status' to check its status.")
 		},
 	}
 }
@@ -221,7 +221,7 @@ func buildStatusCmd() *cobra.Command {
 func buildExecuteCmd() *cobra.Command {
 	return &cobra.Command{
 		Use:   "execute",
-		Short: "Run Harmion as a service in the foreground (it is very unlikely you want to run this; run navidrome directly instead)",
+		Short: "Run Harmion as a service in the foreground (it is very unlikely you want to run this; run harmion directly instead)",
 		Run: func(cmd *cobra.Command, args []string) {
 			err := svcInstance().Run()
 			if err != nil {
@@ -247,7 +247,7 @@ ExecStart={{Path | cmdEscape}}{{range Arguments}} {{. | cmd}}{{end}}
 TimeoutStopSec=20
 RestartSec=120
 EnvironmentFile=-/etc/sysconfig/{{Name}}
-Environment="ND_SYSTEMD_PRIORITY_LOGGING=1"
+Environment="HARMION_SYSTEMD_PRIORITY_LOGGING=1"
 
 DevicePolicy=closed
 NoNewPrivileges=yes

@@ -10,9 +10,9 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/navidrome/navidrome/conf"
-	"github.com/navidrome/navidrome/log"
-	"github.com/navidrome/navidrome/utils/shellquote"
+	"github.com/zwpaper/harmion/conf"
+	"github.com/zwpaper/harmion/log"
+	"github.com/zwpaper/harmion/utils/shellquote"
 )
 
 func start(ctx context.Context, args []string) (Executor, error) {

@@ -1,20 +1,20 @@
-// Test Config plugin for Navidrome plugin system integration tests.
+// Test Config plugin for Harmion plugin system integration tests.
 // Build with: tinygo build -o ../test-config.wasm -target wasip1 -buildmode=c-shared .
 package main
 
 import (
-	"github.com/navidrome/navidrome/plugins/pdk/go/host"
-	"github.com/navidrome/navidrome/plugins/pdk/go/pdk"
+	"github.com/zwpaper/harmion/plugins/pdk/go/host"
+	"github.com/zwpaper/harmion/plugins/pdk/go/pdk"
 )
 
-// TestConfigInput is the input for nd_test_config callback.
+// TestConfigInput is the input for harmion_test_config callback.
 type TestConfigInput struct {
 	Operation string `json:"operation"` // "get", "get_int", "list"
 	Key       string `json:"key"`       // For get/get_int operations
 	Prefix    string `json:"prefix"`    // For list operation
 }
 
-// TestConfigOutput is the output from nd_test_config callback.
+// TestConfigOutput is the output from harmion_test_config callback.
 type TestConfigOutput struct {
 	StringVal string   `json:"string_val,omitempty"`
 	IntVal    int64    `json:"int_val,omitempty"`
@@ -23,10 +23,10 @@ type TestConfigOutput struct {
 	Error     *string  `json:"error,omitempty"`
 }
 
-// nd_test_config is the test callback that tests the config host functions.
+// harmion_test_config is the test callback that tests the config host functions.
 //
-//go:wasmexport nd_test_config
-func ndTestConfig() int32 {
+//go:wasmexport harmion_test_config
+func harmionTestConfig() int32 {
 	var input TestConfigInput
 	if err := pdk.InputJSON(&input); err != nil {
 		errStr := err.Error()

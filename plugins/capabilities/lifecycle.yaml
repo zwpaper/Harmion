@@ -1,6 +1,6 @@
 version: v1-draft
 exports:
-    nd_on_init:
+    harmion_on_init:
         description: |-
             OnInit is called after a plugin is fully loaded with all services registered.
             Plugins can use this function to perform one-time initialization tasks.

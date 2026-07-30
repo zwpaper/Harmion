@@ -12,10 +12,10 @@ import (
 	"time"
 
 	"github.com/gorilla/websocket"
-	"github.com/navidrome/navidrome/log"
-	"github.com/navidrome/navidrome/model/id"
-	"github.com/navidrome/navidrome/plugins/capabilities"
-	"github.com/navidrome/navidrome/plugins/host"
+	"github.com/zwpaper/harmion/log"
+	"github.com/zwpaper/harmion/model/id"
+	"github.com/zwpaper/harmion/plugins/capabilities"
+	"github.com/zwpaper/harmion/plugins/host"
 )
 
 // CapabilityWebSocket indicates the plugin can receive WebSocket callbacks.
@@ -27,10 +27,10 @@ const webSocketCallbackTimeout = 30 * time.Second
 
 // WebSocket callback function names
 const (
-	FuncWebSocketOnTextMessage   = "nd_websocket_on_text_message"
-	FuncWebSocketOnBinaryMessage = "nd_websocket_on_binary_message"
-	FuncWebSocketOnError         = "nd_websocket_on_error"
-	FuncWebSocketOnClose         = "nd_websocket_on_close"
+	FuncWebSocketOnTextMessage   = "harmion_websocket_on_text_message"
+	FuncWebSocketOnBinaryMessage = "harmion_websocket_on_binary_message"
+	FuncWebSocketOnError         = "harmion_websocket_on_error"
+	FuncWebSocketOnClose         = "harmion_websocket_on_close"
 )
 
 func init() {

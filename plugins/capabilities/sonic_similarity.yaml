@@ -1,13 +1,13 @@
 version: v1-draft
 exports:
-    nd_get_sonic_similar_tracks:
+    harmion_get_sonic_similar_tracks:
         input:
             $ref: '#/components/schemas/GetSonicSimilarTracksRequest'
             contentType: application/json
         output:
             $ref: '#/components/schemas/SonicSimilarityResponse'
             contentType: application/json
-    nd_find_sonic_path:
+    harmion_find_sonic_path:
         input:
             $ref: '#/components/schemas/FindSonicPathRequest'
             contentType: application/json

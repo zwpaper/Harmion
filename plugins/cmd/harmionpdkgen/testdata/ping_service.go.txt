@@ -1,0 +1,9 @@
+package testpkg
+
+import "context"
+
+//harmion:hostservice name=Ping permission=ping
+type PingService interface {
+	//harmion:hostfunc
+	Ping(ctx context.Context) error
+}

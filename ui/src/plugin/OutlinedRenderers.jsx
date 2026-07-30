@@ -35,7 +35,7 @@ const useStyles = makeStyles(
       marginBottom: theme.spacing(2),
     },
   }),
-  { name: 'NDOutlinedRenderers' },
+  { name: 'HarmionOutlinedRenderers' },
 )
 
 /**

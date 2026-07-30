@@ -6,7 +6,7 @@ import (
 	"slices"
 	"time"
 
-	"github.com/navidrome/navidrome/consts"
+	"github.com/zwpaper/harmion/consts"
 )
 
 type Artist struct {

@@ -16,7 +16,7 @@ const useStyle = makeStyles(
     },
   }),
   {
-    name: 'NDQualityInfo',
+    name: 'HarmionQualityInfo',
   },
 )
 

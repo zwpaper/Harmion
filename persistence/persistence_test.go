@@ -3,10 +3,10 @@ package persistence
 import (
 	"context"
 
-	"github.com/navidrome/navidrome/db"
-	"github.com/navidrome/navidrome/model"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
+	"github.com/zwpaper/harmion/db"
+	"github.com/zwpaper/harmion/model"
 )
 
 var _ = Describe("SQLStore", func() {

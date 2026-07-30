@@ -11,8 +11,8 @@ import (
 	"time"
 
 	"github.com/Masterminds/squirrel"
-	"github.com/navidrome/navidrome/model"
-	"github.com/navidrome/navidrome/model/criteria"
+	"github.com/zwpaper/harmion/model"
+	"github.com/zwpaper/harmion/model/criteria"
 )
 
 type smartPlaylistJoinType int

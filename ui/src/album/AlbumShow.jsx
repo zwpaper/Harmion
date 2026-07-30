@@ -19,7 +19,7 @@ const useStyles = makeStyles(
     },
   }),
   {
-    name: 'NDAlbumShow',
+    name: 'HarmionAlbumShow',
   },
 )
 

@@ -4,9 +4,9 @@ import (
 	"context"
 	"net/http"
 
-	"github.com/navidrome/navidrome/core/sonic"
-	"github.com/navidrome/navidrome/server/subsonic/responses"
-	"github.com/navidrome/navidrome/utils/req"
+	"github.com/zwpaper/harmion/core/sonic"
+	"github.com/zwpaper/harmion/server/subsonic/responses"
+	"github.com/zwpaper/harmion/utils/req"
 )
 
 func (api *Router) GetSonicSimilarTracks(w http.ResponseWriter, r *http.Request) (*responses.Subsonic, error) {

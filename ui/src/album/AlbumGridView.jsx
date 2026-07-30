@@ -92,7 +92,7 @@ const useStyles = makeStyles(
     albumContainer: {},
     albumPlayButton: { color: 'white' },
   }),
-  { name: 'NDAlbumGridView' },
+  { name: 'HarmionAlbumGridView' },
 )
 
 const useCoverStyles = makeStyles({

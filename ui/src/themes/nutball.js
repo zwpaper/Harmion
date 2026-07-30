@@ -384,7 +384,7 @@ export default {
         fontWeight: 'bold',
       },
     },
-    NDAlbumShow: {
+    HarmionAlbumShow: {
       albumActions: {
         padding: '0',
         alignItems: 'center',
@@ -434,7 +434,7 @@ export default {
         },
       },
     },
-    NDAlbumGridView: {
+    HarmionAlbumGridView: {
       root: {
         '&:has(.MuiGridList-root:empty)': {
           display: 'none',
@@ -534,7 +534,7 @@ export default {
         },
       },
     },
-    NDAlbumDetails: {
+    HarmionAlbumDetails: {
       cover: {
         borderRadius: '5px',
       },
@@ -558,23 +558,23 @@ export default {
         },
       },
     },
-    NDPlaylistDetails: {
+    HarmionPlaylistDetails: {
       cover: {
         borderRadius: '5px',
       },
     },
-    NDDesktopArtistDetails: {
+    HarmionDesktopArtistDetails: {
       cover: {
         borderRadius: '0px',
       },
     },
-    NDMobileArtistDetails: {
+    HarmionMobileArtistDetails: {
       bgContainer: {
         background:
           'linear-gradient(to bottom, rgb(255 255 255 / 51%), rgb(250 250 250))!important',
       },
     },
-    NDArtistShow: {
+    HarmionArtistShow: {
       actionsContainer: {
         '& button': {
           padding: '4px 5px',
@@ -583,12 +583,12 @@ export default {
         },
       },
     },
-    NDAudioPlayer: {
+    HarmionAudioPlayer: {
       audioTitle: {
         color: 'black',
       },
     },
-    NDLogin: {
+    HarmionLogin: {
       main: {
         background: 'white',
         '& .MuiFormLabel-root': {

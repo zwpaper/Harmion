@@ -7,7 +7,7 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/navidrome/navidrome/model/id"
+	"github.com/zwpaper/harmion/model/id"
 )
 
 var cleanFileNameRe = regexp.MustCompile(`[^a-z0-9_-]`)

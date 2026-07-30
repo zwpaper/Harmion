@@ -9,8 +9,8 @@ import (
 
 	"github.com/Masterminds/squirrel"
 	ppl "github.com/google/go-pipeline/pkg/pipeline"
-	"github.com/navidrome/navidrome/log"
-	"github.com/navidrome/navidrome/model"
+	"github.com/zwpaper/harmion/log"
+	"github.com/zwpaper/harmion/model"
 )
 
 // phaseRefreshAlbums is responsible for refreshing albums that have been

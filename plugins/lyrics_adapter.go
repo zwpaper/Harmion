@@ -3,15 +3,15 @@ package plugins
 import (
 	"context"
 
-	"github.com/navidrome/navidrome/log"
-	"github.com/navidrome/navidrome/model"
-	"github.com/navidrome/navidrome/plugins/capabilities"
+	"github.com/zwpaper/harmion/log"
+	"github.com/zwpaper/harmion/model"
+	"github.com/zwpaper/harmion/plugins/capabilities"
 )
 
 const CapabilityLyrics Capability = "Lyrics"
 
 const (
-	FuncLyricsGetLyrics = "nd_lyrics_get_lyrics"
+	FuncLyricsGetLyrics = "harmion_lyrics_get_lyrics"
 )
 
 // maxConcurrentLyricsCalls caps in-flight lyrics calls per plugin: clients prefetch

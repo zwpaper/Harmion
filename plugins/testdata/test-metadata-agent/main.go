@@ -1,4 +1,4 @@
-// Test plugin for Navidrome plugin system integration tests.
+// Test plugin for Harmion plugin system integration tests.
 // Build with: tinygo build -o ../test-metadata-agent.wasm -target wasip1 -buildmode=c-shared .
 package main
 
@@ -6,9 +6,9 @@ import (
 	"errors"
 	"strconv"
 
-	"github.com/navidrome/navidrome/plugins/pdk/go/metadata"
-	"github.com/navidrome/navidrome/plugins/pdk/go/pdk"
-	"github.com/navidrome/navidrome/plugins/pdk/go/types"
+	"github.com/zwpaper/harmion/plugins/pdk/go/metadata"
+	"github.com/zwpaper/harmion/plugins/pdk/go/pdk"
+	"github.com/zwpaper/harmion/plugins/pdk/go/types"
 )
 
 func init() {

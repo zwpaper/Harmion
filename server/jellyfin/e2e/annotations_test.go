@@ -3,9 +3,9 @@ package e2e
 import (
 	"net/http"
 
-	"github.com/navidrome/navidrome/server/jellyfin/dto"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
+	"github.com/zwpaper/harmion/server/jellyfin/dto"
 )
 
 var _ = Describe("Annotations", func() {
@@ -134,7 +134,7 @@ var _ = Describe("Annotations", func() {
 			id := albumID("Help!")
 			var data dto.UserItemDataDto
 			parseInto(post("/Users/admin-1/Items/"+enc(id)+"/Rating?Rating=100", ""), &data)
-			// 100 clamps to 10 (Jellyfin) -> 5 (Navidrome) -> 10 back out.
+			// 100 clamps to 10 (Jellyfin) -> 5 (Harmion) -> 10 back out.
 			Expect(data.Rating).ToNot(BeNil())
 			Expect(*data.Rating).To(Equal(float64(10)))
 		})

@@ -1,10 +1,10 @@
 package e2e
 
 import (
-	"github.com/navidrome/navidrome/tests"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 	"github.com/sirupsen/logrus"
+	"github.com/zwpaper/harmion/tests"
 )
 
 var _ = Describe("Smart Playlists", func() {

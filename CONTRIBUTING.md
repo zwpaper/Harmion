@@ -1,8 +1,8 @@
 # Harmion Contribution Guide
 
 Harmion is a streaming service that lets you enjoy your music collection from anywhere. It is a
-[GPL-3.0-licensed fork of Navidrome](README.md#fork-and-license-notice). Contributions that improve Harmion are
-welcome. Please follow these guidelines when contributing.
+[fork of Navidrome](README.md#fork-notice). Contributions that improve Harmion are welcome. Please follow these
+guidelines when contributing.
 
 - [Asking Support Questions](#asking-support-questions)
 - [Code of Conduct](#code-of-conduct)
@@ -11,7 +11,7 @@ welcome. Please follow these guidelines when contributing.
 
 
 ## Asking Support Questions
-Use the [Harmion issue tracker](https://github.com/zwpaper/navidrome/issues) for confirmed bugs and feature proposals.
+Use the [Harmion issue tracker](https://github.com/zwpaper/harmion/issues) for confirmed bugs and feature proposals.
 For questions about inherited behavior, the
 [Navidrome discussion forum](https://github.com/navidrome/navidrome/discussions) may also be useful.
 
@@ -20,11 +20,11 @@ Please read the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## Issues
 Found any issue or bug in our codebase? Have a great idea you want to propose or discuss with 
-the developers? You can help by submitting an [issue](https://github.com/zwpaper/navidrome/issues/new/choose)
+the developers? You can help by submitting an [issue](https://github.com/zwpaper/harmion/issues/new/choose)
 to the GitHub repository. 
 
 **Before opening a new issue, please check if the issue has not been already made by searching 
-the [issues](https://github.com/zwpaper/navidrome/issues).**
+the [issues](https://github.com/zwpaper/harmion/issues).**
 
 ## Pull requests
 Before submitting a pull request, ensure that you go through the following:
@@ -33,7 +33,7 @@ Before submitting a pull request, ensure that you go through the following:
 - Setup the [development environment](https://www.navidrome.org/docs/developers/dev-environment/)
 - Create a new branch on your forked repo and make the changes in it. Naming conventions for branch are: `<Issue Title>/<Issue Number>`. Example:
 ```
-    git checkout -b adding-docs/834 master
+    git checkout -b adding-docs/834 main
 ```
 - The commits should follow a [specific convention](#commit-conventions)
 - Ensure that a DCO sign-off for commits is provided via `--signoff` option of git commit

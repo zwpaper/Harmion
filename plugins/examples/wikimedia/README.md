@@ -26,7 +26,7 @@ xtp plugin init \
 
 ```bash
 tinygo build -target wasip1 -buildmode=c-shared -o plugin.wasm .
-zip -j wikimedia.ndp manifest.json plugin.wasm
+zip -j wikimedia.hmp manifest.json plugin.wasm
 ```
 
 ### Using the Makefile
@@ -34,30 +34,30 @@ zip -j wikimedia.ndp manifest.json plugin.wasm
 From the `plugins/examples` directory:
 
 ```bash
-make wikimedia.ndp
+make wikimedia.hmp
 ```
 
 ### Using XTP CLI
 
 ```bash
 xtp plugin build
-zip -j wikimedia.ndp manifest.json dist/plugin.wasm
+zip -j wikimedia.hmp manifest.json dist/plugin.wasm
 ```
 
 ## Installation
 
-Copy the `.ndp` file to your Harmion plugins folder:
+Copy the `.hmp` file to your Harmion plugins folder:
 
 ```bash
-cp wikimedia.ndp /path/to/navidrome/plugins/
+cp wikimedia.hmp /path/to/harmion/plugins/
 ```
 
-Then enable plugins in your `navidrome.toml`:
+Then enable plugins in your `harmion.toml`:
 
 ```toml
 [Plugins]
 Enabled = true
-Folder = "/path/to/navidrome/plugins"
+Folder = "/path/to/harmion/plugins"
 ```
 
 Add the plugin to your agents list:
@@ -79,10 +79,10 @@ Extract the wasm file from the package and test:
 
 ```bash
 # Extract wasm from package
-unzip -p wikimedia.ndp plugin.wasm > wikimedia.wasm
+unzip -p wikimedia.hmp plugin.wasm > wikimedia.wasm
 
 # Test artist URL lookup with MBID (The Beatles)
-extism call wikimedia.wasm nd_get_artist_url --wasi \
+extism call wikimedia.wasm harmion_get_artist_url --wasi \
   --input '{"id":"1","name":"The Beatles","mbid":"b10bbbfc-cf9e-42e0-be17-e2c3e1d2600d"}' \
   --allow-host "query.wikidata.org"
 ```
@@ -95,7 +95,7 @@ Expected output:
 ### Test artist biography
 
 ```bash
-extism call wikimedia.wasm nd_get_artist_biography --wasi \
+extism call wikimedia.wasm harmion_get_artist_biography --wasi \
   --input '{"id":"1","name":"The Beatles","mbid":"b10bbbfc-cf9e-42e0-be17-e2c3e1d2600d"}' \
   --allow-host "query.wikidata.org" \
   --allow-host "en.wikipedia.org"
@@ -104,7 +104,7 @@ extism call wikimedia.wasm nd_get_artist_biography --wasi \
 ### Test artist images
 
 ```bash
-extism call wikimedia.wasm nd_get_artist_images --wasi \
+extism call wikimedia.wasm harmion_get_artist_images --wasi \
   --input '{"id":"1","name":"The Beatles","mbid":"b10bbbfc-cf9e-42e0-be17-e2c3e1d2600d"}' \
   --allow-host "query.wikidata.org"
 ```
@@ -138,7 +138,7 @@ wikimedia/
 
 | Function                  | Description                                   |
 |---------------------------|-----------------------------------------------|
-| `nd_manifest`             | Returns plugin manifest with HTTP permissions |
-| `nd_get_artist_url`       | Returns Wikipedia URL for an artist           |
-| `nd_get_artist_biography` | Returns artist biography from Wikipedia       |
-| `nd_get_artist_images`    | Returns artist image URLs from Wikidata       |
+| `harmion_manifest`             | Returns plugin manifest with HTTP permissions |
+| `harmion_get_artist_url`       | Returns Wikipedia URL for an artist           |
+| `harmion_get_artist_biography` | Returns artist biography from Wikipedia       |
+| `harmion_get_artist_images`    | Returns artist image URLs from Wikidata       |

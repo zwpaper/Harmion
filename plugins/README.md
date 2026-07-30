@@ -70,19 +70,19 @@ Create `manifest.json`:
 }
 ```
 
-### 2. Build with TinyGo and package as .ndp
+### 2. Build with TinyGo and package as .hmp
 
 ```bash
 # Compile to WebAssembly
 tinygo build -o plugin.wasm -target wasip1 -buildmode=c-shared .
 
-# Package as .ndp (zip archive)
-zip -j my-plugin.ndp manifest.json plugin.wasm
+# Package as .hmp (zip archive)
+zip -j my-plugin.hmp manifest.json plugin.wasm
 ```
 
 ### 3. Install
 
-Copy `my-plugin.ndp` to your Harmion plugins folder and enable plugins in your config:
+Copy `my-plugin.hmp` to your Harmion plugins folder and enable plugins in your config:
 
 ```toml
 [Plugins]
@@ -96,16 +96,16 @@ Folder = "/path/to/plugins"
 
 ### What is a Plugin?
 
-A Harmion plugin is an `.ndp` package file (zip archive) containing:
+A Harmion plugin is an `.hmp` package file (zip archive) containing:
 
 1. **`manifest.json`** – Plugin metadata (name, author, version, permissions)
 2. **`plugin.wasm`** – Compiled WebAssembly module with capability functions
 
 ### Plugin Naming
 
-Plugins are identified by their **filename** (without `.ndp` extension), not the manifest `name` field:
+Plugins are identified by their **filename** (without `.hmp` extension), not the manifest `name` field:
 
-- `my-plugin.ndp` → plugin ID is `my-plugin`
+- `my-plugin.hmp` → plugin ID is `my-plugin`
 - The manifest `name` is the display name shown in the UI
 
 This allows users to have multiple instances of the same plugin with different configs by renaming the files.
@@ -172,17 +172,17 @@ Provides artist and album metadata. All methods are **optional** — implement o
 
 | Function                          | Input                      | Output                           | Description              |
 |-----------------------------------|----------------------------|----------------------------------|--------------------------|
-| `nd_get_artist_mbid`              | `{id, name}`               | `{mbid}`                         | Get MusicBrainz ID       |
-| `nd_get_artist_url`               | `{id, name, mbid?}`        | `{url}`                          | Get artist URL           |
-| `nd_get_artist_biography`         | `{id, name, mbid?}`        | `{biography}`                    | Get artist biography     |
-| `nd_get_similar_artists`          | `{id, name, mbid?, limit}` | `{artists: [{name, mbid?}]}`     | Get similar artists      |
-| `nd_get_artist_images`            | `{id, name, mbid?}`        | `{images: [{url, size}]}`        | Get artist images        |
-| `nd_get_artist_top_songs`         | `{id, name, mbid?, count}` | `{songs: [{name, mbid?}]}`       | Get top songs            |
-| `nd_get_album_info`               | `{name, artist, mbid?}`    | `{name, mbid, description, url}` | Get album info           |
-| `nd_get_album_images`             | `{name, artist, mbid?}`    | `{images: [{url, size}]}`        | Get album images         |
-| `nd_get_similar_songs_by_track`   | `{id, name, artist, ...}`  | `{songs: [{name, artist}]}`      | Similar songs by track   |
-| `nd_get_similar_songs_by_album`   | `{id, name, artist, ...}`  | `{songs: [{name, artist}]}`      | Similar songs by album   |
-| `nd_get_similar_songs_by_artist`  | `{id, name, mbid?, count}` | `{songs: [{name, artist}]}`      | Similar songs by artist  |
+| `harmion_get_artist_mbid`              | `{id, name}`               | `{mbid}`                         | Get MusicBrainz ID       |
+| `harmion_get_artist_url`               | `{id, name, mbid?}`        | `{url}`                          | Get artist URL           |
+| `harmion_get_artist_biography`         | `{id, name, mbid?}`        | `{biography}`                    | Get artist biography     |
+| `harmion_get_similar_artists`          | `{id, name, mbid?, limit}` | `{artists: [{name, mbid?}]}`     | Get similar artists      |
+| `harmion_get_artist_images`            | `{id, name, mbid?}`        | `{images: [{url, size}]}`        | Get artist images        |
+| `harmion_get_artist_top_songs`         | `{id, name, mbid?, count}` | `{songs: [{name, mbid?}]}`       | Get top songs            |
+| `harmion_get_album_info`               | `{name, artist, mbid?}`    | `{name, mbid, description, url}` | Get album info           |
+| `harmion_get_album_images`             | `{name, artist, mbid?}`    | `{images: [{url, size}]}`        | Get album images         |
+| `harmion_get_similar_songs_by_track`   | `{id, name, artist, ...}`  | `{songs: [{name, artist}]}`      | Similar songs by track   |
+| `harmion_get_similar_songs_by_album`   | `{id, name, artist, ...}`  | `{songs: [{name, artist}]}`      | Similar songs by album   |
+| `harmion_get_similar_songs_by_artist`  | `{id, name, mbid?, count}` | `{songs: [{name, artist}]}`      | Similar songs by artist  |
 
 To use the plugin as a metadata agent, add it to your config:
 
@@ -195,7 +195,7 @@ Agents = "lastfm,spotify,my-plugin"
 ```go
 package main
 
-import "github.com/navidrome/navidrome/plugins/pdk/go/metadata"
+import "github.com/zwpaper/harmion/plugins/pdk/go/metadata"
 
 type myPlugin struct{}
 
@@ -210,8 +210,8 @@ func main() {}
 **Example (raw wasmexport):**
 
 ```go
-//go:wasmexport nd_get_artist_biography
-func ndGetArtistBiography() int32 {
+//go:wasmexport harmion_get_artist_biography
+func harmionGetArtistBiography() int32 {
     var input ArtistInput
     if err := pdk.InputJSON(&input); err != nil {
         pdk.SetError(err)
@@ -228,9 +228,9 @@ Integrates with external scrobbling services. All three methods are **required**
 
 | Function                     | Input                 | Output | Description                 |
 |------------------------------|-----------------------|--------|-----------------------------|
-| `nd_scrobbler_is_authorized` | `{username}`          | `bool` | Check if user is authorized |
-| `nd_scrobbler_now_playing`   | See below             | (none) | Send now playing            |
-| `nd_scrobbler_scrobble`      | See below             | (none) | Submit a scrobble           |
+| `harmion_scrobbler_is_authorized` | `{username}`          | `bool` | Check if user is authorized |
+| `harmion_scrobbler_now_playing`   | See below             | (none) | Send now playing            |
+| `harmion_scrobbler_scrobble`      | See below             | (none) | Submit a scrobble           |
 
 > **Important:** Scrobbler plugins require the `users` permission in their manifest. Scrobble events are only sent for users assigned to the plugin through Harmion's configuration.
 
@@ -277,7 +277,7 @@ On success, return `0`. On failure, use `pdk.SetError()` with one of these error
 - `scrobbler(unrecoverable)` – Permanent failure, scrobble discarded
 
 ```go
-import "github.com/navidrome/navidrome/plugins/pdk/go/scrobbler"
+import "github.com/zwpaper/harmion/plugins/pdk/go/scrobbler"
 
 return scrobbler.ScrobblerErrorNotAuthorized
 return scrobbler.ScrobblerErrorRetryLater
@@ -290,7 +290,7 @@ Provides lyrics for tracks. The single method is **required**.
 
 | Function                | Input                         | Output                             | Description     |
 |-------------------------|-------------------------------|------------------------------------|-----------------|
-| `nd_lyrics_get_lyrics`  | `{artistName, title, ...}`    | `{lyrics: [{lang, text}]}`         | Get lyrics      |
+| `harmion_lyrics_get_lyrics`  | `{artistName, title, ...}`    | `{lyrics: [{lang, text}]}`         | Get lyrics      |
 
 Each returned lyric entry has a `lang` (language code) and `text` field. Multiple entries can be returned for different languages.
 
@@ -300,8 +300,8 @@ Audio-similarity discovery based on acoustic features (e.g., embeddings). Both m
 
 | Function                        | Input                            | Output                                     | Description                           |
 |---------------------------------|----------------------------------|--------------------------------------------|---------------------------------------|
-| `nd_get_sonic_similar_tracks`   | `{song, count}`                  | `{matches: [{song, similarity}]}`          | Find acoustically similar tracks      |
-| `nd_find_sonic_path`            | `{startSong, endSong, count}`    | `{matches: [{song, similarity}]}`          | Find a path between two songs         |
+| `harmion_get_sonic_similar_tracks`   | `{song, count}`                  | `{matches: [{song, similarity}]}`          | Find acoustically similar tracks      |
+| `harmion_find_sonic_path`            | `{startSong, endSong, count}`    | `{matches: [{song, similarity}]}`          | Find a path between two songs         |
 
 Each match contains a `song` reference and a `similarity` score (float64, 0.0–1.0).
 
@@ -311,7 +311,7 @@ Processes tasks from a queue. The method is **optional** — export it if your p
 
 | Function            | Input                                       | Output  | Description          |
 |---------------------|---------------------------------------------|---------|----------------------|
-| `nd_task_execute`   | `{queueName, taskID, payload, attempt}`     | `string`| Execute a queued task|
+| `harmion_task_execute`   | `{queueName, taskID, payload, attempt}`     | `string`| Execute a queued task|
 
 The `payload` is raw bytes (the same bytes passed to `TaskEnqueue`). The `attempt` counter starts at 1 and increments on retries. Return a string result on success.
 
@@ -321,7 +321,7 @@ Optional initialization callback. Called once after the plugin fully loads.
 
 | Function     | Input | Output     | Description                    |
 |--------------|-------|------------|--------------------------------|
-| `nd_on_init` | `{}`  | `{error?}` | Called once after plugin loads |
+| `harmion_on_init` | `{}`  | `{error?}` | Called once after plugin loads |
 
 Useful for initializing connections, scheduling recurring tasks, etc. Errors are logged but don't prevent the plugin from loading.
 
@@ -331,7 +331,7 @@ Receives scheduled task events. **Required** if your plugin uses the [Scheduler]
 
 | Function                  | Input                                        | Output | Description                 |
 |---------------------------|----------------------------------------------|--------|-----------------------------|
-| `nd_scheduler_callback`   | `{scheduleId, payload, isRecurring}`         | (none) | Handle scheduled task event |
+| `harmion_scheduler_callback`   | `{scheduleId, payload, isRecurring}`         | (none) | Handle scheduled task event |
 
 ### WebSocketCallback
 
@@ -339,10 +339,10 @@ Receives WebSocket events. Export any subset of these to handle events from the 
 
 | Function                         | Input                           | Description                      |
 |----------------------------------|---------------------------------|----------------------------------|
-| `nd_websocket_on_text_message`   | `{connectionId, message}`       | Text message received            |
-| `nd_websocket_on_binary_message` | `{connectionId, data}`          | Binary message received (base64) |
-| `nd_websocket_on_error`          | `{connectionId, error}`         | Connection error                 |
-| `nd_websocket_on_close`          | `{connectionId, code, reason}`  | Connection closed                |
+| `harmion_websocket_on_text_message`   | `{connectionId, message}`       | Text message received            |
+| `harmion_websocket_on_binary_message` | `{connectionId, data}`          | Binary message received (base64) |
+| `harmion_websocket_on_error`          | `{connectionId, error}`         | Connection error                 |
+| `harmion_websocket_on_close`          | `{connectionId, code, reason}`  | Connection closed                |
 
 ---
 
@@ -355,14 +355,14 @@ Host services let your plugin call back into Harmion for advanced functionality.
 All host service examples below use the generated Go SDK. Add this to your `go.mod`:
 
 ```
-require github.com/navidrome/navidrome/plugins/pdk/go v0.0.0
-replace github.com/navidrome/navidrome/plugins/pdk/go => ../../pdk/go
+require github.com/zwpaper/harmion/plugins/pdk/go v0.0.0
+replace github.com/zwpaper/harmion/plugins/pdk/go => ../../pdk/go
 ```
 
 Then import:
 
 ```go
-import "github.com/navidrome/navidrome/plugins/pdk/go/host"
+import "github.com/zwpaper/harmion/plugins/pdk/go/host"
 ```
 
 ### HTTP
@@ -403,7 +403,7 @@ if resp.StatusCode == 200 {
 
 ### Scheduler
 
-Schedule one-time or recurring tasks. Your plugin must export the [`nd_scheduler_callback`](#schedulercallback) function to receive events.
+Schedule one-time or recurring tasks. Your plugin must export the [`harmion_scheduler_callback`](#schedulercallback) function to receive events.
 
 **Manifest permission:**
 
@@ -550,7 +550,7 @@ fmt.Printf("Using %d bytes\n", usage)
 
 ### Task
 
-Background task queue with retry support. Plugins enqueue tasks and process them by exporting the [`nd_task_execute`](#taskworker) capability function.
+Background task queue with retry support. Plugins enqueue tasks and process them by exporting the [`harmion_task_execute`](#taskworker) capability function.
 
 **Manifest permission:**
 
@@ -855,7 +855,7 @@ admins, err := host.UsersGetAdmins()
 
 ### Server Configuration
 
-Enable plugins in `navidrome.toml`:
+Enable plugins in `harmion.toml`:
 
 ```toml
 [Plugins]
@@ -903,8 +903,8 @@ Plugins can be written in any language that Extism supports. We recommend:
 # Build WebAssembly module
 tinygo build -o plugin.wasm -target wasip1 -buildmode=c-shared .
 
-# Package as .ndp
-zip -j my-plugin.ndp manifest.json plugin.wasm
+# Package as .hmp
+zip -j my-plugin.hmp manifest.json plugin.wasm
 ```
 
 #### Using Go PDK Packages
@@ -914,7 +914,7 @@ Harmion provides type-safe Go packages for each capability and host service in `
 ```go
 package main
 
-import "github.com/navidrome/navidrome/plugins/pdk/go/metadata"
+import "github.com/zwpaper/harmion/plugins/pdk/go/metadata"
 
 type myPlugin struct{}
 
@@ -929,8 +929,8 @@ func main() {}
 Add to your `go.mod`:
 
 ```
-require github.com/navidrome/navidrome v0.0.0
-replace github.com/navidrome/navidrome => ../../..
+require github.com/zwpaper/harmion v0.0.0
+replace github.com/zwpaper/harmion => ../../..
 ```
 
 **Available capability packages:**
@@ -955,8 +955,8 @@ See the example plugins in [examples/](examples/) for complete usage patterns.
 # Build WebAssembly module
 cargo build --release --target wasm32-wasip1
 
-# Package as .ndp
-zip -j my-plugin.ndp manifest.json target/wasm32-wasip1/release/plugin.wasm
+# Package as .hmp
+zip -j my-plugin.hmp manifest.json target/wasm32-wasip1/release/plugin.wasm
 ```
 
 #### Using Rust PDK
@@ -964,7 +964,7 @@ zip -j my-plugin.ndp manifest.json target/wasm32-wasip1/release/plugin.wasm
 ```toml
 # Cargo.toml
 [dependencies]
-nd-pdk = { path = "../../pdk/rust/nd-pdk" }
+harmion-pdk = { path = "../../pdk/rust/harmion-pdk" }
 extism-pdk = "1.2"
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
@@ -973,8 +973,8 @@ serde_json = "1.0"
 **Implementing capabilities with traits and macros:**
 
 ```rust
-use nd_pdk::scrobbler::{Scrobbler, IsAuthorizedRequest, Error};
-use nd_pdk::register_scrobbler;
+use harmion_pdk::scrobbler::{Scrobbler, IsAuthorizedRequest, Error};
+use harmion_pdk::register_scrobbler;
 
 #[derive(Default)]
 struct MyPlugin;
@@ -993,7 +993,7 @@ register_scrobbler!(MyPlugin);  // Generates all WASM exports
 **Using host services:**
 
 ```rust
-use nd_pdk::host::{cache, scheduler, library};
+use harmion_pdk::host::{cache, scheduler, library};
 
 cache::set_string("my_key", "my_value", 3600)?;
 scheduler::schedule_recurring("@every 5m", "payload", "task_id")?;
@@ -1008,8 +1008,8 @@ See [pdk/rust/README.md](pdk/rust/README.md) for detailed documentation.
 # Build WebAssembly module (requires extism-py installed)
 extism-py plugin.wasm -o plugin.wasm *.py
 
-# Package as .ndp
-zip -j my-plugin.ndp manifest.json plugin.wasm
+# Package as .hmp
+zip -j my-plugin.hmp manifest.json plugin.wasm
 ```
 
 ### Using XTP CLI (Scaffolding)
@@ -1028,7 +1028,7 @@ xtp plugin init \
 
 # Build and package
 cd my-agent && xtp plugin build
-zip -j my-agent.ndp manifest.json dist/plugin.wasm
+zip -j my-agent.hmp manifest.json dist/plugin.wasm
 ```
 
 See [capabilities/README.md](capabilities/README.md) for available schemas and scaffolding examples.
@@ -1071,7 +1071,7 @@ Plugins run in a secure WebAssembly sandbox provided by [Extism](https://extism.
 
 ### Auto-Reload
 
-With `AutoReload = true`, Harmion watches the plugins folder and automatically detects when `.ndp` files are added, modified, or removed. When a plugin file changes, the plugin is disabled and its metadata is re-read from the archive.
+With `AutoReload = true`, Harmion watches the plugins folder and automatically detects when `.hmp` files are added, modified, or removed. When a plugin file changes, the plugin is disabled and its metadata is re-read from the archive.
 
 If `AutoReload` is disabled, Harmion needs to be restarted to pick up plugin changes.
 

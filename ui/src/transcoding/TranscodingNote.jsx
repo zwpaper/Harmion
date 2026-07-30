@@ -23,7 +23,7 @@ export const TranscodingNote = ({ message }) => {
           </Box>{' '}
           <Interpolate message={translate(message)} field={'config'}>
             <Box fontFamily="Monospace" component={'span'}>
-              ND_ENABLETRANSCODINGCONFIG=true
+              HARMION_ENABLETRANSCODINGCONFIG=true
             </Box>
           </Interpolate>
         </Typography>

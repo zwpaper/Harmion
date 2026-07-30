@@ -3,8 +3,8 @@ package model
 import (
 	"path/filepath"
 
-	"github.com/navidrome/navidrome/conf"
-	"github.com/navidrome/navidrome/consts"
+	"github.com/zwpaper/harmion/conf"
+	"github.com/zwpaper/harmion/consts"
 )
 
 // UploadedImagePath returns the absolute filesystem path for a manually uploaded

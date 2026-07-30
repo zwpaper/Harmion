@@ -5,8 +5,8 @@ import config from '../config'
 import { jwtDecode } from 'jwt-decode'
 import { removeHomeCache } from '../utils/removeHomeCache'
 
-const customAuthorizationHeader = 'X-ND-Authorization'
-export const clientUniqueIdHeader = 'X-ND-Client-Unique-Id'
+const customAuthorizationHeader = 'X-Harmion-Authorization'
+export const clientUniqueIdHeader = 'X-Harmion-Client-Unique-Id'
 export const clientUniqueId = uuidv4()
 const oidcAuthenticatedKey = 'oidc-authenticated'
 let oidcRefreshPromise

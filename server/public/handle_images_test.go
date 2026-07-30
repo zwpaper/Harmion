@@ -2,9 +2,9 @@ package public
 
 import (
 	"github.com/go-chi/jwtauth/v5"
-	"github.com/navidrome/navidrome/core/auth"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
+	"github.com/zwpaper/harmion/core/auth"
 )
 
 var _ = Describe("decodeArtworkID", func() {

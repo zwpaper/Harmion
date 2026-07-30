@@ -4,7 +4,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/navidrome/navidrome/model"
+	"github.com/zwpaper/harmion/model"
 )
 
 type MockedScrobbleBufferRepo struct {

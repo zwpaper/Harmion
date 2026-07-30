@@ -1,39 +1,24 @@
-<a href="https://github.com/zwpaper/navidrome"><img src="resources/logo-192x192.png" alt="Harmion logo" title="Harmion" align="right" height="60px" /></a>
+<a href="https://github.com/zwpaper/harmion"><img src="resources/logo-192x192.png" alt="Harmion logo" title="Harmion" align="right" height="60px" /></a>
 
 # Harmion
 
-[![License: GPL v3](https://img.shields.io/badge/License-GPL_v3-blue.svg?style=flat-square)](LICENSE)
 [![Contributor Covenant](https://img.shields.io/badge/Contributor%20Covenant-v2.0-ff69b4.svg?style=flat-square)](CODE_OF_CONDUCT.md)
 
 Harmion is an open-source, web-based music collection server and streamer. It gives you the freedom to listen
 to your music collection from a browser or a compatible mobile client.
 
-## Fork and license notice
-
-Harmion is a modified fork of [Navidrome](https://github.com/navidrome/navidrome) and continues development from that
-project's source code. Harmion is an independent project and is not an official Navidrome release.
-
-The original Navidrome code is licensed under the [GNU General Public License version 3](LICENSE), and Harmion's
-modified source is distributed under the same license. This README marks the distribution as modified, and the
-repository's Git history records the changes and their dates. When conveying modified or binary copies, the GPL-3.0
-terms apply, including the requirements concerning license notices and Corresponding Source. This notice does not
-replace the license terms; see the bundled [LICENSE](LICENSE) and the
-[upstream Navidrome repository](https://github.com/navidrome/navidrome) for the original project.
-
-For compatibility with existing installations, some technical identifiers still use the legacy `navidrome` name,
-including the executable, `navidrome.toml`, database paths, and `ND_` environment variables.
-
 **Development note:** The `main` branch may be unstable during development. Use the
-[Harmion releases](https://github.com/zwpaper/navidrome/releases) when you need a stable build.
+[Harmion releases](https://github.com/zwpaper/harmion/releases) when you need a stable build.
 
 Feedback and contributions are welcome in the
-[Harmion issue tracker](https://github.com/zwpaper/navidrome/issues).
+[Harmion issue tracker](https://github.com/zwpaper/harmion/issues).
 
 ## Installation
 
-Harmion currently retains Navidrome's command, configuration-file, and environment-variable interfaces. The
-[upstream installation documentation](https://www.navidrome.org/docs/installation/) therefore remains a useful
-reference, but Harmion-specific releases and behavior may differ.
+Use the `harmion` executable, `harmion.toml` configuration file, and `HARMION_` environment-variable prefix.
+The [upstream installation documentation](https://www.navidrome.org/docs/installation/) remains useful for general
+deployment concepts, but its product names, commands, paths, images, and environment variables must be adapted for
+Harmion.
 
 ## Features
  
@@ -54,7 +39,7 @@ reference, but Harmion-specific releases and behavior may differ.
 
 ## Translations
 
-Harmion includes the translations inherited from Navidrome. See the
+Harmion includes translations inherited from Navidrome. See the
 [upstream translation documentation](https://www.navidrome.org/docs/developers/translations/) for details about the
 shared translation format and workflow.
 
@@ -85,3 +70,11 @@ These screenshots come from the upstream Navidrome project and may differ from t
     <img height="550" src="https://raw.githubusercontent.com/navidrome/navidrome/master/.github/screenshots/ss-mobile-album-view.png">
     <img width="550" src="https://raw.githubusercontent.com/navidrome/navidrome/master/.github/screenshots/ss-desktop-player.png">
 </p>
+
+## Fork notice
+
+Harmion is a modified fork of [Navidrome](https://github.com/navidrome/navidrome) and continues development from that
+project's source code. Harmion is an independent project and is not an official Navidrome release.
+
+This README marks Harmion as a modified distribution, and the repository's Git history records the changes and their
+dates. The applicable license terms are included in [LICENSE](LICENSE).

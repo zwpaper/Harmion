@@ -5,9 +5,9 @@ import (
 	"net/http/httptest"
 
 	"github.com/go-chi/chi/v5"
-	"github.com/navidrome/navidrome/tests"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
+	"github.com/zwpaper/harmion/tests"
 )
 
 // Real Jellyfin servers route path segments case-insensitively, but chi's default matching is

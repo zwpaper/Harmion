@@ -9,24 +9,24 @@ import (
 	"time"
 
 	"github.com/go-chi/chi/v5/middleware"
-	"github.com/navidrome/navidrome/conf"
-	"github.com/navidrome/navidrome/consts"
-	"github.com/navidrome/navidrome/db"
-	"github.com/navidrome/navidrome/log"
-	"github.com/navidrome/navidrome/model"
-	"github.com/navidrome/navidrome/resources"
-	"github.com/navidrome/navidrome/scanner"
-	"github.com/navidrome/navidrome/scheduler"
-	"github.com/navidrome/navidrome/server/backgrounds"
 	"github.com/spf13/cobra"
 	"github.com/spf13/viper"
+	"github.com/zwpaper/harmion/conf"
+	"github.com/zwpaper/harmion/consts"
+	"github.com/zwpaper/harmion/db"
+	"github.com/zwpaper/harmion/log"
+	"github.com/zwpaper/harmion/model"
+	"github.com/zwpaper/harmion/resources"
+	"github.com/zwpaper/harmion/scanner"
+	"github.com/zwpaper/harmion/scheduler"
+	"github.com/zwpaper/harmion/server/backgrounds"
 	"golang.org/x/sync/errgroup"
 
 	// Import adapters to register them
-	_ "github.com/navidrome/navidrome/adapters/deezer"
-	_ "github.com/navidrome/navidrome/adapters/gotaglib"
-	_ "github.com/navidrome/navidrome/adapters/lastfm"
-	_ "github.com/navidrome/navidrome/adapters/listenbrainz"
+	_ "github.com/zwpaper/harmion/adapters/deezer"
+	_ "github.com/zwpaper/harmion/adapters/gotaglib"
+	_ "github.com/zwpaper/harmion/adapters/lastfm"
+	_ "github.com/zwpaper/harmion/adapters/listenbrainz"
 )
 
 var (
@@ -34,15 +34,15 @@ var (
 	noBanner bool
 
 	rootCmd = &cobra.Command{
-		Use:   "navidrome",
+		Use:   "harmion",
 		Short: "Harmion is a self-hosted music server and streamer",
 		Long: `Harmion is a self-hosted music server and streamer.
-Harmion is a GPL-3.0-licensed fork of Navidrome: https://github.com/navidrome/navidrome`,
+Harmion is derived from the Navidrome project: https://github.com/navidrome/navidrome`,
 		PersistentPreRun: func(cmd *cobra.Command, args []string) {
 			preRun()
 		},
 		Run: func(cmd *cobra.Command, args []string) {
-			runNavidrome(cmd.Context())
+			runHarmion(cmd.Context())
 		},
 		PostRun: func(cmd *cobra.Command, args []string) {
 			postRun()
@@ -51,7 +51,7 @@ Harmion is a GPL-3.0-licensed fork of Navidrome: https://github.com/navidrome/na
 	}
 )
 
-// Execute runs the root cobra command, which starts the Harmion server by calling the runNavidrome function.
+// Execute runs the root cobra command, which starts the Harmion server by calling the runHarmion function.
 func Execute() {
 	ctx, cancel := mainContext(context.Background())
 	defer cancel()
@@ -73,10 +73,10 @@ func postRun() {
 	log.Info("Harmion stopped, bye.")
 }
 
-// runNavidrome is the main entry point for the Harmion server. It starts all the services and blocks.
+// runHarmion is the main entry point for the Harmion server. It starts all the services and blocks.
 // If any of the services returns an error, it will log it and exit. If the process receives a signal to exit,
 // it will cancel the context and exit gracefully.
-func runNavidrome(ctx context.Context) {
+func runHarmion(ctx context.Context) {
 	defer db.Init(ctx)()
 
 	g, ctx := errgroup.WithContext(ctx)
@@ -363,7 +363,7 @@ func init() {
 		conf.InitConfig(cfgFile, true)
 	})
 
-	rootCmd.PersistentFlags().StringVarP(&cfgFile, "configfile", "c", "", `config file (default "./navidrome.toml")`)
+	rootCmd.PersistentFlags().StringVarP(&cfgFile, "configfile", "c", "", `config file (default "./harmion.toml")`)
 	rootCmd.PersistentFlags().BoolVarP(&noBanner, "nobanner", "n", false, `don't show banner`)
 	rootCmd.PersistentFlags().String("musicfolder", viper.GetString("musicfolder"), "folder where your music is stored")
 	rootCmd.PersistentFlags().String("datafolder", viper.GetString("datafolder"), "folder to store application data (DB), needs write access")

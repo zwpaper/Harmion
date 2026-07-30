@@ -88,7 +88,7 @@ const useStyle = makeStyles(
       },
     },
   }),
-  { name: 'NDAudioPlayer' },
+  { name: 'HarmionAudioPlayer' },
 )
 
 export default useStyle

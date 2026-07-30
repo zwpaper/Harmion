@@ -1,4 +1,4 @@
-# Build example plugins for Navidrome
+# Build example plugins for Harmion
 # Auto-discover all plugin folders (folders containing go.mod)
 PLUGINS := $(patsubst %/go.mod,%,$(wildcard */go.mod))
 
@@ -17,11 +17,11 @@ PDK_GO_SOURCES := $(shell find ../pdk/go -name '*.go' 2>/dev/null)
 PDK_PY_SOURCES := $(shell find ../pdk/python -name '*.py' 2>/dev/null)
 PDK_RS_SOURCES := $(shell find ../pdk/rust -name '*.rs' 2>/dev/null)
 
-# Allow building plugins without .ndp extension (e.g., make minimal instead of make minimal.ndp)
+# Allow building plugins without .hmp extension (e.g., make minimal instead of make minimal.hmp)
 .PHONY: $(PLUGINS) $(PYTHON_PLUGINS) $(RUST_PLUGINS)
-$(PLUGINS): %: %.ndp
-$(PYTHON_PLUGINS): %: %.ndp
-$(RUST_PLUGINS): %: %.ndp
+$(PLUGINS): %: %.hmp
+$(PYTHON_PLUGINS): %: %.hmp
+$(RUST_PLUGINS): %: %.hmp
 
 # Default target: show available plugins
 .DEFAULT_GOAL := help
@@ -42,32 +42,32 @@ help:
 	@echo "  make all-go           Build all Go plugins"
 	@echo "  make all-python       Build all Python plugins (requires extism-py)"
 	@echo "  make all-rust         Build all Rust plugins (requires cargo)"
-	@echo "  make clean            Remove all built plugins (.ndp and .wasm files)"
+	@echo "  make clean            Remove all built plugins (.hmp and .wasm files)"
 
 all: all-go all-python all-rust
 
-all-go: $(PLUGINS:%=%.ndp)
+all-go: $(PLUGINS:%=%.hmp)
 
-all-python: $(PYTHON_PLUGINS:%=%.ndp)
+all-python: $(PYTHON_PLUGINS:%=%.hmp)
 
-all-rust: $(RUST_PLUGINS:%=%.ndp)
+all-rust: $(RUST_PLUGINS:%=%.hmp)
 
 clean:
-	rm -f $(PLUGINS:%=%.ndp) $(PYTHON_PLUGINS:%=%.ndp) $(RUST_PLUGINS:%=%.ndp)
+	rm -f $(PLUGINS:%=%.hmp) $(PYTHON_PLUGINS:%=%.hmp) $(RUST_PLUGINS:%=%.hmp)
 	rm -f $(PLUGINS:%=%.wasm) $(PYTHON_PLUGINS:%=%.wasm) $(RUST_PLUGINS:%=%.wasm)
 	@$(foreach p,$(RUST_PLUGINS),(cd $(p) && cargo clean 2>/dev/null) || true;)
 
-# Mark .wasm files as intermediate so Make deletes them after building .ndp
+# Mark .wasm files as intermediate so Make deletes them after building .hmp
 .INTERMEDIATE: $(PLUGINS:%=%.wasm) $(PYTHON_PLUGINS:%=%.wasm) $(RUST_PLUGINS:%=%.wasm)
 
-# Build .ndp package from .wasm and manifest.json
+# Build .hmp package from .wasm and manifest.json
 # Go plugins
-%.ndp: %.wasm %/manifest.json
+%.hmp: %.wasm %/manifest.json
 	@rm -f $@
 	@cp $< plugin.wasm
 	zip -j $@ $*/manifest.json plugin.wasm
 	@rm -f plugin.wasm
-	@mv $< $<.tmp && mv $<.tmp $<  # Touch wasm to ensure it's older than ndp
+	@mv $< $<.tmp && mv $<.tmp $<  # Touch wasm to ensure it's older than hmp
 
 # Use secondary expansion to properly track all Go source files
 .SECONDEXPANSION:

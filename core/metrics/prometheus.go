@@ -8,13 +8,13 @@ import (
 
 	"github.com/go-chi/chi/v5"
 	"github.com/go-chi/chi/v5/middleware"
-	"github.com/navidrome/navidrome/conf"
-	"github.com/navidrome/navidrome/consts"
-	"github.com/navidrome/navidrome/log"
-	"github.com/navidrome/navidrome/model"
-	"github.com/navidrome/navidrome/utils/singleton"
 	"github.com/prometheus/client_golang/prometheus"
 	"github.com/prometheus/client_golang/prometheus/promhttp"
+	"github.com/zwpaper/harmion/conf"
+	"github.com/zwpaper/harmion/consts"
+	"github.com/zwpaper/harmion/log"
+	"github.com/zwpaper/harmion/model"
+	"github.com/zwpaper/harmion/utils/singleton"
 )
 
 type Metrics interface {
@@ -131,7 +131,7 @@ var getPrometheusMetrics = sync.OnceValue(func() *prometheusMetrics {
 		),
 		versionInfo: prometheus.NewGaugeVec(
 			prometheus.GaugeOpts{
-				Name: "navidrome_info",
+				Name: "harmion_info",
 				Help: "Information about Harmion version",
 			},
 			[]string{"version"},

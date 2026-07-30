@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Setup a git worktree for Navidrome development.
+# Setup a git worktree for Harmion development.
 # This script is called automatically by `make worktree` and by Claude Code's
 # worktree isolation, but can also be run standalone:
 #
@@ -41,17 +41,17 @@ fi
 # 3. Create required directories
 mkdir -p data
 
-# 4. Copy navidrome.toml from main worktree if it exists and not already present
-if [ ! -f navidrome.toml ] && [ -f "$MAIN_WORKTREE/navidrome.toml" ]; then
-    echo "==> Copying navidrome.toml from main worktree..."
-    cp "$MAIN_WORKTREE/navidrome.toml" navidrome.toml
+# 4. Copy harmion.toml from main worktree if it exists and not already present
+if [ ! -f harmion.toml ] && [ -f "$MAIN_WORKTREE/harmion.toml" ]; then
+    echo "==> Copying harmion.toml from main worktree..."
+    cp "$MAIN_WORKTREE/harmion.toml" harmion.toml
 fi
 
 # 5. Copy existing database from main worktree (already migrated and scanned)
 #    This is much faster than running migrations + a full scan from scratch.
-if [ ! -f data/navidrome.db ] && [ -f "$MAIN_WORKTREE/data/navidrome.db" ]; then
+if [ ! -f data/harmion.db ] && [ -f "$MAIN_WORKTREE/data/harmion.db" ]; then
     echo "==> Copying database from main worktree (pre-migrated, pre-scanned)..."
-    cp "$MAIN_WORKTREE/data/navidrome.db" data/navidrome.db
+    cp "$MAIN_WORKTREE/data/harmion.db" data/harmion.db
 fi
 
 echo "==> Worktree setup complete: $WORKTREE_PATH"

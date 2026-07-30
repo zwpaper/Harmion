@@ -9,7 +9,7 @@ import "context"
 // must implement the WebSocketCallback capability to receive incoming messages and
 // connection state changes.
 //
-//nd:hostservice name=WebSocket permission=websocket
+//harmion:hostservice name=WebSocket permission=websocket
 type WebSocketService interface {
 	// Connect establishes a WebSocket connection to the specified URL.
 	//
@@ -23,7 +23,7 @@ type WebSocketService interface {
 	//
 	// Returns the connection ID that can be used to send messages or close the connection,
 	// or an error if the connection fails.
-	//nd:hostfunc
+	//harmion:hostfunc
 	Connect(ctx context.Context, url string, headers map[string]string, connectionID string) (newConnectionID string, err error)
 
 	// SendText sends a text message over an established WebSocket connection.
@@ -33,7 +33,7 @@ type WebSocketService interface {
 	//   - message: The text message to send
 	//
 	// Returns an error if the connection is not found or if sending fails.
-	//nd:hostfunc
+	//harmion:hostfunc
 	SendText(ctx context.Context, connectionID, message string) error
 
 	// SendBinary sends binary data over an established WebSocket connection.
@@ -43,7 +43,7 @@ type WebSocketService interface {
 	//   - data: The binary data to send
 	//
 	// Returns an error if the connection is not found or if sending fails.
-	//nd:hostfunc
+	//harmion:hostfunc
 	SendBinary(ctx context.Context, connectionID string, data []byte) error
 
 	// CloseConnection gracefully closes a WebSocket connection.
@@ -54,6 +54,6 @@ type WebSocketService interface {
 	//   - reason: Optional human-readable reason for closing
 	//
 	// Returns an error if the connection is not found or if closing fails.
-	//nd:hostfunc
+	//harmion:hostfunc
 	CloseConnection(ctx context.Context, connectionID string, code int32, reason string) error
 }

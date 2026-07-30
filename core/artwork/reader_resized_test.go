@@ -6,10 +6,10 @@ import (
 	"errors"
 	"io"
 
-	"github.com/navidrome/navidrome/core/ffmpeg"
-	"github.com/navidrome/navidrome/tests"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
+	"github.com/zwpaper/harmion/core/ffmpeg"
+	"github.com/zwpaper/harmion/tests"
 )
 
 var _ = Describe("resizeImage", func() {

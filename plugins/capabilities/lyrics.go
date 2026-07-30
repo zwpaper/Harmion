@@ -2,9 +2,9 @@ package capabilities
 
 // Lyrics provides lyrics for a given track from external sources.
 //
-//nd:capability name=lyrics required=true
+//harmion:capability name=lyrics required=true
 type Lyrics interface {
-	//nd:export name=nd_lyrics_get_lyrics
+	//harmion:export name=harmion_lyrics_get_lyrics
 	GetLyrics(GetLyricsRequest) (GetLyricsResponse, error)
 }
 
@@ -19,7 +19,7 @@ type GetLyricsResponse struct {
 }
 
 // LyricsText represents a single set of lyrics in raw text format.
-// Text can be plain text or LRC format — Navidrome will parse it.
+// Text can be plain text or LRC format — Harmion will parse it.
 type LyricsText struct {
 	Lang string `json:"lang,omitempty"`
 	Text string `json:"text"`

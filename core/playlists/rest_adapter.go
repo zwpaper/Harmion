@@ -7,10 +7,10 @@ import (
 	"strings"
 
 	"github.com/deluan/rest"
-	"github.com/navidrome/navidrome/model"
-	"github.com/navidrome/navidrome/model/criteria"
-	"github.com/navidrome/navidrome/model/request"
-	"github.com/navidrome/navidrome/utils/slice"
+	"github.com/zwpaper/harmion/model"
+	"github.com/zwpaper/harmion/model/criteria"
+	"github.com/zwpaper/harmion/model/request"
+	"github.com/zwpaper/harmion/utils/slice"
 )
 
 // --- REST adapter (follows Share/Library pattern) ---

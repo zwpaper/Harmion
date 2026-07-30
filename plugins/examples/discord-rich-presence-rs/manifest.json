@@ -1,9 +1,9 @@
 {
   "name": "Discord Rich Presence (Rust)",
-  "author": "Navidrome Team",
+  "author": "Harmion Team",
   "version": "1.0.0",
   "description": "Discord Rich Presence integration for Harmion - Rust implementation",
-  "website": "https://github.com/navidrome/navidrome/tree/master/plugins/examples/discord-rich-presence-rs",
+  "website": "https://github.com/zwpaper/harmion/tree/main/plugins/examples/discord-rich-presence-rs",
   "permissions": {
     "users": {
       "reason": "To process scrobbles on behalf of users"

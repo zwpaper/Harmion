@@ -106,7 +106,7 @@ const useStyles = makeStyles(
       fontSize: '0.875em',
     },
   }),
-  { name: 'NDLogin' },
+  { name: 'HarmionLogin' },
 )
 
 const renderInput = ({
@@ -145,7 +145,7 @@ const FormLogin = ({ loading, handleSubmit, validate }) => {
               </div>
               <div className={classes.systemName}>
                 <a
-                  href="https://github.com/zwpaper/navidrome"
+                  href="https://github.com/zwpaper/harmion"
                   target="_blank"
                   rel="noopener noreferrer"
                   className={classes.systemNameLink}

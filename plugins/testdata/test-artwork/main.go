@@ -1,31 +1,31 @@
-// Test Artwork plugin for Navidrome plugin system integration tests.
+// Test Artwork plugin for Harmion plugin system integration tests.
 // Build with: tinygo build -o ../test-artwork.wasm -target wasip1 -buildmode=c-shared .
 package main
 
 import (
 	"strings"
 
-	"github.com/navidrome/navidrome/plugins/pdk/go/host"
-	"github.com/navidrome/navidrome/plugins/pdk/go/pdk"
+	"github.com/zwpaper/harmion/plugins/pdk/go/host"
+	"github.com/zwpaper/harmion/plugins/pdk/go/pdk"
 )
 
-// TestInput is the input for nd_test_artwork callback.
+// TestInput is the input for harmion_test_artwork callback.
 type TestInput struct {
 	ArtworkType string `json:"artwork_type"` // "artist", "album", "track", "playlist"
 	ID          string `json:"id"`
 	Size        int32  `json:"size"`
 }
 
-// TestOutput is the output from nd_test_artwork callback.
+// TestOutput is the output from harmion_test_artwork callback.
 type TestOutput struct {
 	URL   string  `json:"url,omitempty"`
 	Error *string `json:"error,omitempty"`
 }
 
-// nd_test_artwork is the test callback that tests the artwork host functions.
+// harmion_test_artwork is the test callback that tests the artwork host functions.
 //
-//go:wasmexport nd_test_artwork
-func ndTestArtwork() int32 {
+//go:wasmexport harmion_test_artwork
+func harmionTestArtwork() int32 {
 	var input TestInput
 	if err := pdk.InputJSON(&input); err != nil {
 		errStr := err.Error()

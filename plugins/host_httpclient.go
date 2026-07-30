@@ -12,8 +12,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/navidrome/navidrome/log"
-	"github.com/navidrome/navidrome/plugins/host"
+	"github.com/zwpaper/harmion/log"
+	"github.com/zwpaper/harmion/plugins/host"
 )
 
 const (

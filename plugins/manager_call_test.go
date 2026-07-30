@@ -6,9 +6,9 @@ import (
 	"context"
 	"sync"
 
-	"github.com/navidrome/navidrome/core/agents"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
+	"github.com/zwpaper/harmion/core/agents"
 )
 
 // mockMetricsRecorder tracks calls to RecordPluginRequest for testing

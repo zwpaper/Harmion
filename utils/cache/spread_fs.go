@@ -11,11 +11,11 @@ import (
 	"github.com/djherbis/atime"
 	"github.com/djherbis/fscache"
 	"github.com/djherbis/stream"
-	"github.com/navidrome/navidrome/log"
+	"github.com/zwpaper/harmion/log"
 )
 
 const completeMarkerSuffix = ".complete"
-const sentinelName = ".nd-migrated"
+const sentinelName = ".harmion-migrated"
 
 type spreadFS struct {
 	root string

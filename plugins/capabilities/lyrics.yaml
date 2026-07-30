@@ -1,6 +1,6 @@
 version: v1-draft
 exports:
-    nd_lyrics_get_lyrics:
+    harmion_lyrics_get_lyrics:
         input:
             $ref: '#/components/schemas/GetLyricsRequest'
             contentType: application/json

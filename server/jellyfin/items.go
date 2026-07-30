@@ -11,13 +11,13 @@ import (
 
 	"github.com/Masterminds/squirrel"
 	"github.com/go-chi/chi/v5"
-	"github.com/navidrome/navidrome/log"
-	"github.com/navidrome/navidrome/model"
-	"github.com/navidrome/navidrome/model/request"
-	"github.com/navidrome/navidrome/server/filter"
-	"github.com/navidrome/navidrome/server/jellyfin/dto"
-	"github.com/navidrome/navidrome/utils/req"
-	"github.com/navidrome/navidrome/utils/slice"
+	"github.com/zwpaper/harmion/log"
+	"github.com/zwpaper/harmion/model"
+	"github.com/zwpaper/harmion/model/request"
+	"github.com/zwpaper/harmion/server/filter"
+	"github.com/zwpaper/harmion/server/jellyfin/dto"
+	"github.com/zwpaper/harmion/utils/req"
+	"github.com/zwpaper/harmion/utils/slice"
 )
 
 // notMissing excludes items whose backing files are all gone ("missing" is a real column on
@@ -667,7 +667,7 @@ func (api *Router) listPlaylists(ctx context.Context, opts model.QueryOptions, q
 	return streamed(open, int(total), opts.Offset), nil
 }
 
-// resolveItemByID resolves a decoded navidrome id to its BaseItemDto, trying library view, album,
+// resolveItemByID resolves a decoded harmion id to its BaseItemDto, trying library view, album,
 // artist, song and playlist in turn. Albums and songs report not-found when the user lacks access
 // to their library, so an id can't probe content outside the user's libraries.
 func (api *Router) resolveItemByID(ctx context.Context, id string, fields dto.Fields) (dto.BaseItemDto, bool) {
@@ -824,7 +824,7 @@ var sortColumnsByType = map[string]map[string]string{
 	"Audio": {
 		"sortname": "title", "name": "title",
 		"album": "album",
-		// Finamp's album view sorts by ParentIndexNumber,IndexNumber (disc, track); Navidrome's
+		// Finamp's album view sorts by ParentIndexNumber,IndexNumber (disc, track); Harmion's
 		// "album" sort key is disc+track order within an album, so map both to it.
 		"indexnumber":       "album",
 		"parentindexnumber": "album",

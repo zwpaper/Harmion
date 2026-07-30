@@ -12,13 +12,13 @@ import (
 	"sync"
 	"time"
 
-	"github.com/navidrome/navidrome/conf"
-	"github.com/navidrome/navidrome/conf/configtest"
-	"github.com/navidrome/navidrome/model"
-	"github.com/navidrome/navidrome/scheduler"
-	"github.com/navidrome/navidrome/tests"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
+	"github.com/zwpaper/harmion/conf"
+	"github.com/zwpaper/harmion/conf/configtest"
+	"github.com/zwpaper/harmion/model"
+	"github.com/zwpaper/harmion/scheduler"
+	"github.com/zwpaper/harmion/tests"
 )
 
 var _ = Describe("SchedulerService", Ordered, func() {
@@ -130,7 +130,7 @@ var _ = Describe("SchedulerService", Ordered, func() {
 			Expect(err).ToNot(HaveOccurred())
 			Expect(testService.GetScheduleCount()).To(Equal(1))
 
-			// Trigger fires the callback which calls the plugin's nd_scheduler_callback
+			// Trigger fires the callback which calls the plugin's harmion_scheduler_callback
 			// One-time schedules clean up after the callback completes
 			mockTimers.TriggerAll()
 

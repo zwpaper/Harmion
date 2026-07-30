@@ -426,37 +426,37 @@ describe('flattenConfig', () => {
 
     expect(result).toContainEqual({
       key: 'Address',
-      envVar: 'ND_ADDRESS',
+      envVar: 'HARMION_ADDRESS',
       value: '0.0.0.0',
     })
 
     expect(result).toContainEqual({
       key: 'Port',
-      envVar: 'ND_PORT',
+      envVar: 'HARMION_PORT',
       value: '4533',
     })
 
     expect(result).toContainEqual({
       key: 'EnableDownloads',
-      envVar: 'ND_ENABLEDOWNLOADS',
+      envVar: 'HARMION_ENABLEDOWNLOADS',
       value: 'true',
     })
 
     expect(result).toContainEqual({
       key: 'LastFM.Enabled',
-      envVar: 'ND_LASTFM_ENABLED',
+      envVar: 'HARMION_LASTFM_ENABLED',
       value: 'true',
     })
 
     expect(result).toContainEqual({
       key: 'LastFM.ApiKey',
-      envVar: 'ND_LASTFM_APIKEY',
+      envVar: 'HARMION_LASTFM_APIKEY',
       value: 'secret123',
     })
 
     expect(result).toContainEqual({
       key: 'LastFM.Language',
-      envVar: 'ND_LASTFM_LANGUAGE',
+      envVar: 'HARMION_LASTFM_LANGUAGE',
       value: 'en',
     })
   })
@@ -476,19 +476,19 @@ describe('flattenConfig', () => {
 
     expect(result).toContainEqual({
       key: 'Scanner.Schedule',
-      envVar: 'ND_SCANNER_SCHEDULE',
+      envVar: 'HARMION_SCANNER_SCHEDULE',
       value: 'daily',
     })
 
     expect(result).toContainEqual({
       key: 'Scanner.Options.ExtractorType',
-      envVar: 'ND_SCANNER_OPTIONS_EXTRACTORTYPE',
+      envVar: 'HARMION_SCANNER_OPTIONS_EXTRACTORTYPE',
       value: 'taglib',
     })
 
     expect(result).toContainEqual({
       key: 'Scanner.Options.ArtworkPriority',
-      envVar: 'ND_SCANNER_OPTIONS_ARTWORKPRIORITY',
+      envVar: 'HARMION_SCANNER_OPTIONS_ARTWORKPRIORITY',
       value: 'cover.jpg',
     })
   })
@@ -505,13 +505,13 @@ describe('flattenConfig', () => {
 
     expect(result).toContainEqual({
       key: 'DeviceList',
-      envVar: 'ND_DEVICELIST',
+      envVar: 'HARMION_DEVICELIST',
       value: '["device1","device2"]',
     })
 
     expect(result).toContainEqual({
       key: 'Settings.EnabledFormats',
-      envVar: 'ND_SETTINGS_ENABLEDFORMATS',
+      envVar: 'HARMION_SETTINGS_ENABLEDFORMATS',
       value: '["mp3","flac","ogg"]',
     })
   })
@@ -528,25 +528,25 @@ describe('flattenConfig', () => {
 
     expect(result).toContainEqual({
       key: 'NullValue',
-      envVar: 'ND_NULLVALUE',
+      envVar: 'HARMION_NULLVALUE',
       value: 'null',
     })
 
     expect(result).toContainEqual({
       key: 'UndefinedValue',
-      envVar: 'ND_UNDEFINEDVALUE',
+      envVar: 'HARMION_UNDEFINEDVALUE',
       value: 'undefined',
     })
 
     expect(result).toContainEqual({
       key: 'EmptyString',
-      envVar: 'ND_EMPTYSTRING',
+      envVar: 'HARMION_EMPTYSTRING',
       value: '',
     })
 
     expect(result).toContainEqual({
       key: 'ZeroValue',
-      envVar: 'ND_ZEROVALUE',
+      envVar: 'HARMION_ZEROVALUE',
       value: '0',
     })
   })
@@ -605,19 +605,31 @@ describe('separateAndSortConfigs', () => {
     const result = separateAndSortConfigs(config)
 
     expect(result.regularConfigs).toEqual([
-      { key: 'Address', envVar: 'ND_ADDRESS', value: '127.0.0.1' },
-      { key: 'LastFM.ApiKey', envVar: 'ND_LASTFM_APIKEY', value: 'secret123' },
-      { key: 'LastFM.Enabled', envVar: 'ND_LASTFM_ENABLED', value: 'true' },
-      { key: 'Port', envVar: 'ND_PORT', value: '4533' },
+      { key: 'Address', envVar: 'HARMION_ADDRESS', value: '127.0.0.1' },
+      {
+        key: 'LastFM.ApiKey',
+        envVar: 'HARMION_LASTFM_APIKEY',
+        value: 'secret123',
+      },
+      {
+        key: 'LastFM.Enabled',
+        envVar: 'HARMION_LASTFM_ENABLED',
+        value: 'true',
+      },
+      { key: 'Port', envVar: 'HARMION_PORT', value: '4533' },
     ])
 
     expect(result.devConfigs).toEqual([
       {
         key: 'DevAutoLoginUsername',
-        envVar: 'ND_DEVAUTOLOGINUSERNAME',
+        envVar: 'HARMION_DEVAUTOLOGINUSERNAME',
         value: 'testuser',
       },
-      { key: 'DevLogSourceLine', envVar: 'ND_DEVLOGSOURCELINE', value: 'true' },
+      {
+        key: 'DevLogSourceLine',
+        envVar: 'HARMION_DEVLOGSOURCELINE',
+        value: 'true',
+      },
     ])
   })
 
@@ -646,10 +658,10 @@ describe('separateAndSortConfigs', () => {
     const result = separateAndSortConfigs(config)
 
     expect(result.regularConfigs).toEqual([
-      { key: 'RegularKey', envVar: 'ND_REGULARKEY', value: 'value' },
+      { key: 'RegularKey', envVar: 'HARMION_REGULARKEY', value: 'value' },
     ])
     expect(result.devConfigs).toEqual([
-      { key: 'DevFlag', envVar: 'ND_DEVFLAG', value: 'true' },
+      { key: 'DevFlag', envVar: 'HARMION_DEVFLAG', value: 'true' },
     ])
   })
 

@@ -12,11 +12,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/navidrome/navidrome/core/scrobbler"
-	"github.com/navidrome/navidrome/log"
-	"github.com/navidrome/navidrome/model"
-	"github.com/navidrome/navidrome/model/request"
-	"github.com/navidrome/navidrome/server/events"
+	"github.com/zwpaper/harmion/core/scrobbler"
+	"github.com/zwpaper/harmion/log"
+	"github.com/zwpaper/harmion/model"
+	"github.com/zwpaper/harmion/model/request"
+	"github.com/zwpaper/harmion/server/events"
 )
 
 // PluginMetadata holds the extracted information from a plugin file
@@ -111,7 +111,7 @@ func (m *Manager) removePluginFromDB(ctx context.Context, repo model.PluginRepos
 	// Discard any scrobbles still buffered for the removed plugin, so they are
 	// not delivered to an unrelated plugin that reuses the same name later.
 	// Skip names owned by builtin scrobblers: buffer entries are keyed by
-	// service name, so removing a plugin file named e.g. "lastfm.ndp" must not
+	// service name, so removing a plugin file named e.g. "lastfm.hmp" must not
 	// wipe the builtin Last.fm retry queue.
 	if scrobbler.IsBuiltinScrobbler(pluginID) {
 		log.Debug(ctx, "Keeping buffered scrobbles: name is owned by a builtin scrobbler", "plugin", pluginID)

@@ -6,21 +6,21 @@ PLUGINS := $(patsubst %/go.mod,%,$(wildcard */go.mod))
 # makes the tests faster.
 TINYGO := $(shell command -v tinygo 2> /dev/null)
 
-all: $(PLUGINS:%=%.ndp)
+all: $(PLUGINS:%=%.hmp)
 
 clean:
-	rm -f $(PLUGINS:%=%.ndp) $(PLUGINS:%=%.wasm)
+	rm -f $(PLUGINS:%=%.hmp) $(PLUGINS:%=%.wasm)
 
 # PDK source files that trigger rebuild when changed (recursive)
 PDK_SOURCES := $(shell find ../pdk/go -name '*.go' 2>/dev/null)
 
-# Build the .ndp package (zip containing manifest.json + plugin.wasm)
-%.ndp: %.wasm %/manifest.json
+# Build the .hmp package (zip containing manifest.json + plugin.wasm)
+%.hmp: %.wasm %/manifest.json
 	@rm -f $@
 	@cp $< plugin.wasm
 	zip -j $@ $*/manifest.json plugin.wasm
 	@rm -f plugin.wasm
-	@mv $< $<.tmp && mv $<.tmp $<  # Touch wasm to ensure it's older than ndp
+	@mv $< $<.tmp && mv $<.tmp $<  # Touch wasm to ensure it's older than hmp
 
 # Build the wasm binary
 %.wasm: %/*.go %/go.mod $(PDK_SOURCES)

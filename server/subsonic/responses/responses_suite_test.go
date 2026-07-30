@@ -7,11 +7,11 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/navidrome/navidrome/log"
 	"github.com/onsi/ginkgo/v2"
 	"github.com/onsi/gomega"
 	"github.com/onsi/gomega/types"
 	"github.com/pmezard/go-difflib/difflib"
+	"github.com/zwpaper/harmion/log"
 )
 
 func TestSubsonicApiResponses(t *testing.T) {

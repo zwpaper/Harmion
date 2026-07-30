@@ -5,15 +5,15 @@ import (
 	"path"
 
 	"github.com/go-chi/chi/v5"
-	"github.com/navidrome/navidrome/conf"
-	"github.com/navidrome/navidrome/consts"
-	"github.com/navidrome/navidrome/core"
-	"github.com/navidrome/navidrome/core/artwork"
-	"github.com/navidrome/navidrome/core/publicurl"
-	"github.com/navidrome/navidrome/core/stream"
-	"github.com/navidrome/navidrome/model"
-	"github.com/navidrome/navidrome/server"
-	"github.com/navidrome/navidrome/ui"
+	"github.com/zwpaper/harmion/conf"
+	"github.com/zwpaper/harmion/consts"
+	"github.com/zwpaper/harmion/core"
+	"github.com/zwpaper/harmion/core/artwork"
+	"github.com/zwpaper/harmion/core/publicurl"
+	"github.com/zwpaper/harmion/core/stream"
+	"github.com/zwpaper/harmion/model"
+	"github.com/zwpaper/harmion/server"
+	"github.com/zwpaper/harmion/ui"
 )
 
 type Router struct {

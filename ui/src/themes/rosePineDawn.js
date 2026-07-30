@@ -77,7 +77,7 @@ export default {
         background: '#fffaf3 !important',
       },
     },
-    NDLogin: {
+    HarmionLogin: {
       systemNameLink: {
         color: '#d7827e',
       },
@@ -94,7 +94,7 @@ export default {
         boxShadow: '3px 3px 5px rgba(87, 82, 121, 0.12)',
       },
     },
-    NDMobileArtistDetails: {
+    HarmionMobileArtistDetails: {
       bgContainer: {
         background:
           'linear-gradient(to bottom, rgba(250, 244, 237, 0.72), rgb(250, 244, 237))!important',

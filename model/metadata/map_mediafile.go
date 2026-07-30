@@ -8,10 +8,10 @@ import (
 	"math"
 	"strconv"
 
-	"github.com/navidrome/navidrome/conf"
-	"github.com/navidrome/navidrome/log"
-	"github.com/navidrome/navidrome/model"
-	"github.com/navidrome/navidrome/utils/str"
+	"github.com/zwpaper/harmion/conf"
+	"github.com/zwpaper/harmion/log"
+	"github.com/zwpaper/harmion/model"
+	"github.com/zwpaper/harmion/utils/str"
 )
 
 func (md Metadata) ToMediaFile(libID int, folderID string) model.MediaFile {

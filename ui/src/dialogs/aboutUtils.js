@@ -23,8 +23,8 @@ export const flattenConfig = (config, prefix = '') => {
       // Recursively flatten nested objects
       result.push(...flattenConfig(value, currentKey))
     } else {
-      // Generate environment variable name: ND_ + uppercase with dots replaced by underscores
-      const envVar = 'ND_' + currentKey.toUpperCase().replace(/\./g, '_')
+      // Generate environment variable name: HARMION_ + uppercase with dots replaced by underscores
+      const envVar = 'HARMION_' + currentKey.toUpperCase().replace(/\./g, '_')
 
       // Convert value to string for display
       let displayValue = value

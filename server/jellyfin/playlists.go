@@ -8,13 +8,13 @@ import (
 	"strings"
 
 	"github.com/go-chi/chi/v5"
-	"github.com/navidrome/navidrome/log"
-	"github.com/navidrome/navidrome/model"
-	"github.com/navidrome/navidrome/model/request"
-	"github.com/navidrome/navidrome/server/filter"
-	"github.com/navidrome/navidrome/server/jellyfin/dto"
-	"github.com/navidrome/navidrome/utils/req"
-	"github.com/navidrome/navidrome/utils/slice"
+	"github.com/zwpaper/harmion/log"
+	"github.com/zwpaper/harmion/model"
+	"github.com/zwpaper/harmion/model/request"
+	"github.com/zwpaper/harmion/server/filter"
+	"github.com/zwpaper/harmion/server/jellyfin/dto"
+	"github.com/zwpaper/harmion/utils/req"
+	"github.com/zwpaper/harmion/utils/slice"
 )
 
 // playlistsFolderID is the reserved id of the synthetic "playlists library" folder. Clients resolve
@@ -275,7 +275,7 @@ func (api *Router) removeFromPlaylist(w http.ResponseWriter, r *http.Request) {
 }
 
 // getPlaylistUsers and getPlaylistUser answer client probes (e.g. Finamp) made before allowing
-// edits. Navidrome has no per-playlist ACL, so every user is reported CanEdit; ownership is still
+// edits. Harmion has no per-playlist ACL, so every user is reported CanEdit; ownership is still
 // enforced by AddTracks/RemoveTracks.
 func (api *Router) getPlaylistUsers(w http.ResponseWriter, r *http.Request) {
 	u, _ := request.UserFrom(r.Context())

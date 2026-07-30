@@ -194,7 +194,7 @@ export default {
         },
       },
     },
-    NDAlbumGridView: {
+    HarmionAlbumGridView: {
       albumName: {
         marginTop: '0.5rem',
         fontWeight: 700,
@@ -224,7 +224,7 @@ export default {
         },
       },
     },
-    NDPlaylistDetails: {
+    HarmionPlaylistDetails: {
       container: {
         background: `linear-gradient(${currentLine}, transparent)`,
         borderRadius: 0,
@@ -240,7 +240,7 @@ export default {
         color: comment,
       },
     },
-    NDAlbumDetails: {
+    HarmionAlbumDetails: {
       root: {
         background: `linear-gradient(${currentLine}, transparent)`,
         borderRadius: 0,
@@ -264,19 +264,19 @@ export default {
         color: comment,
       },
     },
-    NDCollapsibleComment: {
+    HarmionCollapsibleComment: {
       commentBlock: {
         fontSize: '.875rem',
         color: comment,
       },
     },
-    NDAlbumShow: {
+    HarmionAlbumShow: {
       albumActions: musicListActions,
     },
-    NDPlaylistShow: {
+    HarmionPlaylistShow: {
       playlistActions: musicListActions,
     },
-    NDAudioPlayer: {
+    HarmionAudioPlayer: {
       audioTitle: {
         color: foreground,
         fontSize: '0.875rem',
@@ -289,7 +289,7 @@ export default {
         color: comment,
       },
     },
-    NDLogin: {
+    HarmionLogin: {
       systemNameLink: {
         color: blue,
       },
@@ -304,7 +304,7 @@ export default {
         boxShadow: '3px 3px 5px #a8aecb',
       },
     },
-    NDMobileArtistDetails: {
+    HarmionMobileArtistDetails: {
       bgContainer: {
         background: `linear-gradient(to bottom, rgba(225 226 231 / 72%), ${background})!important`,
       },

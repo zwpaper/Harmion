@@ -14,10 +14,10 @@ import (
 
 	"github.com/dustin/go-humanize"
 	_ "github.com/mattn/go-sqlite3"
-	"github.com/navidrome/navidrome/conf"
-	"github.com/navidrome/navidrome/log"
-	"github.com/navidrome/navidrome/plugins/host"
-	"github.com/navidrome/navidrome/utils/slice"
+	"github.com/zwpaper/harmion/conf"
+	"github.com/zwpaper/harmion/log"
+	"github.com/zwpaper/harmion/plugins/host"
+	"github.com/zwpaper/harmion/utils/slice"
 )
 
 const (

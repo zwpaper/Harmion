@@ -7,13 +7,13 @@ import (
 	"path/filepath"
 	"time"
 
-	"github.com/navidrome/navidrome/conf"
-	"github.com/navidrome/navidrome/core/storage"
-	"github.com/navidrome/navidrome/core/storage/local"
-	_ "github.com/navidrome/navidrome/core/storage/local"
-	"github.com/navidrome/navidrome/model/metadata"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
+	"github.com/zwpaper/harmion/conf"
+	"github.com/zwpaper/harmion/core/storage"
+	"github.com/zwpaper/harmion/core/storage/local"
+	_ "github.com/zwpaper/harmion/core/storage/local"
+	"github.com/zwpaper/harmion/model/metadata"
 )
 
 var _ = XDescribe("Watcher", func() {

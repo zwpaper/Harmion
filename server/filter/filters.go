@@ -4,9 +4,9 @@ import (
 	"time"
 
 	. "github.com/Masterminds/squirrel"
-	"github.com/navidrome/navidrome/conf"
-	"github.com/navidrome/navidrome/model"
-	"github.com/navidrome/navidrome/persistence"
+	"github.com/zwpaper/harmion/conf"
+	"github.com/zwpaper/harmion/model"
+	"github.com/zwpaper/harmion/persistence"
 )
 
 type Options = model.QueryOptions

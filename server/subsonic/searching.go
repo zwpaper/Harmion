@@ -10,12 +10,12 @@ import (
 
 	. "github.com/Masterminds/squirrel"
 	"github.com/deluan/sanitize"
-	"github.com/navidrome/navidrome/core/publicurl"
-	"github.com/navidrome/navidrome/log"
-	"github.com/navidrome/navidrome/model"
-	"github.com/navidrome/navidrome/server/subsonic/responses"
-	"github.com/navidrome/navidrome/utils/req"
-	"github.com/navidrome/navidrome/utils/slice"
+	"github.com/zwpaper/harmion/core/publicurl"
+	"github.com/zwpaper/harmion/log"
+	"github.com/zwpaper/harmion/model"
+	"github.com/zwpaper/harmion/server/subsonic/responses"
+	"github.com/zwpaper/harmion/utils/req"
+	"github.com/zwpaper/harmion/utils/slice"
 	"golang.org/x/sync/errgroup"
 )
 

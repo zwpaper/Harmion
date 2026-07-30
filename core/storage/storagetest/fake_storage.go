@@ -12,10 +12,10 @@ import (
 	"testing/fstest"
 	"time"
 
-	"github.com/navidrome/navidrome/core/storage"
-	"github.com/navidrome/navidrome/log"
-	"github.com/navidrome/navidrome/model/metadata"
-	"github.com/navidrome/navidrome/utils/random"
+	"github.com/zwpaper/harmion/core/storage"
+	"github.com/zwpaper/harmion/log"
+	"github.com/zwpaper/harmion/model/metadata"
+	"github.com/zwpaper/harmion/utils/random"
 )
 
 // FakeStorage is a fake storage that provides a FakeFS.

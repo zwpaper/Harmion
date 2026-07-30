@@ -1,4 +1,4 @@
-# Cover Art Archive Plugin for Navidrome
+# Cover Art Archive Plugin for Harmion
 #
 # This plugin fetches album cover art from the Cover Art Archive (https://coverartarchive.org/)
 # using the MusicBrainz album MBID.
@@ -7,7 +7,7 @@
 #   extism-py plugin/__init__.py -o coverartarchive-py.wasm
 #
 # Test with:
-#   extism call coverartarchive-py.wasm nd_get_album_images --wasi \
+#   extism call coverartarchive-py.wasm harmion_get_album_images --wasi \
 #     --input '{"name":"Dummy","artist":"Portishead","mbid":"76df3287-6cda-33eb-8e9a-044b5e15ffdd"}' \
 #     --allow-host "coverartarchive.org" --allow-host "archive.org"
 
@@ -16,7 +16,7 @@ import json
 
 
 @extism.plugin_fn
-def nd_get_album_images():
+def harmion_get_album_images():
     """Retrieve album cover images from Cover Art Archive."""
     input_data = extism.input_json()
     mbid = input_data.get("mbid", "")

@@ -3,13 +3,13 @@ package model_test
 import (
 	"time"
 
-	"github.com/navidrome/navidrome/conf"
-	"github.com/navidrome/navidrome/conf/configtest"
-	"github.com/navidrome/navidrome/model"
-	"github.com/navidrome/navidrome/model/criteria"
-	"github.com/navidrome/navidrome/tests"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
+	"github.com/zwpaper/harmion/conf"
+	"github.com/zwpaper/harmion/conf/configtest"
+	"github.com/zwpaper/harmion/model"
+	"github.com/zwpaper/harmion/model/criteria"
+	"github.com/zwpaper/harmion/tests"
 )
 
 var _ = Describe("Playlist", func() {

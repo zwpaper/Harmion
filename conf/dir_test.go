@@ -5,9 +5,9 @@ import (
 	"sync"
 
 	"github.com/kr/pretty"
-	"github.com/navidrome/navidrome/conf"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
+	"github.com/zwpaper/harmion/conf"
 )
 
 var _ = Describe("Dir", func() {

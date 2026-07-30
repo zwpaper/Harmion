@@ -10,9 +10,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/navidrome/navidrome/plugins/host"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
+	"github.com/zwpaper/harmion/plugins/host"
 )
 
 var _ = Describe("httpServiceImpl", func() {

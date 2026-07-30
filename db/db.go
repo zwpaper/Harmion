@@ -8,12 +8,12 @@ import (
 	"time"
 
 	"github.com/mattn/go-sqlite3"
-	"github.com/navidrome/navidrome/conf"
-	_ "github.com/navidrome/navidrome/db/migrations"
-	"github.com/navidrome/navidrome/log"
-	"github.com/navidrome/navidrome/utils/hasher"
-	"github.com/navidrome/navidrome/utils/singleton"
 	"github.com/pressly/goose/v3"
+	"github.com/zwpaper/harmion/conf"
+	_ "github.com/zwpaper/harmion/db/migrations"
+	"github.com/zwpaper/harmion/log"
+	"github.com/zwpaper/harmion/utils/hasher"
+	"github.com/zwpaper/harmion/utils/singleton"
 )
 
 var (

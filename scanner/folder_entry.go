@@ -10,9 +10,9 @@ import (
 	"slices"
 	"time"
 
-	"github.com/navidrome/navidrome/core/playlists"
-	"github.com/navidrome/navidrome/model"
-	"github.com/navidrome/navidrome/utils/chrono"
+	"github.com/zwpaper/harmion/core/playlists"
+	"github.com/zwpaper/harmion/model"
+	"github.com/zwpaper/harmion/utils/chrono"
 )
 
 func newFolderEntry(job *scanJob, id, path string, updTime time.Time, hash string) *folderEntry {

@@ -8,8 +8,8 @@ import (
 	"io"
 
 	extism "github.com/extism/go-sdk"
-	"github.com/navidrome/navidrome/model"
 	"github.com/tetratelabs/wazero"
+	"github.com/zwpaper/harmion/model"
 )
 
 // plugin represents a loaded plugin

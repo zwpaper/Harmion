@@ -5,7 +5,7 @@ import (
 	"time"
 
 	"github.com/gorilla/websocket"
-	"github.com/navidrome/navidrome/log"
+	"github.com/zwpaper/harmion/log"
 )
 
 // socketKeepAliveInterval (seconds) is sent in the initial ForceKeepAlive telling the client how

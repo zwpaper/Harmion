@@ -5,9 +5,9 @@ import (
 	"sort"
 	"time"
 
-	"github.com/navidrome/navidrome/server/jellyfin/dto"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
+	"github.com/zwpaper/harmion/server/jellyfin/dto"
 )
 
 func names(items []dto.BaseItemDto) []string {

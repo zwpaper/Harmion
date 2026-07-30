@@ -10,9 +10,9 @@ import (
 	"time"
 
 	"github.com/go-chi/chi/v5"
-	corelyrics "github.com/navidrome/navidrome/core/lyrics"
-	"github.com/navidrome/navidrome/log"
-	"github.com/navidrome/navidrome/model"
+	corelyrics "github.com/zwpaper/harmion/core/lyrics"
+	"github.com/zwpaper/harmion/log"
+	"github.com/zwpaper/harmion/model"
 )
 
 type autoLyricsResponse struct {

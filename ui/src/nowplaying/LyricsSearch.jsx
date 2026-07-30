@@ -147,7 +147,7 @@ const useStyles = makeStyles(
       },
     },
   }),
-  { name: 'NDLyricsSearch' },
+  { name: 'HarmionLyricsSearch' },
 )
 
 const LyricsSearch = ({ trackId, trackName = '' }) => {

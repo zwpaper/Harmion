@@ -3,11 +3,11 @@ package model
 import (
 	"strings"
 
-	"github.com/navidrome/navidrome/log"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 	"github.com/sirupsen/logrus"
 	"github.com/sirupsen/logrus/hooks/test"
+	"github.com/zwpaper/harmion/log"
 )
 
 var _ = Describe("ParseLyrics", func() {

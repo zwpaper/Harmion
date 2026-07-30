@@ -3,8 +3,8 @@ package scheduler
 import (
 	"context"
 
-	"github.com/navidrome/navidrome/utils/singleton"
 	"github.com/robfig/cron/v3"
+	"github.com/zwpaper/harmion/utils/singleton"
 )
 
 type Scheduler interface {

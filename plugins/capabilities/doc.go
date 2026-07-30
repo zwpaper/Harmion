@@ -1,28 +1,28 @@
-// Package capabilities defines Go interfaces for Navidrome plugin capabilities.
+// Package capabilities defines Go interfaces for Harmion plugin capabilities.
 //
 // These interfaces serve as the source of truth for capability definitions.
-// The ndpgen tool generates:
+// The harmionpdkgen tool generates:
 //   - Go export wrappers in plugins/pdk/go/<capability>/ for Go plugins
 //   - XTP YAML schemas for non-Go plugins (Rust, TypeScript, etc.)
 //
 // Each capability is defined as an annotated interface:
 //
-//	//nd:capability name=metadata
+//	//harmion:capability name=metadata
 //	type MetadataAgent interface {
-//	    //nd:export name=nd_get_artist_biography
+//	    //harmion:export name=harmion_get_artist_biography
 //	    GetArtistBiography(ArtistRequest) (*ArtistBiographyResponse, error)
 //	}
 //
 // Annotation Reference:
 //
-//	//nd:capability name=<pkg> [required=true]
+//	//harmion:capability name=<pkg> [required=true]
 //	  - Marks an interface as a capability
 //	  - name: Generated package name (e.g., name=metadata → pdk/go/metadata/)
 //	  - required: If true, all methods must be implemented (default: false)
 //
-//	//nd:export name=<func>
+//	//harmion:export name=<func>
 //	  - Marks a method as an exported WASM function
-//	  - name: The export name (e.g., nd_get_artist_biography)
+//	  - name: The export name (e.g., harmion_get_artist_biography)
 //
 // Generated Code Structure:
 //

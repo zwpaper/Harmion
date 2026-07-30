@@ -29,14 +29,14 @@ This folder contains example plugins demonstrating various capabilities and lang
 make all
 ```
 
-This creates `.ndp` package files for each plugin.
+This creates `.hmp` package files for each plugin.
 
 ### Build Individual Plugin
 
 ```bash
-make minimal.ndp
-make wikimedia.ndp
-make discord-rich-presence-rs.ndp
+make minimal.hmp
+make wikimedia.hmp
+make discord-rich-presence-rs.hmp
 ```
 
 ### Clean
@@ -49,24 +49,24 @@ make clean
 
 ### With Extism CLI
 
-Test any plugin without running Harmion. First extract the `.wasm` file from the `.ndp` package:
+Test any plugin without running Harmion. First extract the `.wasm` file from the `.hmp` package:
 
 ```bash
 # Install: https://extism.org/docs/install
 
 # Extract the wasm file from the package
-unzip -p minimal.ndp plugin.wasm > minimal.wasm
+unzip -p minimal.hmp plugin.wasm > minimal.wasm
 
 # Test a capability function
-extism call minimal.wasm nd_get_artist_biography --wasi \
+extism call minimal.wasm harmion_get_artist_biography --wasi \
   --input '{"id":"1","name":"The Beatles"}'
 ```
 
 For plugins that make HTTP requests, allow the hosts:
 
 ```bash
-unzip -p wikimedia.ndp plugin.wasm > wikimedia.wasm
-extism call wikimedia.wasm nd_get_artist_biography --wasi \
+unzip -p wikimedia.hmp plugin.wasm > wikimedia.wasm
+extism call wikimedia.wasm harmion_get_artist_biography --wasi \
   --input '{"id":"1","name":"Yussef Dayes"}' \
   --allow-host "query.wikidata.org" \
   --allow-host "en.wikipedia.org"
@@ -74,8 +74,8 @@ extism call wikimedia.wasm nd_get_artist_biography --wasi \
 
 ### With Harmion
 
-1. Copy the `.ndp` file to your plugins folder
-2. Enable plugins in `navidrome.toml`:
+1. Copy the `.hmp` file to your plugins folder
+2. Enable plugins in `harmion.toml`:
    ```toml
    [Plugins]
    Enabled = true
@@ -97,7 +97,7 @@ cp -r minimal my-plugin
 cd my-plugin
 # Edit main.go and manifest.json
 tinygo build -o plugin.wasm -target wasip1 -buildmode=c-shared .
-zip -j my-plugin.ndp manifest.json plugin.wasm
+zip -j my-plugin.hmp manifest.json plugin.wasm
 ```
 
 ### Option 2: Bootstrap with XTP CLI
@@ -116,7 +116,7 @@ xtp plugin init \
 # Then create manifest.json and package
 cd my-plugin
 xtp plugin build
-zip -j my-plugin.ndp manifest.json dist/plugin.wasm
+zip -j my-plugin.hmp manifest.json dist/plugin.wasm
 ```
 
 Available schemas in [../schemas/](../schemas/):

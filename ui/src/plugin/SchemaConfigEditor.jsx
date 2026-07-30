@@ -124,7 +124,7 @@ const useStyles = makeStyles(
       wordBreak: 'break-word',
     },
   }),
-  { name: 'NDSchemaConfigEditor' },
+  { name: 'HarmionSchemaConfigEditor' },
 )
 
 // Custom renderers with outlined text inputs and always-expanded array layout

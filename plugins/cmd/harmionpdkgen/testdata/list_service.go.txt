@@ -1,0 +1,13 @@
+package testpkg
+
+import "context"
+
+type Filter struct {
+	Active bool
+}
+
+//harmion:hostservice name=List permission=list
+type ListService interface {
+	//harmion:hostfunc
+	Items(ctx context.Context, name string, filter Filter) (count int32, err error)
+}

@@ -1,0 +1,19 @@
+[package]
+name = "harmion-pdk"
+version = "0.1.0"
+edition = "2021"
+description = "Harmion Plugin Development Kit for Rust"
+authors = ["Harmion Team"]
+license = "GPL-3.0"
+readme = "../README.md"
+
+[lib]
+crate-type = ["rlib"]
+
+[dependencies]
+harmion-pdk-host = { path = "../harmion-pdk-host" }
+harmion-pdk-capabilities = { path = "../harmion-pdk-capabilities" }
+harmion-pdk-types = { path = "../harmion-pdk-types" }
+extism-pdk = "1.2"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"

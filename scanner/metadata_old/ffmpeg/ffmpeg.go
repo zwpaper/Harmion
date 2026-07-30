@@ -9,9 +9,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/navidrome/navidrome/core/ffmpeg"
-	"github.com/navidrome/navidrome/log"
-	"github.com/navidrome/navidrome/scanner/metadata_old"
+	"github.com/zwpaper/harmion/core/ffmpeg"
+	"github.com/zwpaper/harmion/log"
+	"github.com/zwpaper/harmion/scanner/metadata_old"
 )
 
 const ExtractorID = "ffmpeg"

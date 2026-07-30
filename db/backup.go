@@ -12,12 +12,12 @@ import (
 	"time"
 
 	"github.com/mattn/go-sqlite3"
-	"github.com/navidrome/navidrome/conf"
-	"github.com/navidrome/navidrome/log"
+	"github.com/zwpaper/harmion/conf"
+	"github.com/zwpaper/harmion/log"
 )
 
 const (
-	backupPrefix      = "navidrome_backup"
+	backupPrefix      = "harmion_backup"
 	backupRegexString = backupPrefix + "_(.+)\\.db"
 )
 

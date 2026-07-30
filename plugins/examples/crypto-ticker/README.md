@@ -24,29 +24,29 @@ The plugin will append `-USD` to any symbol without a trading pair specified.
 
 1. On plugin initialization, connects to Coinbase's WebSocket API
 2. Subscribes to ticker updates for the configured cryptocurrencies
-3. Incoming ticker data is processed via `nd_websocket_on_text_message` callback
+3. Incoming ticker data is processed via `harmion_websocket_on_text_message` callback
 4. On connection loss, schedules a reconnection attempt via the scheduler service
 5. Reconnection is attempted until successful
 
 ## Building
 
-To build the plugin and package as `.ndp`:
+To build the plugin and package as `.hmp`:
 
 ```bash
 # Using TinyGo (recommended - smaller binary)
 tinygo build -o plugin.wasm -target wasip1 -buildmode=c-shared .
-zip -j crypto-ticker.ndp manifest.json plugin.wasm
+zip -j crypto-ticker.hmp manifest.json plugin.wasm
 ```
 
 Or from the `plugins/examples/` directory:
 
 ```bash
-make crypto-ticker.ndp
+make crypto-ticker.hmp
 ```
 
 ## Installation
 
-Copy the resulting `crypto-ticker.ndp` to your Harmion plugins folder.
+Copy the resulting `crypto-ticker.hmp` to your Harmion plugins folder.
 
 ## Example Output
 
@@ -77,10 +77,10 @@ This plugin imports the Harmion PDK subpackages directly:
 
 ```go
 import (
-    "github.com/navidrome/navidrome/plugins/pdk/go/host"
-    "github.com/navidrome/navidrome/plugins/pdk/go/lifecycle"
-    "github.com/navidrome/navidrome/plugins/pdk/go/scheduler"
-    "github.com/navidrome/navidrome/plugins/pdk/go/websocket"
+    "github.com/zwpaper/harmion/plugins/pdk/go/host"
+    "github.com/zwpaper/harmion/plugins/pdk/go/lifecycle"
+    "github.com/zwpaper/harmion/plugins/pdk/go/scheduler"
+    "github.com/zwpaper/harmion/plugins/pdk/go/websocket"
 )
 ```
 

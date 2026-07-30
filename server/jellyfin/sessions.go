@@ -5,14 +5,14 @@ import (
 	"encoding/json"
 	"net/http"
 
-	"github.com/navidrome/navidrome/core/scrobbler"
-	"github.com/navidrome/navidrome/log"
-	"github.com/navidrome/navidrome/model/request"
-	"github.com/navidrome/navidrome/server/jellyfin/dto"
+	"github.com/zwpaper/harmion/core/scrobbler"
+	"github.com/zwpaper/harmion/log"
+	"github.com/zwpaper/harmion/model/request"
+	"github.com/zwpaper/harmion/server/jellyfin/dto"
 )
 
 // playbackReport is the subset of Jellyfin's PlaybackStartInfo/PlaybackProgressInfo
-// fields Navidrome needs to keep its playback/scrobbling state in sync.
+// fields Harmion needs to keep its playback/scrobbling state in sync.
 type playbackReport struct {
 	ItemId        string `json:"ItemId"`
 	PositionTicks int64  `json:"PositionTicks"`
@@ -109,7 +109,7 @@ func (api *Router) reportPlaybackStopped(w http.ResponseWriter, r *http.Request)
 }
 
 // postCapabilities acknowledges Jellyfin session-capability negotiation.
-// Navidrome doesn't track per-session client capabilities, so this is a no-op.
+// Harmion doesn't track per-session client capabilities, so this is a no-op.
 func (api *Router) postCapabilities(w http.ResponseWriter, _ *http.Request) {
 	w.WriteHeader(http.StatusNoContent)
 }

@@ -106,7 +106,7 @@ const useStyles = makeStyles(
       },
     },
   }),
-  { name: 'NDNowPlayingLyrics' },
+  { name: 'HarmionNowPlayingLyrics' },
 )
 
 const LyricsPanel = ({

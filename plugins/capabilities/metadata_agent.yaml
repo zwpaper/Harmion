@@ -1,6 +1,6 @@
 version: v1-draft
 exports:
-    nd_get_artist_mbid:
+    harmion_get_artist_mbid:
         description: GetArtistMBID retrieves the MusicBrainz ID for an artist.
         input:
             $ref: '#/components/schemas/ArtistMBIDRequest'
@@ -8,7 +8,7 @@ exports:
         output:
             $ref: '#/components/schemas/ArtistMBIDResponse'
             contentType: application/json
-    nd_get_artist_url:
+    harmion_get_artist_url:
         description: GetArtistURL retrieves the external URL for an artist.
         input:
             $ref: '#/components/schemas/ArtistRequest'
@@ -16,7 +16,7 @@ exports:
         output:
             $ref: '#/components/schemas/ArtistURLResponse'
             contentType: application/json
-    nd_get_artist_biography:
+    harmion_get_artist_biography:
         description: GetArtistBiography retrieves the biography for an artist.
         input:
             $ref: '#/components/schemas/ArtistRequest'
@@ -24,7 +24,7 @@ exports:
         output:
             $ref: '#/components/schemas/ArtistBiographyResponse'
             contentType: application/json
-    nd_get_similar_artists:
+    harmion_get_similar_artists:
         description: GetSimilarArtists retrieves similar artists for a given artist.
         input:
             $ref: '#/components/schemas/SimilarArtistsRequest'
@@ -32,7 +32,7 @@ exports:
         output:
             $ref: '#/components/schemas/SimilarArtistsResponse'
             contentType: application/json
-    nd_get_artist_images:
+    harmion_get_artist_images:
         description: GetArtistImages retrieves images for an artist.
         input:
             $ref: '#/components/schemas/ArtistRequest'
@@ -40,7 +40,7 @@ exports:
         output:
             $ref: '#/components/schemas/ArtistImagesResponse'
             contentType: application/json
-    nd_get_artist_top_songs:
+    harmion_get_artist_top_songs:
         description: GetArtistTopSongs retrieves top songs for an artist.
         input:
             $ref: '#/components/schemas/TopSongsRequest'
@@ -48,7 +48,7 @@ exports:
         output:
             $ref: '#/components/schemas/TopSongsResponse'
             contentType: application/json
-    nd_get_album_info:
+    harmion_get_album_info:
         description: GetAlbumInfo retrieves album information.
         input:
             $ref: '#/components/schemas/AlbumRequest'
@@ -56,7 +56,7 @@ exports:
         output:
             $ref: '#/components/schemas/AlbumInfoResponse'
             contentType: application/json
-    nd_get_album_images:
+    harmion_get_album_images:
         description: GetAlbumImages retrieves images for an album.
         input:
             $ref: '#/components/schemas/AlbumRequest'
@@ -64,7 +64,7 @@ exports:
         output:
             $ref: '#/components/schemas/AlbumImagesResponse'
             contentType: application/json
-    nd_get_similar_songs_by_track:
+    harmion_get_similar_songs_by_track:
         description: GetSimilarSongsByTrack retrieves songs similar to a specific track.
         input:
             $ref: '#/components/schemas/SimilarSongsByTrackRequest'
@@ -72,7 +72,7 @@ exports:
         output:
             $ref: '#/components/schemas/SimilarSongsResponse'
             contentType: application/json
-    nd_get_similar_songs_by_album:
+    harmion_get_similar_songs_by_album:
         description: GetSimilarSongsByAlbum retrieves songs similar to tracks on an album.
         input:
             $ref: '#/components/schemas/SimilarSongsByAlbumRequest'
@@ -80,7 +80,7 @@ exports:
         output:
             $ref: '#/components/schemas/SimilarSongsResponse'
             contentType: application/json
-    nd_get_similar_songs_by_artist:
+    harmion_get_similar_songs_by_artist:
         description: GetSimilarSongsByArtist retrieves songs similar to an artist's catalog.
         input:
             $ref: '#/components/schemas/SimilarSongsByArtistRequest'

@@ -7,9 +7,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/navidrome/navidrome/conf"
-	"github.com/navidrome/navidrome/log"
 	"github.com/rjeczalik/notify"
+	"github.com/zwpaper/harmion/conf"
+	"github.com/zwpaper/harmion/log"
 )
 
 // debounceDuration is the time to wait before acting on file events
@@ -84,7 +84,7 @@ func (m *Manager) watcherLoop() {
 func (m *Manager) handleWatcherEvent(event notify.EventInfo) {
 	path := event.Path()
 
-	// Only process .ndp package files
+	// Only process .hmp package files
 	if !strings.HasSuffix(path, PackageExtension) {
 		return
 	}
@@ -147,10 +147,10 @@ func (m *Manager) processPluginEvent(pluginName string) {
 	m.debounceMu.Unlock()
 
 	folder := conf.Server.Plugins.Folder.String()
-	ndpPath := filepath.Join(folder, pluginName+PackageExtension)
+	packagePath := filepath.Join(folder, pluginName+PackageExtension)
 
-	action := determinePluginAction(ndpPath)
-	log.Debug(m.ctx, "Plugin event action", "plugin", pluginName, "action", action, "path", ndpPath)
+	action := determinePluginAction(packagePath)
+	log.Debug(m.ctx, "Plugin event action", "plugin", pluginName, "action", action, "path", packagePath)
 
 	ctx := adminContext(m.ctx)
 	repo := m.ds.Plugin(ctx)
@@ -158,7 +158,7 @@ func (m *Manager) processPluginEvent(pluginName string) {
 	switch action {
 	case actionUpdate:
 		// File changed - check SHA256 first, then extract manifest if needed
-		sha256Hash, err := ComputeFileSHA256(ndpPath)
+		sha256Hash, err := ComputeFileSHA256(packagePath)
 		if err != nil {
 			log.Error(m.ctx, "Failed to compute SHA256 for changed plugin", "plugin", pluginName, err)
 			return
@@ -167,12 +167,12 @@ func (m *Manager) processPluginEvent(pluginName string) {
 		dbPlugin, err := repo.Get(pluginName)
 		if err != nil {
 			// Plugin not in DB yet, need full manifest extraction to add it
-			metadata, extractErr := m.extractManifest(ndpPath)
+			metadata, extractErr := m.extractManifest(packagePath)
 			if extractErr != nil {
 				log.Error(m.ctx, "Failed to extract manifest from new plugin", "plugin", pluginName, extractErr)
 				return
 			}
-			if addErr := m.addPluginToDB(m.ctx, repo, pluginName, ndpPath, metadata); addErr != nil {
+			if addErr := m.addPluginToDB(m.ctx, repo, pluginName, packagePath, metadata); addErr != nil {
 				log.Error(m.ctx, "Failed to add plugin to DB", "plugin", pluginName, addErr)
 			}
 			return
@@ -184,7 +184,7 @@ func (m *Manager) processPluginEvent(pluginName string) {
 		}
 
 		// Plugin changed - now extract full manifest
-		metadata, err := m.extractManifest(ndpPath)
+		metadata, err := m.extractManifest(packagePath)
 		if err != nil {
 			log.Error(m.ctx, "Failed to extract manifest from changed plugin", "plugin", pluginName, err)
 			// Update error in DB
@@ -198,7 +198,7 @@ func (m *Manager) processPluginEvent(pluginName string) {
 			return
 		}
 
-		if err := m.updatePluginInDB(m.ctx, repo, dbPlugin, ndpPath, metadata); err != nil {
+		if err := m.updatePluginInDB(m.ctx, repo, dbPlugin, packagePath, metadata); err != nil {
 			log.Error(m.ctx, "Failed to update plugin in DB", "plugin", pluginName, err)
 		}
 

@@ -1,7 +1,7 @@
 package tests
 
 import (
-	"github.com/navidrome/navidrome/model"
+	"github.com/zwpaper/harmion/model"
 )
 
 type MockedGenreRepo struct {

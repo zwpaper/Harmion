@@ -1,9 +1,9 @@
 package types_test
 
 import (
-	"github.com/navidrome/navidrome/plugins/types"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
+	"github.com/zwpaper/harmion/plugins/types"
 )
 
 var _ = Describe("SongRef", func() {

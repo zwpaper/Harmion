@@ -17,8 +17,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/navidrome/navidrome/consts"
-	"github.com/navidrome/navidrome/model"
+	"github.com/zwpaper/harmion/consts"
+	"github.com/zwpaper/harmion/model"
 )
 
 const (
@@ -271,7 +271,7 @@ func (c *lrclibClient) getJSONOnce(ctx context.Context, path string, params url.
 		return err
 	}
 	req.Header.Set("Accept", "application/json")
-	req.Header.Set("User-Agent", consts.HTTPUserAgent+" (https://github.com/zwpaper/navidrome)")
+	req.Header.Set("User-Agent", consts.HTTPUserAgent+" (https://github.com/zwpaper/harmion)")
 
 	resp, err := c.httpClient.Do(req)
 	c.lastRequestAt = c.now()

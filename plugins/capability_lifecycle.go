@@ -3,14 +3,14 @@ package plugins
 import (
 	"context"
 
-	"github.com/navidrome/navidrome/log"
+	"github.com/zwpaper/harmion/log"
 )
 
 // CapabilityLifecycle indicates the plugin has lifecycle callback functions.
-// Detected when the plugin exports the nd_on_init function.
+// Detected when the plugin exports the harmion_on_init function.
 const CapabilityLifecycle Capability = "Lifecycle"
 
-const FuncOnInit = "nd_on_init"
+const FuncOnInit = "harmion_on_init"
 
 func init() {
 	registerCapability(
@@ -19,7 +19,7 @@ func init() {
 	)
 }
 
-// callPluginInit calls the plugin's nd_on_init function if it has the Lifecycle capability.
+// callPluginInit calls the plugin's harmion_on_init function if it has the Lifecycle capability.
 // This is called after the plugin is fully loaded with all services registered.
 func callPluginInit(ctx context.Context, instance *plugin) {
 	if !hasCapability(instance.capabilities, CapabilityLifecycle) {

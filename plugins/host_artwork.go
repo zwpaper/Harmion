@@ -3,9 +3,9 @@ package plugins
 import (
 	"context"
 
-	"github.com/navidrome/navidrome/core/publicurl"
-	"github.com/navidrome/navidrome/model"
-	"github.com/navidrome/navidrome/plugins/host"
+	"github.com/zwpaper/harmion/core/publicurl"
+	"github.com/zwpaper/harmion/model"
+	"github.com/zwpaper/harmion/plugins/host"
 )
 
 type artworkServiceImpl struct{}

@@ -85,7 +85,7 @@ const useStyles = makeStyles(
       wordBreak: 'break-word',
     },
   }),
-  { name: 'NDMobileArtistDetails' },
+  { name: 'HarmionMobileArtistDetails' },
 )
 
 const MobileArtistDetails = ({ artistInfo, biography, record }) => {

@@ -27,7 +27,7 @@ const useStyles = makeStyles(
     },
   }),
   {
-    name: 'NDPlaylistShow',
+    name: 'HarmionPlaylistShow',
   },
 )
 

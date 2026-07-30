@@ -1,0 +1,9 @@
+package testpkg
+
+import "context"
+
+//harmion:hostservice name=Counter permission=counter
+type CounterService interface {
+	//harmion:hostfunc
+	Count(ctx context.Context, name string) (value int32)
+}

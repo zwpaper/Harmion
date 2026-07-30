@@ -1,6 +1,6 @@
-//! Webhook Scrobbler Plugin for Navidrome
+//! Webhook Scrobbler Plugin for Harmion
 //!
-//! This plugin demonstrates how to build a Navidrome plugin in Rust using the nd-pdk crate.
+//! This plugin demonstrates how to build a Harmion plugin in Rust using the harmion-pdk crate.
 //! It implements the Scrobbler capability and sends HTTP GET requests to configured URLs
 //! whenever a track is scrobbled.
 //!
@@ -13,13 +13,13 @@
 //! ```
 
 use extism_pdk::{config, error, http, info, warn, HttpRequest};
-use nd_pdk::scrobbler::{
+use harmion_pdk::scrobbler::{
     Error, IsAuthorizedRequest, NowPlayingRequest, PlaybackReportRequest, ScrobbleRequest,
     Scrobbler,
 };
 
 // Register the WASM exports for the Scrobbler capability
-nd_pdk::register_scrobbler!(WebhookPlugin);
+harmion_pdk::register_scrobbler!(WebhookPlugin);
 
 // ============================================================================
 // Plugin Implementation

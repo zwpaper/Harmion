@@ -26,7 +26,7 @@ type HTTPResponse struct {
 // from the http permission in the manifest. Redirects are followed but each
 // redirect destination is also validated against the allowed hosts.
 //
-//nd:hostservice name=HTTP permission=http
+//harmion:hostservice name=HTTP permission=http
 type HTTPService interface {
 	// Send executes an HTTP request and returns the response.
 	//
@@ -36,6 +36,6 @@ type HTTPService interface {
 	// Returns the HTTP response with status code, headers, and body.
 	// Network errors, timeouts, and permission failures are returned as Go errors.
 	// Successful HTTP calls (including 4xx/5xx status codes) return a non-nil response with nil error.
-	//nd:hostfunc
+	//harmion:hostfunc
 	Send(ctx context.Context, request HTTPRequest) (*HTTPResponse, error)
 }

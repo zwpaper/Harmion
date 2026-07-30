@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://navidrome.org/schemas/Manifest.json",
+  "$id": "https://github.com/zwpaper/harmion/blob/main/plugins/manifest-schema.json",
   "title": "Manifest",
   "description": "Plugin manifest for Harmion plugins",
   "type": "object",

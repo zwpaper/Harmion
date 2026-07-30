@@ -7,12 +7,12 @@ import (
 	"os"
 	"time"
 
-	"github.com/navidrome/navidrome/conf"
-	"github.com/navidrome/navidrome/conf/configtest"
-	. "github.com/navidrome/navidrome/db"
-	"github.com/navidrome/navidrome/tests"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
+	"github.com/zwpaper/harmion/conf"
+	"github.com/zwpaper/harmion/conf/configtest"
+	. "github.com/zwpaper/harmion/db"
+	"github.com/zwpaper/harmion/tests"
 )
 
 func shortTime(year int, month time.Month, day, hour, minute int) time.Time {
@@ -58,7 +58,7 @@ var _ = Describe("database backups", func() {
 		BeforeEach(func() {
 			DeferCleanup(configtest.SetupConfig())
 
-			tempFolder, err := os.MkdirTemp("", "navidrome_backup")
+			tempFolder, err := os.MkdirTemp("", "harmion_backup")
 			Expect(err).ToNot(HaveOccurred())
 			conf.Server.Backup.Path = conf.NewDir(tempFolder)
 
@@ -116,7 +116,7 @@ var _ = Describe("database backups", func() {
 		})
 
 		BeforeEach(func() {
-			tempFolder, err := os.MkdirTemp("", "navidrome_backup")
+			tempFolder, err := os.MkdirTemp("", "harmion_backup")
 			Expect(err).ToNot(HaveOccurred())
 			conf.Server.Backup.Path = conf.NewDir(tempFolder)
 

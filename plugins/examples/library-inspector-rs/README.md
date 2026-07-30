@@ -23,20 +23,20 @@ rustup target add wasm32-wasip1
 # Build the plugin
 cargo build --target wasm32-wasip1 --release
 
-# Package as .ndp
-zip -j library-inspector.ndp manifest.json target/wasm32-wasip1/release/library_inspector.wasm
+# Package as .hmp
+zip -j library-inspector.hmp manifest.json target/wasm32-wasip1/release/library_inspector.wasm
 ```
 
 Or use the provided Makefile from the examples directory:
 
 ```bash
 cd plugins/examples
-make library-inspector.ndp
+make library-inspector.hmp
 ```
 
 ## Installation
 
-1. Copy the `.ndp` file to your Harmion plugins folder
+1. Copy the `.hmp` file to your Harmion plugins folder
 2. Enable plugins in your Harmion configuration:
 
 ```toml

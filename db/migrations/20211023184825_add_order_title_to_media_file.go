@@ -6,8 +6,8 @@ import (
 	"strings"
 
 	"github.com/deluan/sanitize"
-	"github.com/navidrome/navidrome/log"
 	"github.com/pressly/goose/v3"
+	"github.com/zwpaper/harmion/log"
 )
 
 func init() {

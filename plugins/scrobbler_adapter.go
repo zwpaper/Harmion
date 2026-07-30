@@ -5,11 +5,11 @@ import (
 	"errors"
 	"strings"
 
-	"github.com/navidrome/navidrome/core/scrobbler"
-	"github.com/navidrome/navidrome/model"
-	"github.com/navidrome/navidrome/model/request"
-	"github.com/navidrome/navidrome/plugins/capabilities"
-	"github.com/navidrome/navidrome/plugins/types"
+	"github.com/zwpaper/harmion/core/scrobbler"
+	"github.com/zwpaper/harmion/model"
+	"github.com/zwpaper/harmion/model/request"
+	"github.com/zwpaper/harmion/plugins/capabilities"
+	"github.com/zwpaper/harmion/plugins/types"
 )
 
 // CapabilityScrobbler indicates the plugin can receive scrobble events.
@@ -18,10 +18,10 @@ const CapabilityScrobbler Capability = "Scrobbler"
 
 // Scrobbler function names (snake_case as per design)
 const (
-	FuncScrobblerIsAuthorized   = "nd_scrobbler_is_authorized"
-	FuncScrobblerNowPlaying     = "nd_scrobbler_now_playing"
-	FuncScrobblerScrobble       = "nd_scrobbler_scrobble"
-	FuncScrobblerPlaybackReport = "nd_scrobbler_playback_report"
+	FuncScrobblerIsAuthorized   = "harmion_scrobbler_is_authorized"
+	FuncScrobblerNowPlaying     = "harmion_scrobbler_now_playing"
+	FuncScrobblerScrobble       = "harmion_scrobbler_scrobble"
+	FuncScrobblerPlaybackReport = "harmion_scrobbler_playback_report"
 )
 
 func init() {

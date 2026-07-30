@@ -6,9 +6,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/navidrome/navidrome/utils/req"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
+	"github.com/zwpaper/harmion/utils/req"
 )
 
 func TestUtils(t *testing.T) {

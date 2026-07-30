@@ -67,12 +67,12 @@ const useStyles = makeStyles((theme) => ({
   },
 }))
 
-const repository = 'github.com/zwpaper/navidrome'
+const repository = 'github.com/zwpaper/harmion'
 const links = {
   source: repository,
   bugReports: `${repository}/issues/new/choose`,
   license: `${repository}/blob/main/LICENSE`,
-  upstream: 'github.com/navidrome/navidrome',
+  upstream: 'github.com/zwpaper/harmion',
 }
 
 const LinkToVersion = ({ version }) => {
@@ -220,7 +220,7 @@ const ConfigTabContent = ({ configData }) => {
 
   const handleDownloadToml = () => {
     const tomlContent = configToToml(configData, translate)
-    const tomlFile = new File([tomlContent], 'navidrome.toml', {
+    const tomlFile = new File([tomlContent], 'harmion.toml', {
       type: 'text/plain',
     })
 
@@ -289,7 +289,7 @@ const ConfigTabContent = ({ configData }) => {
                   {translate('about.config.configurationFile')}
                 </TableCell>
                 <TableCell align="left" className={classes.envVarColumn}>
-                  ND_CONFIGFILE
+                  HARMION_CONFIGFILE
                 </TableCell>
                 <TableCell align="left">{configData.configFile}</TableCell>
               </TableRow>

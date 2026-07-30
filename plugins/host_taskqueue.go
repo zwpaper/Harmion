@@ -13,11 +13,11 @@ import (
 	"time"
 
 	_ "github.com/mattn/go-sqlite3"
-	"github.com/navidrome/navidrome/conf"
-	"github.com/navidrome/navidrome/log"
-	"github.com/navidrome/navidrome/model/id"
-	"github.com/navidrome/navidrome/plugins/capabilities"
-	"github.com/navidrome/navidrome/plugins/host"
+	"github.com/zwpaper/harmion/conf"
+	"github.com/zwpaper/harmion/log"
+	"github.com/zwpaper/harmion/model/id"
+	"github.com/zwpaper/harmion/plugins/capabilities"
+	"github.com/zwpaper/harmion/plugins/host"
 	"golang.org/x/time/rate"
 )
 
@@ -44,7 +44,7 @@ const (
 // CapabilityTaskWorker indicates the plugin can receive task execution callbacks.
 const CapabilityTaskWorker Capability = "TaskWorker"
 
-const FuncTaskWorkerCallback = "nd_task_execute"
+const FuncTaskWorkerCallback = "harmion_task_execute"
 
 func init() {
 	registerCapability(CapabilityTaskWorker, FuncTaskWorkerCallback)
@@ -499,7 +499,7 @@ func (s *taskQueueServiceImpl) revertTaskToPending(taskID string) {
 	}
 }
 
-// defaultInvokeCallback calls the plugin's nd_task_execute function.
+// defaultInvokeCallback calls the plugin's harmion_task_execute function.
 func (s *taskQueueServiceImpl) defaultInvokeCallback(ctx context.Context, queueName, taskID string, payload []byte, attempt int32) (string, error) {
 	s.manager.mu.RLock()
 	p, ok := s.manager.plugins[s.pluginName]

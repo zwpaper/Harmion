@@ -6,10 +6,10 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/navidrome/navidrome/conf"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 	"github.com/spf13/viper"
+	"github.com/zwpaper/harmion/conf"
 )
 
 func TestConfiguration(t *testing.T) {
@@ -147,8 +147,8 @@ var _ = Describe("Configuration", func() {
 			conf.ResetConf()
 		})
 
-		It("remaps ND_-prefixed keys to canonical keys", func() {
-			filename := filepath.Join("testdata", "cfg_nd_keys.toml")
+		It("remaps HARMION_-prefixed keys to canonical keys", func() {
+			filename := filepath.Join("testdata", "cfg_harmion_keys.toml")
 			conf.InitConfig(filename, false)
 			conf.Load(true)
 
@@ -157,18 +157,18 @@ var _ = Describe("Configuration", func() {
 			Expect(conf.Server.Scanner.Schedule).To(Equal("@every 1h"))
 		})
 
-		It("exits with fatal error when both ND_ and canonical key exist", func() {
-			filename := filepath.Join("testdata", "cfg_nd_conflict.toml")
+		It("exits with fatal error when both HARMION_ and canonical key exist", func() {
+			filename := filepath.Join("testdata", "cfg_harmion_conflict.toml")
 			conf.InitConfig(filename, false)
 
 			Expect(func() { conf.Load(true) }).To(PanicWith(And(
-				ContainSubstring("ND_ADDRESS"),
+				ContainSubstring("HARMION_ADDRESS"),
 				ContainSubstring("Address"),
 				ContainSubstring("only needed for environment variables"),
 			)))
 		})
 
-		It("does nothing when no ND_ keys are present", func() {
+		It("does nothing when no HARMION_ keys are present", func() {
 			filename := filepath.Join("testdata", "cfg.toml")
 			conf.InitConfig(filename, false)
 			conf.Load(true)

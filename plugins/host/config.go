@@ -12,7 +12,7 @@ import "context"
 //
 // This service is always available and does not require a permission in the manifest.
 //
-//nd:hostservice name=Config
+//harmion:hostservice name=Config
 type ConfigService interface {
 	// Get retrieves a configuration value as a string.
 	//
@@ -20,7 +20,7 @@ type ConfigService interface {
 	//   - key: The configuration key
 	//
 	// Returns the value and whether the key exists.
-	//nd:hostfunc
+	//harmion:hostfunc
 	Get(ctx context.Context, key string) (value string, exists bool)
 
 	// GetInt retrieves a configuration value as an integer.
@@ -30,7 +30,7 @@ type ConfigService interface {
 	//
 	// Returns the value and whether the key exists. If the key exists but the
 	// value cannot be parsed as an integer, exists will be false.
-	//nd:hostfunc
+	//harmion:hostfunc
 	GetInt(ctx context.Context, key string) (value int64, exists bool)
 
 	// Keys returns configuration keys matching the given prefix.
@@ -39,6 +39,6 @@ type ConfigService interface {
 	//   - prefix: Key prefix to filter by. If empty, returns all keys.
 	//
 	// Returns a sorted slice of matching configuration keys.
-	//nd:hostfunc
+	//harmion:hostfunc
 	Keys(ctx context.Context, prefix string) (keys []string)
 }

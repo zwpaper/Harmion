@@ -1,0 +1,15 @@
+package testpkg
+
+import "context"
+
+//harmion:hostservice name=Config permission=config
+type ConfigService interface {
+	//harmion:hostfunc
+	Get(ctx context.Context, key string) (value string, exists bool, err error)
+
+	//harmion:hostfunc
+	Set(ctx context.Context, key string, value string) error
+
+	//harmion:hostfunc
+	Has(ctx context.Context, key string) (exists bool, err error)
+}

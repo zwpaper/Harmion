@@ -10,10 +10,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/navidrome/navidrome/consts"
-	"github.com/navidrome/navidrome/log"
-	"github.com/navidrome/navidrome/utils/cache"
-	"github.com/navidrome/navidrome/utils/random"
+	"github.com/zwpaper/harmion/consts"
+	"github.com/zwpaper/harmion/log"
+	"github.com/zwpaper/harmion/utils/cache"
+	"github.com/zwpaper/harmion/utils/random"
 	"gopkg.in/yaml.v3"
 )
 

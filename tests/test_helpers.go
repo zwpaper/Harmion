@@ -6,12 +6,12 @@ import (
 	"path/filepath"
 	"runtime"
 
-	"github.com/navidrome/navidrome/db"
-	"github.com/navidrome/navidrome/log"
-	"github.com/navidrome/navidrome/model/id"
 	"github.com/onsi/ginkgo/v2"
 	"github.com/sirupsen/logrus"
 	"github.com/sirupsen/logrus/hooks/test"
+	"github.com/zwpaper/harmion/db"
+	"github.com/zwpaper/harmion/log"
+	"github.com/zwpaper/harmion/model/id"
 )
 
 // SkipOnWindows marks the current spec (or surrounding BeforeEach) as skipped

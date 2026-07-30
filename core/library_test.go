@@ -9,16 +9,16 @@ import (
 	"sync"
 
 	"github.com/deluan/rest"
-	_ "github.com/navidrome/navidrome/adapters/gotaglib" // Register taglib extractor
-	"github.com/navidrome/navidrome/conf/configtest"
-	"github.com/navidrome/navidrome/core"
-	_ "github.com/navidrome/navidrome/core/storage/local" // Register local storage
-	"github.com/navidrome/navidrome/model"
-	"github.com/navidrome/navidrome/model/request"
-	"github.com/navidrome/navidrome/server/events"
-	"github.com/navidrome/navidrome/tests"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
+	_ "github.com/zwpaper/harmion/adapters/gotaglib" // Register taglib extractor
+	"github.com/zwpaper/harmion/conf/configtest"
+	"github.com/zwpaper/harmion/core"
+	_ "github.com/zwpaper/harmion/core/storage/local" // Register local storage
+	"github.com/zwpaper/harmion/model"
+	"github.com/zwpaper/harmion/model/request"
+	"github.com/zwpaper/harmion/server/events"
+	"github.com/zwpaper/harmion/tests"
 )
 
 // These tests require the local storage adapter and the taglib extractor to be registered.
@@ -58,7 +58,7 @@ var _ = Describe("Library Service", func() {
 
 		// Create a temporary directory for testing valid paths
 		var err error
-		tempDir, err = os.MkdirTemp("", "navidrome-library-test-")
+		tempDir, err = os.MkdirTemp("", "harmion-library-test-")
 		Expect(err).NotTo(HaveOccurred())
 		DeferCleanup(func() {
 			os.RemoveAll(tempDir)
@@ -128,7 +128,7 @@ var _ = Describe("Library Service", func() {
 
 				It("handles name uniqueness constraint violation from database", func() {
 					// Create the directory that will be used for the test
-					otherTempDir, err := os.MkdirTemp("", "navidrome-other-")
+					otherTempDir, err := os.MkdirTemp("", "harmion-other-")
 					Expect(err).NotTo(HaveOccurred())
 					DeferCleanup(func() { os.RemoveAll(otherTempDir) })
 
@@ -175,7 +175,7 @@ var _ = Describe("Library Service", func() {
 			})
 
 			It("updates an existing library successfully", func() {
-				newTempDir, err := os.MkdirTemp("", "navidrome-library-update-")
+				newTempDir, err := os.MkdirTemp("", "harmion-library-update-")
 				Expect(err).NotTo(HaveOccurred())
 				DeferCleanup(func() { os.RemoveAll(newTempDir) })
 
@@ -190,7 +190,7 @@ var _ = Describe("Library Service", func() {
 
 			It("fails when library doesn't exist", func() {
 				// Create a unique temporary directory to avoid path conflicts
-				uniqueTempDir, err := os.MkdirTemp("", "navidrome-nonexistent-")
+				uniqueTempDir, err := os.MkdirTemp("", "harmion-nonexistent-")
 				Expect(err).NotTo(HaveOccurred())
 				DeferCleanup(func() { os.RemoveAll(uniqueTempDir) })
 
@@ -257,7 +257,7 @@ var _ = Describe("Library Service", func() {
 
 				It("handles name uniqueness constraint violation during update", func() {
 					// Create additional temp directory for the test
-					otherTempDir, err := os.MkdirTemp("", "navidrome-other-")
+					otherTempDir, err := os.MkdirTemp("", "harmion-other-")
 					Expect(err).NotTo(HaveOccurred())
 					DeferCleanup(func() { os.RemoveAll(otherTempDir) })
 
@@ -285,7 +285,7 @@ var _ = Describe("Library Service", func() {
 
 				It("handles path uniqueness constraint violation during update", func() {
 					// Create additional temp directory for the test
-					otherTempDir, err := os.MkdirTemp("", "navidrome-other-")
+					otherTempDir, err := os.MkdirTemp("", "harmion-other-")
 					Expect(err).NotTo(HaveOccurred())
 					DeferCleanup(func() { os.RemoveAll(otherTempDir) })
 
@@ -634,7 +634,7 @@ var _ = Describe("Library Service", func() {
 			})
 
 			// Create a new temporary directory for the update
-			newTempDir, err := os.MkdirTemp("", "navidrome-library-update-")
+			newTempDir, err := os.MkdirTemp("", "harmion-library-update-")
 			Expect(err).NotTo(HaveOccurred())
 			DeferCleanup(func() { os.RemoveAll(newTempDir) })
 
@@ -758,7 +758,7 @@ var _ = Describe("Library Service", func() {
 				watcherManager.simulateExistingLibrary(model.Library{ID: 1, Name: "Original Library", Path: tempDir})
 
 				// Create a new temp directory for the update
-				newTempDir, err := os.MkdirTemp("", "navidrome-library-update-")
+				newTempDir, err := os.MkdirTemp("", "harmion-library-update-")
 				Expect(err).NotTo(HaveOccurred())
 				DeferCleanup(func() { os.RemoveAll(newTempDir) })
 

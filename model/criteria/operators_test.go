@@ -4,9 +4,9 @@ import (
 	"encoding/json"
 	"fmt"
 
-	. "github.com/navidrome/navidrome/model/criteria"
 	. "github.com/onsi/ginkgo/v2"
 	"github.com/onsi/gomega"
+	. "github.com/zwpaper/harmion/model/criteria"
 )
 
 var _ = BeforeSuite(func() {

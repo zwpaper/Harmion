@@ -1,11 +1,11 @@
-// Test lyrics plugin for Navidrome plugin system integration tests.
+// Test lyrics plugin for Harmion plugin system integration tests.
 package main
 
 import (
 	"fmt"
 
-	"github.com/navidrome/navidrome/plugins/pdk/go/lyrics"
-	"github.com/navidrome/navidrome/plugins/pdk/go/pdk"
+	"github.com/zwpaper/harmion/plugins/pdk/go/lyrics"
+	"github.com/zwpaper/harmion/plugins/pdk/go/pdk"
 )
 
 func init() {

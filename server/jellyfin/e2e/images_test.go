@@ -3,9 +3,9 @@ package e2e
 import (
 	"net/http"
 
-	"github.com/navidrome/navidrome/model/request"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
+	"github.com/zwpaper/harmion/model/request"
 )
 
 // The image endpoint is public and resolves artwork under an elevated (admin) context. The suite

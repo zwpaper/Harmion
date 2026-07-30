@@ -8,12 +8,12 @@ import (
 	"strings"
 
 	"github.com/Masterminds/squirrel"
-	"github.com/navidrome/navidrome/core"
-	"github.com/navidrome/navidrome/core/stream"
-	"github.com/navidrome/navidrome/model"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 	"github.com/stretchr/testify/mock"
+	"github.com/zwpaper/harmion/core"
+	"github.com/zwpaper/harmion/core/stream"
+	"github.com/zwpaper/harmion/model"
 )
 
 var _ = Describe("Archiver", func() {

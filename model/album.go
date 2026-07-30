@@ -6,7 +6,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/navidrome/navidrome/conf"
+	"github.com/zwpaper/harmion/conf"
 
 	"github.com/gohugoio/hashstructure"
 )

@@ -4,9 +4,9 @@ import (
 	"context"
 	"database/sql"
 
-	"github.com/navidrome/navidrome/consts"
-	"github.com/navidrome/navidrome/model/id"
 	"github.com/pressly/goose/v3"
+	"github.com/zwpaper/harmion/consts"
+	"github.com/zwpaper/harmion/model/id"
 )
 
 func init() {

@@ -2,51 +2,51 @@
 #
 # $FreeBSD: $
 #
-# PROVIDE: navidrome
+# PROVIDE: harmion
 # REQUIRE: NETWORKING
 # KEYWORD:
 #
-# Add the following lines to /etc/rc.conf to enable navidrome:
-# navidrome_enable="YES"
+# Add the following lines to /etc/rc.conf to enable harmion:
+# harmion_enable="YES"
 #
-# navidrome_enable (bool):              Set to YES to enable navidrome
+# harmion_enable (bool):              Set to YES to enable harmion
 #                                       Default: NO
-# navidrome_config (str):               navidrome configuration file
-#                                       Default: /usr/local/etc/navidrome/config.toml
-# navidrome_datafolder (str):   navidrome Folder to store application data 
+# harmion_config (str):               harmion configuration file
+#                                       Default: /usr/local/etc/harmion/config.toml
+# harmion_datafolder (str):   Harmion folder to store application data
 #                                       Default: www
-# navidrome_user (str):         navidrome daemon user
+# harmion_user (str):         harmion daemon user
 #                                       Default: www
-# navidrome_group (str):                navidrome daemon group
+# harmion_group (str):                harmion daemon group
 #                                       Default: www
 
 . /etc/rc.subr
 
-name="navidrome"
-rcvar="navidrome_enable"
+name="harmion"
+rcvar="harmion_enable"
 load_rc_config $name
 
-: ${navidrome_user:="www"}
-: ${navidrome_group:="www"}
-: ${navidrome_enable:="NO"}
-: ${navidrome_config:="/usr/local/etc/navidrome/config.toml"}
-: ${navidrome_flags=""}
-: ${navidrome_facility:="daemon"}
-: ${navidrome_priority:="debug"}
-: ${navidrome_datafolder:="/var/db/${name}"}
+: ${harmion_user:="www"}
+: ${harmion_group:="www"}
+: ${harmion_enable:="NO"}
+: ${harmion_config:="/usr/local/etc/harmion/config.toml"}
+: ${harmion_flags=""}
+: ${harmion_facility:="daemon"}
+: ${harmion_priority:="debug"}
+: ${harmion_datafolder:="/var/db/${name}"}
 
-required_dirs=${navidrome_datafolder}
-required_files=${navidrome_config}
+required_dirs=${harmion_datafolder}
+required_files=${harmion_config}
 procname="/usr/local/bin/${name}"
 pidfile="/var/run/${name}.pid"
 start_precmd="${name}_precmd"
 command=/usr/sbin/daemon
-command_args="-S -l ${navidrome_facility} -s ${navidrome_priority} -T ${name} -t ${name} -p ${pidfile} \
-        ${procname} --configfile ${navidrome_config} --datafolder ${navidrome_datafolder} ${navidrome_flags}"
+command_args="-S -l ${harmion_facility} -s ${harmion_priority} -T ${name} -t ${name} -p ${pidfile} \
+        ${procname} --configfile ${harmion_config} --datafolder ${harmion_datafolder} ${harmion_flags}"
 
-navidrome_precmd()
+harmion_precmd()
 {
-        install -o ${navidrome_user} /dev/null ${pidfile}
+        install -o ${harmion_user} /dev/null ${pidfile}
 }
 
 run_rc_command "$1"

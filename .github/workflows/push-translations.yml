@@ -3,14 +3,14 @@ name: POEditor export
 on:
   push:
     branches:
-      - master
+      - main
     paths:
       - 'resources/i18n/*.json'
 
 jobs:
   push-translations:
     runs-on: ubuntu-latest
-    if: ${{ github.repository_owner == 'navidrome' }}
+    if: ${{ github.repository_owner == 'zwpaper' }}
     steps:
       - uses: actions/checkout@v7
         with:

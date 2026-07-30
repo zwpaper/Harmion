@@ -2,12 +2,12 @@ name: "Pipeline: Test, Lint, Build"
 on:
   push:
     branches:
-      - master
+      - main
     tags:
       - "v*"
   pull_request:
     branches:
-      - master
+      - main
 
 concurrency:
   group: ${{ startsWith(github.ref, 'refs/tags/v') && 'tag' || 'branch' }}-${{ github.ref }}
@@ -134,12 +134,12 @@ jobs:
       - name: Test
         run: go test -shuffle=on -tags netgo,sqlite_fts5 -race ./... -v
 
-      - name: Test ndpgen
+      - name: Test Harmion PDK generator
         run: |
-          cd plugins/cmd/ndpgen
+          cd plugins/cmd/harmionpdkgen
           go test -shuffle=on -v
-          go build -o ndpgen .
-          ./ndpgen --help
+          go build -o harmionpdkgen .
+          ./harmionpdkgen --help
 
   go-windows:
     name: Test Go code (Windows)
@@ -206,13 +206,13 @@ jobs:
           CGO_ENABLED: "1"
         run: go test -shuffle=on -tags netgo,sqlite_fts5 ./... -v
 
-      - name: Test ndpgen
+      - name: Test Harmion PDK generator
         shell: pwsh
         run: |
-          cd plugins\cmd\ndpgen
+          cd plugins\cmd\harmionpdkgen
           go test -shuffle=on -v
-          go build -o ndpgen.exe .
-          .\ndpgen.exe --help
+          go build -o harmionpdkgen.exe .
+          .\harmionpdkgen.exe --help
 
   js:
     name: Test JS code
@@ -331,7 +331,7 @@ jobs:
       - name: Smoke-test binary
         if: env.IS_LINUX == 'true'
         run: |
-          BIN=./output/${{ env.PLATFORM }}/navidrome
+          BIN=./output/${{ env.PLATFORM }}/harmion
           chmod +x "$BIN"
           "$BIN" --help >/dev/null
           echo "OK: ${{ matrix.platform }} binary starts"
@@ -339,7 +339,7 @@ jobs:
       - name: Upload Binaries
         uses: actions/upload-artifact@v7
         with:
-          name: navidrome-${{ env.PLATFORM }}
+          name: harmion-${{ env.PLATFORM }}
           path: ./output
           retention-days: 7
 
@@ -478,7 +478,7 @@ jobs:
       - uses: actions/download-artifact@v8
         with:
           path: ./binaries
-          pattern: navidrome-windows*
+          pattern: harmion-windows*
           merge-multiple: true
 
       - name: Install Wix
@@ -496,7 +496,7 @@ jobs:
       - name: Upload MSI files
         uses: actions/upload-artifact@v7
         with:
-          name: navidrome-windows-installers
+          name: harmion-windows-installers
           path: binaries/msi/*.msi
           retention-days: 7
 
@@ -515,7 +515,7 @@ jobs:
       - uses: actions/download-artifact@v8
         with:
           path: ./binaries
-          pattern: navidrome-*
+          pattern: harmion-*
           merge-multiple: true
 
       - run: ls -lR ./binaries
@@ -541,14 +541,14 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: packages
-          path: dist/navidrome_0*
+          path: dist/harmion_0*
 
       - id: set-package-list
         name: Export list of generated packages
         run: |
           cd dist
           set +x
-          ITEMS=$(ls navidrome_0* | sed 's/^navidrome_0[^_]*_linux_//' | jq -R -s -c 'split("\n")[:-1]')
+          ITEMS=$(ls harmion_0* | sed 's/^harmion_0[^_]*_linux_//' | jq -R -s -c 'split("\n")[:-1]')
           echo $ITEMS
           echo "package_list=${ITEMS}" >> $GITHUB_OUTPUT
 
@@ -569,8 +569,8 @@ jobs:
       - name: Upload all-packages artifact
         uses: actions/upload-artifact@v7
         with:
-          name: navidrome_linux_${{ matrix.item }}
-          path: dist/navidrome_0*_linux_${{ matrix.item }}
+          name: harmion_linux_${{ matrix.item }}
+          path: dist/harmion_0*_linux_${{ matrix.item }}
 
 #  delete-artifacts:
 #    name: Delete unused artifacts

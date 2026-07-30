@@ -7,9 +7,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/navidrome/navidrome/utils/jsoncommentstrip"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
+	"github.com/zwpaper/harmion/utils/jsoncommentstrip"
 )
 
 func TestJsonCommentStrip(t *testing.T) {

@@ -5,10 +5,10 @@ import (
 	"errors"
 	"sync"
 
-	"github.com/navidrome/navidrome/core/stream"
-	"github.com/navidrome/navidrome/log"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
+	"github.com/zwpaper/harmion/core/stream"
+	"github.com/zwpaper/harmion/log"
 )
 
 var _ = Describe("TranscodeLimiter", func() {

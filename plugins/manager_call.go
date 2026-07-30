@@ -8,7 +8,7 @@ import (
 	"time"
 
 	extism "github.com/extism/go-sdk"
-	"github.com/navidrome/navidrome/log"
+	"github.com/zwpaper/harmion/log"
 )
 
 var errFunctionNotFound = errors.New("function not found")
@@ -67,12 +67,12 @@ func callPluginFunction[I any, O any](ctx context.Context, plugin *plugin, funcN
 			return result, ctx.Err()
 		}
 		plugin.metrics.RecordPluginRequest(ctx, plugin.name, funcName, false, elapsed.Milliseconds())
-		log.Trace(ctx, "Plugin call failed", "plugin", plugin.name, "function", funcName, "pluginDuration", elapsed, "navidromeDuration", startCall.Sub(start), err)
+		log.Trace(ctx, "Plugin call failed", "plugin", plugin.name, "function", funcName, "pluginDuration", elapsed, "harmionDuration", startCall.Sub(start), err)
 		return result, fmt.Errorf("plugin call failed: %w", err)
 	}
 	if exit != 0 {
 		if exit == notImplementedCode {
-			log.Trace(ctx, "Plugin function not implemented", "plugin", plugin.name, "function", funcName, "pluginDuration", elapsed, "navidromeDuration", startCall.Sub(start))
+			log.Trace(ctx, "Plugin function not implemented", "plugin", plugin.name, "function", funcName, "pluginDuration", elapsed, "harmionDuration", startCall.Sub(start))
 			// TODO Should we record metrics for not implemented calls?
 			//plugin.metrics.RecordPluginRequest(ctx, plugin.name, funcName, true, elapsed.Milliseconds())
 			return result, fmt.Errorf("%w: %s", errNotImplemented, funcName)
@@ -84,14 +84,14 @@ func callPluginFunction[I any, O any](ctx context.Context, plugin *plugin, funcN
 	if len(output) > 0 {
 		err = json.Unmarshal(output, &result)
 		if err != nil {
-			log.Trace(ctx, "Plugin call failed", "plugin", plugin.name, "function", funcName, "pluginDuration", elapsed, "navidromeDuration", startCall.Sub(start), err)
+			log.Trace(ctx, "Plugin call failed", "plugin", plugin.name, "function", funcName, "pluginDuration", elapsed, "harmionDuration", startCall.Sub(start), err)
 		}
 	}
 
 	// Record metrics for successful calls (or JSON unmarshal failures)
 	plugin.metrics.RecordPluginRequest(ctx, plugin.name, funcName, err == nil, elapsed.Milliseconds())
 
-	log.Trace(ctx, "Plugin call succeeded", "plugin", plugin.name, "function", funcName, "pluginDuration", time.Since(startCall), "navidromeDuration", startCall.Sub(start))
+	log.Trace(ctx, "Plugin call succeeded", "plugin", plugin.name, "function", funcName, "pluginDuration", time.Since(startCall), "harmionDuration", startCall.Sub(start))
 	return result, err
 }
 
@@ -105,7 +105,7 @@ func extismLogger(pluginName string) func(level extism.LogLevel, msg string) {
 	}
 }
 
-// toExtismLogLevel converts a Navidrome log level to an extism LogLevel
+// toExtismLogLevel converts a Harmion log level to an extism LogLevel
 func toExtismLogLevel(level log.Level) extism.LogLevel {
 	switch level {
 	case log.LevelTrace:

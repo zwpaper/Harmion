@@ -2,7 +2,7 @@
 .idea
 .vscode
 .envrc
-/navidrome
+/harmion
 /iTunes*.xml
 /tmp
 /bin
@@ -11,8 +11,8 @@ vendor/*/
 wiki
 TODO.md
 var
-navidrome.toml
-!release/linux/navidrome.toml
+harmion.toml
+!release/linux/harmion.toml
 master.zip
 testDB
 cache/*
@@ -26,8 +26,8 @@ music.old
 docker-compose.yml
 !contrib/docker-compose.yml
 binaries
-navidrome-*
-/ndpgen
+/harmion-*
+/harmionpdkgen
 AGENTS.md
 .github/prompts
 .github/instructions
@@ -35,7 +35,8 @@ AGENTS.md
 *.exe
 *.test
 *.wasm
-*.ndp
+*.hmp
+!plugins/testdata/*.hmp
 openspec/
 .agents
 go.work*

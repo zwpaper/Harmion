@@ -8,8 +8,8 @@ package pdk_test
 import (
 	"testing"
 
-	"github.com/navidrome/navidrome/plugins/pdk/go/pdk"
 	"github.com/stretchr/testify/mock"
+	"github.com/zwpaper/harmion/plugins/pdk/go/pdk"
 )
 
 // ExamplePlugin demonstrates a simple plugin that uses PDK functions.

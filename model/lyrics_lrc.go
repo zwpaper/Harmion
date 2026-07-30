@@ -8,8 +8,8 @@ import (
 	"strings"
 	"unicode"
 
-	"github.com/navidrome/navidrome/log"
-	"github.com/navidrome/navidrome/utils/str"
+	"github.com/zwpaper/harmion/log"
+	"github.com/zwpaper/harmion/utils/str"
 )
 
 // support the standard [mm:ss.mm], as well as [hh:*] and [*.mmm]

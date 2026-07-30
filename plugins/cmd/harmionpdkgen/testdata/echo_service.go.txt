@@ -1,0 +1,9 @@
+package testpkg
+
+import "context"
+
+//harmion:hostservice name=Echo permission=echo
+type EchoService interface {
+	//harmion:hostfunc
+	Echo(ctx context.Context, message string) (reply string, err error)
+}

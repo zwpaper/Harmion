@@ -7,13 +7,13 @@ import (
 	"io"
 	"time"
 
-	"github.com/navidrome/navidrome/consts"
-	"github.com/navidrome/navidrome/core/external"
-	"github.com/navidrome/navidrome/core/ffmpeg"
-	"github.com/navidrome/navidrome/log"
-	"github.com/navidrome/navidrome/model"
-	"github.com/navidrome/navidrome/resources"
-	"github.com/navidrome/navidrome/utils/cache"
+	"github.com/zwpaper/harmion/consts"
+	"github.com/zwpaper/harmion/core/external"
+	"github.com/zwpaper/harmion/core/ffmpeg"
+	"github.com/zwpaper/harmion/log"
+	"github.com/zwpaper/harmion/model"
+	"github.com/zwpaper/harmion/resources"
+	"github.com/zwpaper/harmion/utils/cache"
 	_ "golang.org/x/image/webp"
 )
 

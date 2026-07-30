@@ -9,7 +9,7 @@ import "context"
 // include authentication tokens and can be used to display artwork in external
 // services or custom UIs.
 //
-//nd:hostservice name=Artwork permission=artwork
+//harmion:hostservice name=Artwork permission=artwork
 type ArtworkService interface {
 	// GetArtistUrl generates a public URL for an artist's artwork.
 	//
@@ -18,7 +18,7 @@ type ArtworkService interface {
 	//   - size: Desired image size in pixels (0 for original size)
 	//
 	// Returns the public URL for the artwork, or an error if generation fails.
-	//nd:hostfunc
+	//harmion:hostfunc
 	GetArtistUrl(ctx context.Context, id string, size int32) (url string, err error)
 
 	// GetAlbumUrl generates a public URL for an album's artwork.
@@ -28,7 +28,7 @@ type ArtworkService interface {
 	//   - size: Desired image size in pixels (0 for original size)
 	//
 	// Returns the public URL for the artwork, or an error if generation fails.
-	//nd:hostfunc
+	//harmion:hostfunc
 	GetAlbumUrl(ctx context.Context, id string, size int32) (url string, err error)
 
 	// GetTrackUrl generates a public URL for a track's artwork.
@@ -38,7 +38,7 @@ type ArtworkService interface {
 	//   - size: Desired image size in pixels (0 for original size)
 	//
 	// Returns the public URL for the artwork, or an error if generation fails.
-	//nd:hostfunc
+	//harmion:hostfunc
 	GetTrackUrl(ctx context.Context, id string, size int32) (url string, err error)
 
 	// GetPlaylistUrl generates a public URL for a playlist's artwork.
@@ -48,6 +48,6 @@ type ArtworkService interface {
 	//   - size: Desired image size in pixels (0 for original size)
 	//
 	// Returns the public URL for the artwork, or an error if generation fails.
-	//nd:hostfunc
+	//harmion:hostfunc
 	GetPlaylistUrl(ctx context.Context, id string, size int32) (url string, err error)
 }

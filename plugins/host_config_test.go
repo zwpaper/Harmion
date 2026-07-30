@@ -12,22 +12,22 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/navidrome/navidrome/conf"
-	"github.com/navidrome/navidrome/conf/configtest"
-	"github.com/navidrome/navidrome/model"
-	"github.com/navidrome/navidrome/tests"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
+	"github.com/zwpaper/harmion/conf"
+	"github.com/zwpaper/harmion/conf/configtest"
+	"github.com/zwpaper/harmion/model"
+	"github.com/zwpaper/harmion/tests"
 )
 
-// testConfigInput is the input for nd_test_config callback.
+// testConfigInput is the input for harmion_test_config callback.
 type testConfigInput struct {
 	Operation string `json:"operation"`
 	Key       string `json:"key,omitempty"`
 	Prefix    string `json:"prefix,omitempty"`
 }
 
-// testConfigOutput is the output from nd_test_config callback.
+// testConfigOutput is the output from harmion_test_config callback.
 type testConfigOutput struct {
 	StringVal string   `json:"string_val,omitempty"`
 	IntVal    int64    `json:"int_val,omitempty"`
@@ -37,7 +37,7 @@ type testConfigOutput struct {
 }
 
 // setupTestConfigPlugin sets up a test environment with the test-config plugin loaded.
-// Returns a cleanup function and a helper to call the plugin's nd_test_config function.
+// Returns a cleanup function and a helper to call the plugin's harmion_test_config function.
 func setupTestConfigPlugin(configJSON string) (*Manager, func(context.Context, testConfigInput) (*testConfigOutput, error)) {
 	tmpDir, err := os.MkdirTemp("", "config-test-*")
 	Expect(err).ToNot(HaveOccurred())
@@ -100,7 +100,7 @@ func setupTestConfigPlugin(configJSON string) (*Manager, func(context.Context, t
 		defer instance.Close(ctx)
 
 		inputBytes, _ := json.Marshal(input)
-		_, outputBytes, err := instance.Call("nd_test_config", inputBytes)
+		_, outputBytes, err := instance.Call("harmion_test_config", inputBytes)
 		if err != nil {
 			return nil, err
 		}

@@ -11,10 +11,10 @@ import (
 	"testing/fstest"
 	"unicode/utf8"
 
-	"github.com/navidrome/navidrome/log"
-	"github.com/navidrome/navidrome/model"
-	"github.com/navidrome/navidrome/utils/run"
 	"github.com/pressly/goose/v3"
+	"github.com/zwpaper/harmion/log"
+	"github.com/zwpaper/harmion/model"
+	"github.com/zwpaper/harmion/utils/run"
 )
 
 func init() {

@@ -15,12 +15,12 @@ import (
 	"strings"
 	"time"
 
-	"github.com/navidrome/navidrome/consts"
-	"github.com/navidrome/navidrome/core/external"
-	"github.com/navidrome/navidrome/core/ffmpeg"
-	"github.com/navidrome/navidrome/log"
-	"github.com/navidrome/navidrome/model"
-	"github.com/navidrome/navidrome/resources"
+	"github.com/zwpaper/harmion/consts"
+	"github.com/zwpaper/harmion/core/external"
+	"github.com/zwpaper/harmion/core/ffmpeg"
+	"github.com/zwpaper/harmion/log"
+	"github.com/zwpaper/harmion/model"
+	"github.com/zwpaper/harmion/resources"
 	"go.senan.xyz/taglib"
 )
 
@@ -45,7 +45,7 @@ type sourceFunc func() (r io.ReadCloser, path string, err error)
 
 func (f sourceFunc) String() string {
 	name := runtime.FuncForPC(reflect.ValueOf(f).Pointer()).Name()
-	name = strings.TrimPrefix(name, "github.com/navidrome/navidrome/core/artwork.")
+	name = strings.TrimPrefix(name, "github.com/zwpaper/harmion/core/artwork.")
 	if _, after, found := strings.Cut(name, ")."); found {
 		name = after
 	}

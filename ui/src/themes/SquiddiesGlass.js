@@ -346,7 +346,7 @@ export default {
     },
 
     // Harmion Custom Components
-    NDAlbumDetails: {
+    HarmionAlbumDetails: {
       root: {
         boxShadow: 'none',
         background: `linear-gradient(45deg, ${colors.purple[500]}, ${colors.purple[400]}, ${colors.purple[600]})`,
@@ -439,7 +439,7 @@ export default {
         },
       },
     },
-    NDAlbumGridView: {
+    HarmionAlbumGridView: {
       tileBar: {
         background:
           'linear-gradient(to top, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.4) 50%, rgba(0, 0, 0, 0) 100%)',
@@ -476,10 +476,10 @@ export default {
         },
       },
     },
-    NDAlbumShow: {
+    HarmionAlbumShow: {
       albumActions: musicListActions,
     },
-    NDArtistShow: {
+    HarmionArtistShow: {
       actions: {
         padding: '2rem 0',
         alignItems: 'center',
@@ -538,7 +538,7 @@ export default {
         overflow: 'visible',
       },
     },
-    NDAudioPlayer: {
+    HarmionAudioPlayer: {
       audioTitle: {
         color: colors.white,
         fontSize: '1.5rem',
@@ -554,13 +554,13 @@ export default {
         color: colors.gray[100],
       },
     },
-    NDCollapsibleComment: {
+    HarmionCollapsibleComment: {
       commentBlock: {
         fontSize: '.875rem',
         color: `rgba(${colors.white}, 0.8)`,
       },
     },
-    NDLogin: {
+    HarmionLogin: {
       main: {
         boxShadow: `inset 0 0 0 2000px rgba(${colors.black}, .75)`,
       },
@@ -574,7 +574,7 @@ export default {
         marginBottom: 0,
       },
     },
-    NDPlaylistDetails: {
+    HarmionPlaylistDetails: {
       container: {
         background: `linear-gradient(${colors.gray[300]}, transparent)`,
         borderRadius: 0,
@@ -591,7 +591,7 @@ export default {
         color: `rgba(${colors.white}, 0.8)`,
       },
     },
-    NDPlaylistShow: {
+    HarmionPlaylistShow: {
       playlistActions: musicListActions,
     },
   },

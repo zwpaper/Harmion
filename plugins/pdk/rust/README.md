@@ -6,14 +6,14 @@ This directory contains the Rust PDK crates for building Harmion plugins.
 
 ```
 plugins/pdk/rust/
-├── nd-pdk/              # Umbrella crate - use this as your dependency
-├── nd-pdk-host/         # Host function wrappers (call Harmion services)
-└── nd-pdk-capabilities/ # Capability traits and types (generated)
+├── harmion-pdk/              # Umbrella crate - use this as your dependency
+├── harmion-pdk-host/         # Host function wrappers (call Harmion services)
+└── harmion-pdk-capabilities/ # Capability traits and types (generated)
 ```
 
 ## Usage
 
-Add the `nd-pdk` crate as a dependency in your plugin's `Cargo.toml`:
+Add the `harmion-pdk` crate as a dependency in your plugin's `Cargo.toml`:
 
 ```toml
 [package]
@@ -24,7 +24,7 @@ edition = "2021"
 crate-type = ["cdylib"]
 
 [dependencies]
-nd-pdk = { path = "../../pdk/rust/nd-pdk" }
+harmion-pdk = { path = "../../pdk/rust/harmion-pdk" }
 extism-pdk = "1.2"
 ```
 
@@ -33,13 +33,13 @@ extism-pdk = "1.2"
 The Scrobbler capability requires all methods to be implemented:
 
 ```rust
-use nd_pdk::scrobbler::{
+use harmion_pdk::scrobbler::{
     Error, IsAuthorizedRequest,
     NowPlayingRequest, ScrobbleRequest, Scrobbler,
 };
 
 // Register WASM exports for all Scrobbler methods
-nd_pdk::register_scrobbler!(MyPlugin);
+harmion_pdk::register_scrobbler!(MyPlugin);
 
 #[derive(Default)]
 struct MyPlugin;
@@ -66,12 +66,12 @@ impl Scrobbler for MyPlugin {
 The MetadataAgent capability allows implementing individual methods:
 
 ```rust
-use nd_pdk::metadata::{
+use harmion_pdk::metadata::{
     ArtistBiographyProvider, GetArtistBiographyRequest, ArtistBiography, Error,
 };
 
 // Register only the methods you implement
-nd_pdk::register_artist_biography!(MyPlugin);
+harmion_pdk::register_artist_biography!(MyPlugin);
 
 #[derive(Default)]
 struct MyPlugin;
@@ -94,7 +94,7 @@ impl ArtistBiographyProvider for MyPlugin {
 Access Harmion services via the host module:
 
 ```rust
-use nd_pdk::host::{artwork, scheduler, library};
+use harmion_pdk::host::{artwork, scheduler, library};
 
 // Get artwork URL for a track
 let url = artwork::get_track_url("track-id", 300)?;
@@ -124,7 +124,7 @@ Rust plugins must be compiled to WASM using the `wasm32-wasip1` target:
 cargo build --release --target wasm32-wasip1
 ```
 
-The resulting `.wasm` file can be packaged into an `.ndp` plugin package.
+The resulting `.wasm` file can be packaged into an `.hmp` plugin package.
 
 ## Examples
 
@@ -136,7 +136,7 @@ See the example plugins for complete implementations:
 
 ## Code Generation
 
-The capability modules in `nd-pdk-capabilities` are auto-generated from the Go capability definitions. To regenerate after capability changes:
+The capability modules in `harmion-pdk-capabilities` are auto-generated from the Go capability definitions. To regenerate after capability changes:
 
 ```bash
 make gen

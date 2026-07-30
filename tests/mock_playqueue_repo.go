@@ -3,7 +3,7 @@ package tests
 import (
 	"errors"
 
-	"github.com/navidrome/navidrome/model"
+	"github.com/zwpaper/harmion/model"
 )
 
 type MockPlayQueueRepo struct {

@@ -4,14 +4,14 @@ import (
 	"encoding/json"
 	"path/filepath"
 
-	"github.com/navidrome/navidrome/conf"
-	"github.com/navidrome/navidrome/conf/configtest"
-	"github.com/navidrome/navidrome/core/lyrics"
-	"github.com/navidrome/navidrome/model"
-	"github.com/navidrome/navidrome/server/subsonic/responses"
-	"github.com/navidrome/navidrome/tests"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
+	"github.com/zwpaper/harmion/conf"
+	"github.com/zwpaper/harmion/conf/configtest"
+	"github.com/zwpaper/harmion/core/lyrics"
+	"github.com/zwpaper/harmion/model"
+	"github.com/zwpaper/harmion/server/subsonic/responses"
+	"github.com/zwpaper/harmion/tests"
 )
 
 var _ = Describe("GetLyricsBySongId", func() {
@@ -366,7 +366,7 @@ var _ = Describe("GetLyricsBySongId", func() {
 		lyricsJson, err := json.Marshal(model.LyricList{
 			{
 				Lang:   "eng",
-				Agents: []model.Agent{{ID: "lead", Role: "main"}, {ID: "__nd_bg__|lead", Role: "bg"}},
+				Agents: []model.Agent{{ID: "lead", Role: "main"}, {ID: "__harmion_bg__|lead", Role: "bg"}},
 				Synced: true,
 				Line: []model.Line{
 					{
@@ -388,7 +388,7 @@ var _ = Describe("GetLyricsBySongId", func() {
 								Value:     "echo",
 								ByteStart: 6,
 								ByteEnd:   9,
-								AgentID:   "__nd_bg__|lead",
+								AgentID:   "__harmion_bg__|lead",
 							},
 						},
 					},
@@ -418,7 +418,7 @@ var _ = Describe("GetLyricsBySongId", func() {
 					Synced:        true,
 					Agents: []responses.Agent{
 						{ID: "lead", Role: "main"},
-						{ID: "__nd_bg__|lead", Role: "bg"},
+						{ID: "__harmion_bg__|lead", Role: "bg"},
 					},
 					Line: []responses.Line{
 						{
@@ -448,7 +448,7 @@ var _ = Describe("GetLyricsBySongId", func() {
 							Start:   &lineStart,
 							End:     &lineEnd,
 							Value:   "echo",
-							AgentID: "__nd_bg__|lead",
+							AgentID: "__harmion_bg__|lead",
 							Cue: []responses.LyricCue{
 								{
 									Start:     tokenStartB,
@@ -490,12 +490,12 @@ var _ = Describe("GetLyricsBySongId", func() {
 					Value:     "Hello",
 					ByteStart: 1,
 					ByteEnd:   5,
-					AgentID:   "__nd_bg__|lead",
+					AgentID:   "__harmion_bg__|lead",
 				},
 			},
 		}, 0, newLyricAgents([]model.Agent{
 			{ID: "lead", Role: "main"},
-			{ID: "__nd_bg__|lead", Role: "bg"},
+			{ID: "__harmion_bg__|lead", Role: "bg"},
 		}))
 
 		Expect(cueLines).To(Equal([]responses.CueLine{
@@ -520,7 +520,7 @@ var _ = Describe("GetLyricsBySongId", func() {
 				Start:   &lineStart,
 				End:     &lineEnd,
 				Value:   "(Hello)",
-				AgentID: "__nd_bg__|lead",
+				AgentID: "__harmion_bg__|lead",
 				Cue: []responses.LyricCue{
 					{
 						Start:     cueStart,
@@ -550,7 +550,7 @@ var _ = Describe("GetLyricsBySongId", func() {
 		lyricsJSON, err := json.Marshal(model.LyricList{
 			{
 				Lang:   "eng",
-				Agents: []model.Agent{{ID: "v2", Role: "main"}, {ID: "__nd_bg__|v2", Role: "bg"}},
+				Agents: []model.Agent{{ID: "v2", Role: "main"}, {ID: "__harmion_bg__|v2", Role: "bg"}},
 				Synced: true,
 				Line: []model.Line{
 					{
@@ -580,7 +580,7 @@ var _ = Describe("GetLyricsBySongId", func() {
 								Value:     "(When you",
 								ByteStart: 10,
 								ByteEnd:   18,
-								AgentID:   "__nd_bg__|v2",
+								AgentID:   "__harmion_bg__|v2",
 							},
 							{
 								Start:     &bgStartB,
@@ -588,7 +588,7 @@ var _ = Describe("GetLyricsBySongId", func() {
 								Value:     "slide)",
 								ByteStart: 20,
 								ByteEnd:   25,
-								AgentID:   "__nd_bg__|v2",
+								AgentID:   "__harmion_bg__|v2",
 							},
 						},
 					},
@@ -618,7 +618,7 @@ var _ = Describe("GetLyricsBySongId", func() {
 					Synced:        true,
 					Agents: []responses.Agent{
 						{ID: "v2", Role: "main"},
-						{ID: "__nd_bg__|v2", Role: "bg"},
+						{ID: "__harmion_bg__|v2", Role: "bg"},
 					},
 					Line: []responses.Line{
 						{
@@ -655,7 +655,7 @@ var _ = Describe("GetLyricsBySongId", func() {
 							Start:   &lineStart,
 							End:     &lineEnd,
 							Value:   "(When you slide)",
-							AgentID: "__nd_bg__|v2",
+							AgentID: "__harmion_bg__|v2",
 							Cue: []responses.LyricCue{
 								{
 									Start:     bgStartA,

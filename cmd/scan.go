@@ -9,15 +9,15 @@ import (
 	"os"
 	"strings"
 
-	"github.com/navidrome/navidrome/core"
-	"github.com/navidrome/navidrome/core/playlists"
-	"github.com/navidrome/navidrome/db"
-	"github.com/navidrome/navidrome/log"
-	"github.com/navidrome/navidrome/model"
-	"github.com/navidrome/navidrome/persistence"
-	"github.com/navidrome/navidrome/scanner"
-	"github.com/navidrome/navidrome/utils/pl"
 	"github.com/spf13/cobra"
+	"github.com/zwpaper/harmion/core"
+	"github.com/zwpaper/harmion/core/playlists"
+	"github.com/zwpaper/harmion/db"
+	"github.com/zwpaper/harmion/log"
+	"github.com/zwpaper/harmion/model"
+	"github.com/zwpaper/harmion/persistence"
+	"github.com/zwpaper/harmion/scanner"
+	"github.com/zwpaper/harmion/utils/pl"
 )
 
 var (

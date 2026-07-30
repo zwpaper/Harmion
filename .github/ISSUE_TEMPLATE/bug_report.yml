@@ -14,7 +14,7 @@ body:
     attributes:
       label: "I confirm that:"
       options:
-        - label: I have searched the existing [open AND closed issues](https://github.com/zwpaper/navidrome/issues?q=is%3Aissue) to see if an issue already exists for the bug I've encountered
+        - label: I have searched the existing [open AND closed issues](https://github.com/zwpaper/harmion/issues?q=is%3Aissue) to see if an issue already exists for the bug I've encountered
           required: true
         - label: I'm using the latest version (your issue may have been fixed already)
           required: false
@@ -78,13 +78,13 @@ body:
     id: config
     attributes:
       label: Configuration
-      description: Please copy and paste your `navidrome.toml` (and/or `docker-compose.yml`) configuration. This will be automatically formatted into code, so no need for backticks.
+      description: Please copy and paste your `harmion.toml` (and/or `docker-compose.yml`) configuration. This will be automatically formatted into code, so no need for backticks.
       render: toml
   - type: textarea
     id: logs
     attributes:
       label: Relevant log output
-      description: Please copy and paste any relevant log output (change your `LogLevel` (`ND_LOGLEVEL`) to debug). This will be automatically formatted into code, so no need for backticks. ([Where I can find the logs?](https://www.navidrome.org/docs/faq/#where-are-the-logs))
+      description: Please copy and paste any relevant log output (change your `LogLevel` (`HARMION_LOGLEVEL`) to debug). This will be automatically formatted into code, so no need for backticks. ([Where I can find the logs?](https://www.navidrome.org/docs/faq/#where-are-the-logs))
       render: shell
   - type: textarea
     attributes:
@@ -97,7 +97,7 @@ body:
     id: terms
     attributes:
       label: Code of Conduct
-      description: By submitting this issue, you agree to follow our [Code of Conduct](https://github.com/zwpaper/navidrome/blob/main/CODE_OF_CONDUCT.md).
+      description: By submitting this issue, you agree to follow our [Code of Conduct](https://github.com/zwpaper/harmion/blob/main/CODE_OF_CONDUCT.md).
       options:
         - label: I agree to follow Harmion's Code of Conduct
           required: true

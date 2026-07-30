@@ -1,6 +1,6 @@
 # Discord Rich Presence Plugin (Rust)
 
-A Harmion plugin that displays your currently playing track on Discord using Rich Presence. This is the Rust implementation demonstrating how to use the `nd-pdk` library.
+A Harmion plugin that displays your currently playing track on Discord using Rich Presence. This is the Rust implementation demonstrating how to use the `harmion-pdk` library.
 
 ## ⚠️ Warning
 
@@ -21,7 +21,7 @@ This plugin is for **demonstration purposes only**. It requires storing your Dis
 
 ## Capabilities
 
-This plugin implements multiple capabilities to demonstrate the nd-pdk library:
+This plugin implements multiple capabilities to demonstrate the harmion-pdk library:
 
 - **Scrobbler**: Receives now-playing events from Harmion
 - **SchedulerCallback**: Handles heartbeat and activity clearing timers
@@ -55,9 +55,9 @@ Each user is configured as a separate key with the `user.` prefix.
 
 ```bash
 # From the plugins/examples directory
-make discord-rich-presence-rs.ndp
+make discord-rich-presence-rs.hmp
 
-# This creates discord-rich-presence-rs.ndp containing:
+# This creates discord-rich-presence-rs.hmp containing:
 # - manifest.json
 # - plugin.wasm
 ```
@@ -65,16 +65,16 @@ make discord-rich-presence-rs.ndp
 ## Installation
 
 1. Build the plugin using the command above
-2. Copy the `.ndp` file to your Harmion plugins directory
+2. Copy the `.hmp` file to your Harmion plugins directory
 3. Enable and configure the plugin in the Harmion UI (Settings → Plugins)
 4. Restart Harmion if needed
 
-## Using nd-pdk Library
+## Using harmion-pdk Library
 
 This plugin demonstrates how to use the Rust plugin development kit:
 
 ```rust
-use nd_pdk::host::{artwork, cache, scheduler, websocket};
+use harmion_pdk::host::{artwork, cache, scheduler, websocket};
 use std::collections::HashMap;
 
 // Get artwork URL

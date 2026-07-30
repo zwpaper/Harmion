@@ -14,9 +14,9 @@ set -e
 
 WORKSPACE=$1
 ARCH=$2
-NAVIDROME_BUILD_VERSION=$(echo "$GIT_TAG" | sed -e 's/^v//' -e 's/-SNAPSHOT/.1/')
+HARMION_BUILD_VERSION=$(echo "$GIT_TAG" | sed -e 's/^v//' -e 's/-SNAPSHOT/.1/')
 
-echo "Building MSI package for $ARCH, version $NAVIDROME_BUILD_VERSION"
+echo "Building MSI package for $ARCH, version $HARMION_BUILD_VERSION"
 
 MSI_OUTPUT_DIR=$WORKSPACE/binaries/msi
 mkdir -p "$MSI_OUTPUT_DIR"
@@ -30,7 +30,7 @@ else
   WIN_ARCH="win64"
 fi
 
-BINARY=$BINARY_DIR/navidrome.exe
+BINARY=$BINARY_DIR/harmion.exe
 if [ ! -f "$BINARY" ]; then
   echo
   echo "$BINARY not found!"
@@ -58,7 +58,7 @@ cp "$WORKSPACE"/release/wix/bmp/banner.bmp /usr/share/wixl-*/ext/ui/bitmaps/bann
 cp "$WORKSPACE"/release/wix/bmp/dialogue.bmp /usr/share/wixl-*/ext/ui/bitmaps/dlgbmp.bmp
 
 cd "$MSI_OUTPUT_DIR"
-rm -f "$MSI_OUTPUT_DIR"/navidrome_"${ARCH}".msi
-wixl "$WORKSPACE"/release/wix/navidrome.wxs -D Version="$NAVIDROME_BUILD_VERSION" -D Platform=$PLATFORM --arch $PLATFORM \
-    --ext ui --output "$MSI_OUTPUT_DIR"/navidrome_"${ARCH}".msi
+rm -f "$MSI_OUTPUT_DIR"/harmion_"${ARCH}".msi
+wixl "$WORKSPACE"/release/wix/harmion.wxs -D Version="$HARMION_BUILD_VERSION" -D Platform=$PLATFORM --arch $PLATFORM \
+    --ext ui --output "$MSI_OUTPUT_DIR"/harmion_"${ARCH}".msi
 

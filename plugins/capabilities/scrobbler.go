@@ -1,6 +1,6 @@
 package capabilities
 
-import "github.com/navidrome/navidrome/plugins/types"
+import "github.com/zwpaper/harmion/plugins/types"
 
 // Scrobbler provides scrobbling functionality to external services.
 // This capability allows plugins to submit listening history to services like Last.fm,
@@ -9,22 +9,22 @@ import "github.com/navidrome/navidrome/plugins/types"
 // All methods are required - plugins implementing this capability must provide
 // all four functions: IsAuthorized, NowPlaying, Scrobble, and PlaybackReport.
 //
-//nd:capability name=scrobbler required=true
+//harmion:capability name=scrobbler required=true
 type Scrobbler interface {
 	// IsAuthorized checks if a user is authorized to scrobble to this service.
-	//nd:export name=nd_scrobbler_is_authorized
+	//harmion:export name=harmion_scrobbler_is_authorized
 	IsAuthorized(IsAuthorizedRequest) (bool, error)
 
 	// NowPlaying sends a now playing notification to the scrobbling service.
-	//nd:export name=nd_scrobbler_now_playing
+	//harmion:export name=harmion_scrobbler_now_playing
 	NowPlaying(NowPlayingRequest) error
 
 	// Scrobble submits a completed scrobble to the scrobbling service.
-	//nd:export name=nd_scrobbler_scrobble
+	//harmion:export name=harmion_scrobbler_scrobble
 	Scrobble(ScrobbleRequest) error
 
 	// PlaybackReport sends a playback state report to the scrobbling service.
-	//nd:export name=nd_scrobbler_playback_report
+	//harmion:export name=harmion_scrobbler_playback_report
 	PlaybackReport(PlaybackReportRequest) error
 }
 
@@ -36,7 +36,7 @@ type IsAuthorizedRequest struct {
 
 // TrackInfo contains track metadata.
 type TrackInfo struct {
-	// ID is the internal Navidrome track ID.
+	// ID is the internal Harmion track ID.
 	ID string `json:"id"`
 	// Title is the track title.
 	Title string `json:"title"`

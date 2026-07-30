@@ -9,10 +9,10 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/navidrome/navidrome/conf"
-	"github.com/navidrome/navidrome/model"
-	"github.com/navidrome/navidrome/model/criteria"
-	"github.com/navidrome/navidrome/utils/jsoncommentstrip"
+	"github.com/zwpaper/harmion/conf"
+	"github.com/zwpaper/harmion/model"
+	"github.com/zwpaper/harmion/model/criteria"
+	"github.com/zwpaper/harmion/utils/jsoncommentstrip"
 )
 
 func (s *playlists) newSyncedPlaylist(baseDir string, playlistFile string) (*model.Playlist, error) {

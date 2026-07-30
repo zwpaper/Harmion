@@ -6,7 +6,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/navidrome/navidrome/model"
+	"github.com/zwpaper/harmion/model"
 )
 
 func CreateMockUserRepo() *MockedUserRepo {

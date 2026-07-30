@@ -5,9 +5,9 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/navidrome/navidrome/log"
-	"github.com/navidrome/navidrome/model"
-	"github.com/navidrome/navidrome/server/jellyfin/dto"
+	"github.com/zwpaper/harmion/log"
+	"github.com/zwpaper/harmion/model"
+	"github.com/zwpaper/harmion/server/jellyfin/dto"
 )
 
 const lyricsLoadTimeout = time.Minute

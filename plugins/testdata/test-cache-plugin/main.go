@@ -1,13 +1,13 @@
-// Test Cache plugin for Navidrome plugin system integration tests.
+// Test Cache plugin for Harmion plugin system integration tests.
 // Build with: tinygo build -o ../test-cache-plugin.wasm -target wasip1 -buildmode=c-shared .
 package main
 
 import (
-	"github.com/navidrome/navidrome/plugins/pdk/go/host"
-	"github.com/navidrome/navidrome/plugins/pdk/go/pdk"
+	"github.com/zwpaper/harmion/plugins/pdk/go/host"
+	"github.com/zwpaper/harmion/plugins/pdk/go/pdk"
 )
 
-// TestCacheInput is the input for nd_test_cache callback.
+// TestCacheInput is the input for harmion_test_cache callback.
 type TestCacheInput struct {
 	Operation  string  `json:"operation"`   // "set_string", "get_string", "set_int", "get_int", "set_float", "get_float", "set_bytes", "get_bytes", "has", "remove"
 	Key        string  `json:"key"`         // Cache key
@@ -18,7 +18,7 @@ type TestCacheInput struct {
 	TTLSeconds int64   `json:"ttl_seconds"` // TTL in seconds
 }
 
-// TestCacheOutput is the output from nd_test_cache callback.
+// TestCacheOutput is the output from harmion_test_cache callback.
 type TestCacheOutput struct {
 	StringVal string  `json:"string_val,omitempty"`
 	IntVal    int64   `json:"int_val,omitempty"`
@@ -28,10 +28,10 @@ type TestCacheOutput struct {
 	Error     *string `json:"error,omitempty"`
 }
 
-// nd_test_cache is the test callback that tests the cache host functions.
+// harmion_test_cache is the test callback that tests the cache host functions.
 //
-//go:wasmexport nd_test_cache
-func ndTestCache() int32 {
+//go:wasmexport harmion_test_cache
+func harmionTestCache() int32 {
 	var input TestCacheInput
 	if err := pdk.InputJSON(&input); err != nil {
 		errStr := err.Error()

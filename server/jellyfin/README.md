@@ -13,7 +13,7 @@ admin/dashboard APIs are out of scope.
 
 ## Enabling
 
-The Jellyfin API is disabled by default. Enable it via `navidrome.toml`:
+The Jellyfin API is disabled by default. Enable it via `harmion.toml`:
 
 ```toml
 [Jellyfin]
@@ -31,9 +31,9 @@ MaxConcurrentStreams = 4
 or via environment variables:
 
 ```bash
-ND_JELLYFIN_ENABLED=true
-ND_JELLYFIN_SERVERNAME="My Music Server"
-ND_JELLYFIN_EXPOSEDPUBLICUSERS="alice,bob"
+HARMION_JELLYFIN_ENABLED=true
+HARMION_JELLYFIN_SERVERNAME="My Music Server"
+HARMION_JELLYFIN_EXPOSEDPUBLICUSERS="alice,bob"
 ```
 
 Once enabled, the API is mounted at:
@@ -232,7 +232,7 @@ Backed natively by Harmion's `core/sonic` engine (the `SonicSimilarity` plugin c
 external AudioMuse-AI backend or proxy is involved. The endpoints are gated on a `SonicSimilarity`
 plugin being loaded, like the Subsonic `sonicSimilarity` OpenSubsonic extension.
 
-- `GET /AudioMuseAI/info` — returns `{"Version": <navidrome version>, "AvailableEndpoints": [...]}` (200).
+- `GET /AudioMuseAI/info` — returns `{"Version": <harmion version>, "AvailableEndpoints": [...]}` (200).
   `AvailableEndpoints` lists the endpoints below only when a provider is loaded; otherwise it is empty.
 - `GET /AudioMuseAI/health` — liveness probe: 200 with an empty body when a provider is loaded, else 404.
 - `GET /AudioMuseAI/similar_tracks?item_id=<id>&n=10&eliminate_duplicates=true` — 404 when no provider is

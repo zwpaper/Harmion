@@ -5,10 +5,10 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/navidrome/navidrome/model"
-	"github.com/navidrome/navidrome/scanner"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
+	"github.com/zwpaper/harmion/model"
+	"github.com/zwpaper/harmion/scanner"
 )
 
 var _ = Describe("trackScanInteractively", func() {
@@ -29,7 +29,7 @@ var _ = Describe("readTargetsFromFile", func() {
 
 	BeforeEach(func() {
 		var err error
-		tempDir, err = os.MkdirTemp("", "navidrome-test-")
+		tempDir, err = os.MkdirTemp("", "harmion-test-")
 		Expect(err).ToNot(HaveOccurred())
 	})
 

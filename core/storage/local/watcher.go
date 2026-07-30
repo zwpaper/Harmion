@@ -6,8 +6,8 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/navidrome/navidrome/log"
 	"github.com/rjeczalik/notify"
+	"github.com/zwpaper/harmion/log"
 )
 
 // Start starts a watcher on the whole FS and returns a channel to send detected changes.

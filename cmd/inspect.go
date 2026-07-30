@@ -5,11 +5,11 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/navidrome/navidrome/core"
-	"github.com/navidrome/navidrome/log"
-	"github.com/navidrome/navidrome/model"
 	"github.com/pelletier/go-toml/v2"
 	"github.com/spf13/cobra"
+	"github.com/zwpaper/harmion/core"
+	"github.com/zwpaper/harmion/log"
+	"github.com/zwpaper/harmion/model"
 	"gopkg.in/yaml.v3"
 )
 

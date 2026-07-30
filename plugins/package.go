@@ -8,8 +8,8 @@ import (
 )
 
 const (
-	// PackageExtension is the file extension for Navidrome plugin packages.
-	PackageExtension = ".ndp"
+	// PackageExtension is the file extension for Harmion plugin packages.
+	PackageExtension = ".hmp"
 
 	// manifestFileName is the name of the manifest file inside the package.
 	manifestFileName = "manifest.json"
@@ -18,18 +18,18 @@ const (
 	wasmFileName = "plugin.wasm"
 )
 
-// ndpPackage represents a loaded .ndp plugin package.
+// harmionPackage represents a loaded .hmp plugin package.
 // It contains the manifest and wasm bytes read from the archive.
-type ndpPackage struct {
+type harmionPackage struct {
 	Manifest  *Manifest
 	WasmBytes []byte
 }
 
-// openPackage opens an .ndp file and extracts the manifest and wasm bytes.
+// openPackage opens an .hmp file and extracts the manifest and wasm bytes.
 // The caller does not need to call Close() - all resources are read into memory.
-func openPackage(ndpPath string) (*ndpPackage, error) {
+func openPackage(packagePath string) (*harmionPackage, error) {
 	// Open the zip archive
-	zr, err := zip.OpenReader(ndpPath)
+	zr, err := zip.OpenReader(packagePath)
 	if err != nil {
 		return nil, fmt.Errorf("opening package: %w", err)
 	}
@@ -66,18 +66,18 @@ func openPackage(ndpPath string) (*ndpPackage, error) {
 		return nil, fmt.Errorf("parsing manifest: %w", err)
 	}
 
-	return &ndpPackage{
+	return &harmionPackage{
 		Manifest:  manifest,
 		WasmBytes: wasmBytes,
 	}, nil
 }
 
-// ReadManifest reads and validates the manifest from a .ndp file without loading
+// ReadManifest reads and validates the manifest from a .hmp file without loading
 // the wasm bytes (it runs ParseManifest, so JSON-schema and cross-field
 // validation are applied). Useful for quick plugin discovery and validation.
-func ReadManifest(ndpPath string) (*Manifest, error) {
+func ReadManifest(packagePath string) (*Manifest, error) {
 	// Open the zip archive
-	zr, err := zip.OpenReader(ndpPath)
+	zr, err := zip.OpenReader(packagePath)
 	if err != nil {
 		return nil, fmt.Errorf("opening package: %w", err)
 	}

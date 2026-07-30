@@ -5,11 +5,11 @@ package capabilities
 // Plugins that use the scheduler host service must implement this capability
 // to handle task execution.
 //
-//nd:capability name=scheduler
+//harmion:capability name=scheduler
 type SchedulerCallback interface {
 	// OnCallback is called when a scheduled task fires.
 	// Errors are logged but do not affect the scheduling system.
-	//nd:export name=nd_scheduler_callback
+	//harmion:export name=harmion_scheduler_callback
 	OnCallback(SchedulerCallbackRequest) error
 }
 

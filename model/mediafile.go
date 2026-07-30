@@ -13,12 +13,12 @@ import (
 	"time"
 
 	"github.com/gohugoio/hashstructure"
-	"github.com/navidrome/navidrome/conf"
-	"github.com/navidrome/navidrome/consts"
-	"github.com/navidrome/navidrome/utils"
-	"github.com/navidrome/navidrome/utils/gg"
-	"github.com/navidrome/navidrome/utils/number"
-	"github.com/navidrome/navidrome/utils/slice"
+	"github.com/zwpaper/harmion/conf"
+	"github.com/zwpaper/harmion/consts"
+	"github.com/zwpaper/harmion/utils"
+	"github.com/zwpaper/harmion/utils/gg"
+	"github.com/zwpaper/harmion/utils/number"
+	"github.com/zwpaper/harmion/utils/slice"
 )
 
 type MediaFile struct {

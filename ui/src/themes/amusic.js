@@ -133,7 +133,7 @@ export default {
         color: '#eee',
       },
     },
-    NDAlbumGridView: {
+    HarmionAlbumGridView: {
       albumName: {
         color: '#eee',
       },
@@ -147,7 +147,7 @@ export default {
         borderRadius: '6px',
       },
     },
-    NDLogin: {
+    HarmionLogin: {
       systemNameLink: {
         color: '#ff4e6b',
       },
@@ -173,7 +173,7 @@ export default {
         borderRadius: '6px',
       },
     },
-    NDMobileArtistDetails: {
+    HarmionMobileArtistDetails: {
       bgContainer: {
         background: '#1a1a1a',
       },
@@ -182,7 +182,7 @@ export default {
         fontSize: '2em',
       },
     },
-    NDDesktopArtistDetails: {
+    HarmionDesktopArtistDetails: {
       artistName: {
         fontWeight: '600',
         fontSize: '2em',

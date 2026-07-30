@@ -1,4 +1,4 @@
-// Package e2e provides end-to-end integration tests for the Navidrome Jellyfin API.
+// Package e2e provides end-to-end integration tests for the Harmion Jellyfin API.
 //
 // These tests exercise the full HTTP request/response cycle through the Jellyfin API router,
 // using a real SQLite database and real repository implementations while stubbing out external
@@ -35,32 +35,32 @@ import (
 	"testing/fstest"
 	"time"
 
-	"github.com/navidrome/navidrome/conf"
-	"github.com/navidrome/navidrome/conf/configtest"
-	"github.com/navidrome/navidrome/core"
-	"github.com/navidrome/navidrome/core/agents"
-	"github.com/navidrome/navidrome/core/artwork"
-	"github.com/navidrome/navidrome/core/auth"
-	"github.com/navidrome/navidrome/core/external"
-	"github.com/navidrome/navidrome/core/lyrics"
-	"github.com/navidrome/navidrome/core/matcher"
-	"github.com/navidrome/navidrome/core/playlists"
-	"github.com/navidrome/navidrome/core/scrobbler"
-	"github.com/navidrome/navidrome/core/sonic"
-	"github.com/navidrome/navidrome/core/storage/storagetest"
-	"github.com/navidrome/navidrome/core/stream"
-	"github.com/navidrome/navidrome/db"
-	"github.com/navidrome/navidrome/log"
-	"github.com/navidrome/navidrome/model"
-	"github.com/navidrome/navidrome/model/request"
-	"github.com/navidrome/navidrome/persistence"
-	"github.com/navidrome/navidrome/server/events"
-	"github.com/navidrome/navidrome/server/jellyfin"
-	"github.com/navidrome/navidrome/server/jellyfin/dto"
-	"github.com/navidrome/navidrome/tests"
-	"github.com/navidrome/navidrome/tests/harness"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
+	"github.com/zwpaper/harmion/conf"
+	"github.com/zwpaper/harmion/conf/configtest"
+	"github.com/zwpaper/harmion/core"
+	"github.com/zwpaper/harmion/core/agents"
+	"github.com/zwpaper/harmion/core/artwork"
+	"github.com/zwpaper/harmion/core/auth"
+	"github.com/zwpaper/harmion/core/external"
+	"github.com/zwpaper/harmion/core/lyrics"
+	"github.com/zwpaper/harmion/core/matcher"
+	"github.com/zwpaper/harmion/core/playlists"
+	"github.com/zwpaper/harmion/core/scrobbler"
+	"github.com/zwpaper/harmion/core/sonic"
+	"github.com/zwpaper/harmion/core/storage/storagetest"
+	"github.com/zwpaper/harmion/core/stream"
+	"github.com/zwpaper/harmion/db"
+	"github.com/zwpaper/harmion/log"
+	"github.com/zwpaper/harmion/model"
+	"github.com/zwpaper/harmion/model/request"
+	"github.com/zwpaper/harmion/persistence"
+	"github.com/zwpaper/harmion/server/events"
+	"github.com/zwpaper/harmion/server/jellyfin"
+	"github.com/zwpaper/harmion/server/jellyfin/dto"
+	"github.com/zwpaper/harmion/tests"
+	"github.com/zwpaper/harmion/tests/harness"
 )
 
 func TestJellyfinE2E(t *testing.T) {
@@ -205,7 +205,7 @@ func queryResult(w *httptest.ResponseRecorder) dto.QueryResult {
 }
 
 // createPlaylist creates a playlist as admin (encodedIds are the Jellyfin-encoded item ids a
-// client would send) and returns its decoded Navidrome id.
+// client would send) and returns its decoded Harmion id.
 func createPlaylist(name string, encodedIds []string) string {
 	return createPlaylistAs(adminUser, name, encodedIds...)
 }
@@ -223,7 +223,7 @@ func createPlaylistAs(user model.User, name string, encodedIds ...string) string
 	return dto.DecodeID(res["Id"])
 }
 
-// --- Seeded-id lookup helpers (return Navidrome ids; wrap with enc() for URLs) ---
+// --- Seeded-id lookup helpers (return Harmion ids; wrap with enc() for URLs) ---
 
 func enc(id string) string { return dto.EncodeID(id) }
 

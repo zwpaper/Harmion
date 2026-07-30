@@ -4,10 +4,10 @@ import (
 	"context"
 	"errors"
 
-	"github.com/navidrome/navidrome/core/agents"
-	"github.com/navidrome/navidrome/plugins/capabilities"
-	"github.com/navidrome/navidrome/plugins/types"
-	"github.com/navidrome/navidrome/utils/slice"
+	"github.com/zwpaper/harmion/core/agents"
+	"github.com/zwpaper/harmion/plugins/capabilities"
+	"github.com/zwpaper/harmion/plugins/types"
+	"github.com/zwpaper/harmion/utils/slice"
 )
 
 // CapabilityMetadataAgent indicates the plugin can provide artist/album metadata.
@@ -16,17 +16,17 @@ const CapabilityMetadataAgent Capability = "MetadataAgent"
 
 // Export function names (snake_case as per design)
 const (
-	FuncGetArtistMBID           = "nd_get_artist_mbid"
-	FuncGetArtistURL            = "nd_get_artist_url"
-	FuncGetArtistBiography      = "nd_get_artist_biography"
-	FuncGetSimilarArtists       = "nd_get_similar_artists"
-	FuncGetArtistImages         = "nd_get_artist_images"
-	FuncGetArtistTopSongs       = "nd_get_artist_top_songs"
-	FuncGetAlbumInfo            = "nd_get_album_info"
-	FuncGetAlbumImages          = "nd_get_album_images"
-	FuncGetSimilarSongsByTrack  = "nd_get_similar_songs_by_track"
-	FuncGetSimilarSongsByAlbum  = "nd_get_similar_songs_by_album"
-	FuncGetSimilarSongsByArtist = "nd_get_similar_songs_by_artist"
+	FuncGetArtistMBID           = "harmion_get_artist_mbid"
+	FuncGetArtistURL            = "harmion_get_artist_url"
+	FuncGetArtistBiography      = "harmion_get_artist_biography"
+	FuncGetSimilarArtists       = "harmion_get_similar_artists"
+	FuncGetArtistImages         = "harmion_get_artist_images"
+	FuncGetArtistTopSongs       = "harmion_get_artist_top_songs"
+	FuncGetAlbumInfo            = "harmion_get_album_info"
+	FuncGetAlbumImages          = "harmion_get_album_images"
+	FuncGetSimilarSongsByTrack  = "harmion_get_similar_songs_by_track"
+	FuncGetSimilarSongsByAlbum  = "harmion_get_similar_songs_by_album"
+	FuncGetSimilarSongsByArtist = "harmion_get_similar_songs_by_artist"
 )
 
 func init() {

@@ -8,11 +8,11 @@ import (
 	"time"
 
 	extism "github.com/extism/go-sdk"
-	"github.com/navidrome/navidrome/log"
-	"github.com/navidrome/navidrome/model"
-	"github.com/navidrome/navidrome/plugins/host"
-	"github.com/navidrome/navidrome/scheduler"
 	"github.com/tetratelabs/wazero"
+	"github.com/zwpaper/harmion/log"
+	"github.com/zwpaper/harmion/model"
+	"github.com/zwpaper/harmion/plugins/host"
+	"github.com/zwpaper/harmion/scheduler"
 	"golang.org/x/sync/errgroup"
 )
 
@@ -31,7 +31,7 @@ type serviceContext struct {
 // baseCtx returns the manager's lifecycle context, for host services that
 // outlive the plugin call that created them. It falls back to
 // context.Background() when the manager was never started, which is the case
-// for CLI commands (e.g. `navidrome plugin enable`) that load plugins without
+// for CLI commands (e.g. `harmion plugin enable`) that load plugins without
 // calling Start.
 func (c *serviceContext) baseCtx() context.Context {
 	if c.manager.ctx == nil {
@@ -168,20 +168,20 @@ var hostServices = []hostServiceEntry{
 	},
 }
 
-// extractManifest reads manifest from an .ndp package and computes its SHA-256 hash.
+// extractManifest reads manifest from an .hmp package and computes its SHA-256 hash.
 // This is a lightweight operation used for plugin discovery and change detection.
 // Unlike the old implementation, this does NOT compile the wasm - just reads the manifest JSON.
-func (m *Manager) extractManifest(ndpPath string) (*PluginMetadata, error) {
+func (m *Manager) extractManifest(packagePath string) (*PluginMetadata, error) {
 	if m.stopped.Load() {
 		return nil, fmt.Errorf("manager is stopped")
 	}
 
-	manifest, err := ReadManifest(ndpPath)
+	manifest, err := ReadManifest(packagePath)
 	if err != nil {
 		return nil, err
 	}
 
-	sha256Hash, err := ComputeFileSHA256(ndpPath)
+	sha256Hash, err := ComputeFileSHA256(packagePath)
 	if err != nil {
 		return nil, fmt.Errorf("computing hash: %w", err)
 	}
@@ -262,7 +262,7 @@ func (m *Manager) loadEnabledPlugins(ctx context.Context) error {
 }
 
 // loadPluginWithConfig loads a plugin with configuration from DB.
-// The p.Path should point to an .ndp package file.
+// The p.Path should point to an .hmp package file.
 func (m *Manager) loadPluginWithConfig(p *model.Plugin) error {
 	// NewContext falls back to context.Background() when m.ctx is nil (unstarted manager)
 	ctx := log.NewContext(m.ctx, "plugin", p.ID)
@@ -301,7 +301,7 @@ func (m *Manager) loadPluginWithConfig(p *model.Plugin) error {
 		}
 	}
 
-	// Open the .ndp package to get manifest and wasm bytes
+	// Open the .hmp package to get manifest and wasm bytes
 	pkg, err := openPackage(p.Path)
 	if err != nil {
 		return fmt.Errorf("opening package: %w", err)

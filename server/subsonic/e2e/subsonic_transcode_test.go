@@ -5,9 +5,9 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/navidrome/navidrome/server/subsonic/responses"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
+	"github.com/zwpaper/harmion/server/subsonic/responses"
 )
 
 // Client profile JSON bodies for getTranscodeDecision requests.
